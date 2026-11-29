@@ -86,12 +86,12 @@ function sgPl(p){if(p[5]==='empty')return `<div class="sgp sge0"><span class="sg
   const ps=(p[3]||'').toUpperCase(),nf=p[4]?`<em class="nfl n-${esc(p[4])}"><span class="ct">${esc(p[4])}</span></em>`:'';
   return `<div class="sgp"><span class="sgpn">${ps?`<i class="pz p-${ps.toLowerCase()}">${esc(ps)}</i>`:''}<b class="sgpb" data-full="${sgQ(p[1])}">${esc(p[1])}</b>${nf}${p[5]==='bye'?'<small class="sgby">BYE</small>':''}</span><span class="sgpv">${sgF(p[2])}</span></div>`}
 function sgDraw(){const O=sgOrd();
-  // competition ranks (pass 2): 1 + the number of teams with more shotguns; ties share (1, 2, 3, 3, 5, 5, 7); zero teams '–'
+  // competition ranks (pass 2): 1 + the number of teams with more shotguns; ties share (1, 2, 3, 3, 5, 5, 7); zero teams share theirs (SG-3; was '–')
   document.getElementById('list').innerHTML='<section class="tcard sgb">'+O.map(([t,W],i)=>{const n=W.length,op=n&&SGO.has(t),id='sgx-'+i,k=1+O.filter(([,x])=>x.length>n).length;
     const chips=W.map(([w])=>`<i class="sgk" data-d="${w%10}">W${w}</i>`).join('');   // data-d: last digit, for the right padding from glyph ink (site CSS)
     const lab=`${t}: ${n} shotgun${n===1?'':'s'}`;
     return `<div class="r sgr${n?'':' sg0'}${op?' open':''}" data-t="${sgQ(t)}">
-      <div class="rk"><span class="rkn" data-n="${n?k:'–'}"${n?` role="img" aria-label="Shotgun rank ${k}"`:' aria-hidden="true"'}></span>${typeof AVR!=='undefined'&&AVR[t]?`<i class="av rav av-${AVR[t]}" aria-hidden="true"></i>`:'<i class="rav nl"></i>'}</div>
+      <div class="rk"><span class="rkn" data-n="${k}" role="img" aria-label="Shotgun rank ${k}"></span>${typeof AVR!=='undefined'&&AVR[t]?`<i class="av rav av-${AVR[t]}" aria-hidden="true"></i>`:'<i class="rav nl"></i>'}</div>
       <div class="nm"><span class="tn">${esc(t)}</span><span class="sgw">${chips}</span></div>
       <div class="side sgs"><div class="rr"><b>${n}</b>${n?`<i class="sgm">${SGI}</i>`:''}</div>${n?'<svg class="sgcr" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</div>
       ${n?`<button type="button" class="sgh" aria-expanded="${op}" aria-controls="${id}" aria-label="${sgQ(lab)}. Show the weeks"></button>
@@ -108,7 +108,10 @@ function sgRows(){const W=[...document.querySelectorAll('#list .sgr')].filter(r=
   if(dsk)return;
   const over=W.some(r=>{const k=r.querySelector('.sgw>.sgk:last-child'),c=r.querySelector('.side .rr');return k&&c&&k.getBoundingClientRect().right>c.getBoundingClientRect().left-12+.01});
   if(over)W.forEach(r=>{const w=r.querySelector('.sgw'),x=r.querySelector(':scope>.sgx');r.classList.add('sgwl');r.insertBefore(w,x||r.querySelector('.sgh')||null)});
-  const band=r=>{const x=r.querySelector(':scope>.sgx'),R=r.getBoundingClientRect();return (x&&!x.hidden?x.getBoundingClientRect().top-parseFloat(getComputedStyle(x).marginTop):R.bottom)-R.top-parseFloat(getComputedStyle(r).borderTopWidth)};
+  // the closed band, open or not (SG-3): an open row's list starts where its closed band would end (the list's top margin = the row's
+  // bottom padding), so its band = the list's margin top + the row's bottom padding; it was the margin top alone (16px short), which
+  // put 16px + of extra min-height on the open row's name block and left it there after the close
+  const band=r=>{const x=r.querySelector(':scope>.sgx'),R=r.getBoundingClientRect(),cs=getComputedStyle(r);return (x&&!x.hidden?x.getBoundingClientRect().top-parseFloat(getComputedStyle(x).marginTop)+parseFloat(cs.paddingBottom):R.bottom)-R.top-parseFloat(cs.borderTopWidth)};
   for(let pass=0;pass<2;pass++){const M=W.map(r=>{const n=r.querySelector(':scope>.nm');return [n,n.getBoundingClientRect().height,band(r)]});const top=Math.max(...M.map(m=>m[2]));
     M.forEach(([n,h,rh])=>{if(Math.abs(top-rh)>.01)n.style.minHeight=(h+top-rh).toFixed(3)+'px'})}
   const B=W.map(r=>[r.querySelector('.sgh'),band(r)+parseFloat(getComputedStyle(r).borderTopWidth)]);B.forEach(([h,v])=>{if(h)h.style.height=v.toFixed(2)+'px'});
@@ -122,6 +125,14 @@ if(typeof SGT!=='undefined')addEventListener('resize',()=>{if(typeof MODE!=='und
 function sgCap(e){const cs=getComputedStyle(e),fs=parseFloat(cs.fontSize);_cv.font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`;const m=_cv.measureText('H');
   const lh=parseFloat(cs.lineHeight)||fs,base=(lh-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;
   const sw=parseFloat(cs.webkitTextStrokeWidth)||0,sh=(cs.textShadow||'none').match(/(-?[\d.]+)px\s+(-?[\d.]+)px/);return {cap:m.actualBoundingBoxAscent,base,sw,sy:sh?Math.max(0,+sh[2]):0,fs}}
+// sgInk(e) -> [ink left, ink right] (screen px) of e's own text: glyph origins from layout (a Range; the engine's own advances), bearings
+// from window.__sgBear(weight, char) (em; the retro theme's Martian Mono table) when the site has it, else the canvas (ink in Chromium)
+function sgInk(e){const n=[...e.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!n)return null;const t=n.textContent;
+  const g=document.createRange();g.selectNodeContents(n);const R=g.getBoundingClientRect(),cs=getComputedStyle(e),z=e.currentCSSZoom||1,fs=parseFloat(cs.fontSize)*z,a=R.width/t.length,f=t.charAt(0),l=t.charAt(t.length-1),o=R.left+(t.length-1)*a;
+  const B=window.__sgBear&&window.__sgBear(cs.fontWeight,f),C=window.__sgBear&&window.__sgBear(cs.fontWeight,l);
+  if(B&&C)return [R.left+B[0]*fs,o+(C[2]-C[1])*fs];
+  _cv.font=`${cs.fontWeight} ${parseFloat(cs.fontSize)}px ${cs.fontFamily}`;const k=a/(_cv.measureText(l).width||a);
+  return [R.left-_cv.measureText(f).actualBoundingBoxLeft*k,o+_cv.measureText(l).actualBoundingBoxRight*k]}
 function sgFit(){const R=[...document.querySelectorAll('#list .sgr .rr')].filter(e=>e.offsetParent);if(!R.length&&!document.querySelector('#list .sgpb'))return;
   const dsk=matchMedia('(min-width:1100px)').matches;
   // 1. mug size (reads, then writes)
@@ -139,19 +150,34 @@ function sgFit(){const R=[...document.querySelectorAll('#list .sgr .rr')].filter
   const T=rows.map(r=>{const lg=r.querySelector('.rav').getBoundingClientRect(),mid=lg.top+lg.height/2,b=r.querySelector('.side .rr b'),q=sgCap(b),bt=b.getBoundingClientRect(),cc=bt.top+q.base-q.cap/2;
     const t=r.querySelector('.tn'),tb=t.getBoundingClientRect(),tq=sgCap(t),c=r.querySelector('.sgcr'),rr=r.querySelector('.side .rr').getBoundingClientRect(),sd=r.querySelector('.side').getBoundingClientRect();
     return {r,dy:dsk?0:mid-cc,zero:r.classList.contains('sg0'),tdy:(()=>{const g=document.createRange();g.selectNodeContents(t);const x=g.getClientRects()[0]||tb;_cv.font=`${getComputedStyle(t).fontWeight} ${tq.fs}px ${getComputedStyle(t).fontFamily}`;const m=_cv.measureText('H'),bl=x.top+(x.height-m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2+m.fontBoundingBoxAscent;return mid-(bl-m.actualBoundingBoxAscent/2)})(),c,foot:bt.top+q.base+q.sw/2+q.sy-sd.top,cx:(rr.left+rr.right)/2-sd.left}});
+  // count group on one x (SG-3b): every row's digit ink ends on one right edge X (the rightmost row's), every mug's box ends 4px + the
+  // widest digit ink W before X (a narrower digit keeps more than 4px of ink to its mug); x translates only (no layout change), caret
+  // centred under the moved group. Ink from sgInk (the site's glyph tables when it has them, else the canvas)
+  const G=T.map(o=>{const b=o.r.querySelector('.side .rr b'),m=o.r.querySelector('.side .rr>.sgm');b.style.translate='';if(m)m.style.translate='';const k=sgInk(b);return {o,b,m,k,mb:m?m.getBoundingClientRect():null,sl:o.r.querySelector('.side').getBoundingClientRect().left}}).filter(g=>g.k);
+  const X=Math.max(...G.map(g=>g.k[1])),W=Math.max(...G.map(g=>g.k[1]-g.k[0]));window.__sgX=X;
   T.forEach(o=>{o.r.querySelector('.side').style.translate=`0 ${o.dy.toFixed(2)}px`;if(o.zero&&!dsk)o.r.querySelector('.tn').style.translate=`0 ${o.tdy.toFixed(2)}px`;
     if(o.c){o.c.style.top=(o.foot+6-.25).toFixed(2)+'px';o.c.style.left=(o.cx).toFixed(2)+'px'}});
+  G.forEach(g=>{const db=X-g.k[1];if(Math.abs(db)>.001)g.b.style.translate=db.toFixed(3)+'px 0';let ml=null;
+    if(g.mb){const dm=(X-W-4)-(g.mb.right);g.m.style.translate=dm.toFixed(3)+'px 0';ml=g.mb.left+dm}
+    if(g.o.c&&ml!==null)g.o.c.style.left=((ml+X)/2-g.sl).toFixed(2)+'px'});
   // 3. open lists: one chip width, one pill width (board-wide), chip on the first player's line centre
   const K=[...document.querySelectorAll('#list .sgx:not([hidden]) .sgew .sgk')],P=[...document.querySelectorAll('#list .sgx:not([hidden]) .sgpn .pz')];
   K.forEach(k=>k.style.width='');P.forEach(z=>z.style.width='');document.querySelectorAll('#list .sgew').forEach(e=>e.style.marginTop='');
   const kw=Math.max(0,...K.map(k=>k.getBoundingClientRect().width)),pw=Math.max(0,...P.map(z=>z.getBoundingClientRect().width));
   const E=[...document.querySelectorAll('#list .sgx:not([hidden]) .sge')].map(e=>{const p=e.querySelector('.sgp'),k=e.querySelector('.sgew .sgk');return [e.querySelector('.sgew'),(p.getBoundingClientRect().height-k.getBoundingClientRect().height)/2]});
   K.forEach(k=>k.style.width=kw+'px');P.forEach(z=>z.style.width=pw+'px');if(!dsk)E.forEach(([w,m])=>w.style.marginTop=m.toFixed(2)+'px');
+  // SG-3b: each open row's player lines start on the team picture's left edge (the first pill's left = the picture's left; layout, so
+  // the name fit below sees the room); values: last digit's ink right = the count's ink right (X), by translate after the name fit
+  const SP=[...document.querySelectorAll('#list .sgx:not([hidden]) .sgps')];SP.forEach(e=>e.style.marginLeft='');
+  if(!dsk){const D=[...document.querySelectorAll('#list .sgr')].filter(r=>r.querySelector(':scope>.sgx:not([hidden])')).map(r=>{const z=r.querySelector('.sgx .sgpn .pz,.sgx .sgpn');return [r,z?r.querySelector('.rav').getBoundingClientRect().left-z.getBoundingClientRect().left:0]});
+    D.forEach(([r,d])=>r.querySelectorAll('.sgx .sgps').forEach(e=>e.style.marginLeft=d.toFixed(3)+'px'))}
   // 4. player names: full; else the approved short form (LUA, per word); else down to the 11px floor; never clipped
   const N=[...document.querySelectorAll('#list .sgx:not([hidden]) .sgpb')];N.forEach(b=>{b.textContent=b.dataset.full;b.style.fontSize=''});
   const ov=b=>{const p=b.parentElement;return p.scrollWidth>p.clientWidth+.5};
   const L1=N.filter(ov);L1.forEach(b=>{b.textContent=b.dataset.full.split(' ').map(w=>LUA[w]||w).join(' ')});
   const L2=L1.filter(ov);L2.forEach(b=>{let f=parseFloat(getComputedStyle(b).fontSize);while(ov(b)&&f>11){f=Math.max(11,f-.5);b.style.fontSize=f+'px'}});
+  {const V=[...document.querySelectorAll('#list .sgx:not([hidden]) .sgpv')];V.forEach(v=>v.style.translate='');
+    if(!dsk&&window.__sgX){const R=V.map(v=>[v,sgInk(v)]).filter(a=>a[1]);R.forEach(([v,k])=>{const d=window.__sgX-k[1];if(Math.abs(d)>.001)v.style.translate=d.toFixed(3)+'px 0'})}}
   // 5. desktop: name column = the widest name's ink + 32px, one x for every row's first week cell
   if(dsk){const g=document.createRange();rows.forEach(r=>r.style.removeProperty('--sgnw'));const nw=Math.max(...rows.map(r=>{const t=r.querySelector('.tn');g.selectNodeContents(t);return g.getBoundingClientRect().right-r.querySelector(':scope>.nm').getBoundingClientRect().left}));
     const z=rows[0].currentCSSZoom||1;rows.forEach(r=>r.style.setProperty('--sgnw',((nw+32)/z).toFixed(2)+'px'))}  // screen px -> the row's zoomed CSS px
@@ -240,7 +266,7 @@ const list=document.getElementById('list');
 function toggle(row){const t=row.dataset.t;OPEN.has(t)?OPEN.delete(t):OPEN.add(t);const op=OPEN.has(t);row.classList.toggle('open',op);row.setAttribute('aria-expanded',op);row.querySelector('.strip').hidden=!op}
 // shotgun rows (SG-1): the row's own button opens / closes its weeks; rows toggle independently
 function sgTog(row){const t=row.dataset.t,b=row.querySelector('.sgh'),x=row.querySelector('.sgx');if(!b||!x)return;SGO.has(t)?SGO.delete(t):SGO.add(t);const op=SGO.has(t);
-  row.classList.toggle('open',op);b.setAttribute('aria-expanded',op);x.hidden=!op;if(op)sgFit()}
+  row.classList.toggle('open',op);b.setAttribute('aria-expanded',op);x.hidden=!op;sgFit()}   // on close too (SG-3): a fresh draw of the open set
 // a tally press (card or desktop table): Shotgun mode with that team open, its row top under the nav band (+16px), focus on its button
 function sgGo(t){SGO=new Set([t]);set('s');const r=document.querySelector('#list .sgr[data-t="'+CSS.escape(t)+'"]');if(!r)return;
   const y=r.getBoundingClientRect().top+scrollY-((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tnh'))||0)+16);

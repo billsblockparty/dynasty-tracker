@@ -32,6 +32,8 @@
 (function(){
   var K=.875,ADV=.6,G={700:{"$":[0.0518,0.0436,-0.1,0.9],"0":[0.029,0.029,-0.019,0.819],"1":[0.0777,0.0377,0.0,0.8],"2":[0.054,0.054,0.0,0.819],"3":[0.049,0.049,-0.019,0.819],"4":[0.0332,0.0193,0.0,0.8],"5":[0.0468,0.0493,-0.019,0.8],"6":[0.046,0.046,-0.019,0.8],"7":[0.0699,0.0699,0.0,0.8],"8":[0.0473,0.0473,-0.019,0.819],"9":[0.046,0.046,0.0,0.819]},800:{"$":[0.042,0.04,-0.1,0.9],"0":[0.02,0.02,-0.02,0.82],"1":[0.07,0.03,0.0,0.8],"2":[0.045,0.045,0.0,0.82],"3":[0.04,0.04,-0.02,0.82],"4":[0.026,0.01,0.0,0.8],"5":[0.036,0.04,-0.02,0.8],"6":[0.036,0.036,-0.02,0.8],"7":[0.064,0.064,0.0,0.8],"8":[0.038,0.038,-0.02,0.82],"9":[0.036,0.036,0.0,0.82]}};
   var TRIM=window.CSS&&CSS.supports&&CSS.supports('text-box','trim-both cap alphabetic');
+  // SG-3b: Martian Mono bearings for Classic's sgInk (Shotgun count group / open-list values): [left, right bearing, advance] in em
+  window.__sgBear=function(w,c){var g=G[+w>=750?800:700],q=g&&g[c];return q?[q[0]*K,q[1]*K,ADV*K]:null};
   // the grid engines snap layout to: 1 / devicePixelRatio CSS px. A phone's page scale (0.85 here) is applied to the finished raster
   // afterwards and scales both gaps alike, so it is not part of the unit
   function unit(){return 1/(window.devicePixelRatio||1)}
@@ -59,14 +61,17 @@
       var q=cap(cs),p=plan(r.left+sx,r.top+sy,r.width,r.height,t,700,parseFloat(cs.fontSize),u,q.adv);if(!p)return;
       var sum=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),top=p.base-q.cap;
       top=Math.round(top*64)/64;   // layout units are 1/64px: keep top + bottom exactly as before, so the tile's height and every row below stay where they are
-      if(top<1||sum-top<1)return;W.push([b,'textIndent',p.ti.toFixed(3)+'px'],[b,'paddingTop',top+'px'],[b,'paddingBottom',(sum-top)+'px'])});
+      if(top<1||sum-top<1)return;W.push([b,'textIndent',p.ti.toFixed(3)+'px'],[b,'paddingTop',top+'px'],[b,'paddingBottom',(sum-top)+'px']);
+      // SG-3b: the tally plate on the same line takes the FAAB figure's paddings: same font size and trimmed cap, so its digits sit on the FAAB digits' baseline
+      var sg=b.closest('.nm')&&b.closest('.nm').querySelector('button.sgt');if(sg)W.push([sg,'paddingTop',top+'px'],[sg,'paddingBottom',(sum-top)+'px'])});
     if(!document.documentElement.classList.contains('rk-art'))[].forEach.call(document.querySelectorAll('.board .r>.rk .rkn'),function(k){
-      var im=k.querySelector('img'),t=im&&im.getAttribute('alt'),r=k.getBoundingClientRect(),cs=getComputedStyle(k,'::before');if(!t||!r.width||cs.content==='none')return;
+      var im=k.querySelector('img'),t=im?im.getAttribute('alt'):k.closest('.sgr')&&k.getAttribute('data-n'),   // Shotgun rows: no <img>, the rank in data-n (SG-3)
+          r=k.getBoundingClientRect(),cs=getComputedStyle(k,'::before');if(!t||!r.width||cs.content==='none')return;
       var w=parseFloat(cs.width),h=parseFloat(cs.height),bw=parseFloat(cs.borderTopWidth),x=r.left+sx+(r.width-w)/2,y=r.top+sy+(r.height-h)/2;
       var q=cap(cs),p=plan(x,y,w,h,t,800,parseFloat(cs.fontSize),u,q.adv);if(!p)return;
       W.push([k,'--rk-ti',p.ti.toFixed(3)+'px'],[k,'--rk-pt',(p.base-q.cap-bw).toFixed(3)+'px'])});
     W.forEach(function(a){if(a[1].charAt(0)==='-')a[0].style.setProperty(a[1],a[2]);else a[0].style[a[1]]=a[2]})}
-  function clear(){[].forEach.call(document.querySelectorAll('.board .r .nm .fab b'),function(b){b.style.textIndent=b.style.paddingTop=b.style.paddingBottom=''});
+  function clear(){[].forEach.call(document.querySelectorAll('.board .r .nm .fab b,.board .r .nm button.sgt'),function(b){b.style.textIndent=b.style.paddingTop=b.style.paddingBottom=''});
     [].forEach.call(document.querySelectorAll('.board .r>.rk .rkn'),function(k){k.style.removeProperty('--rk-ti');k.style.removeProperty('--rk-pt')})}
   var orig=window.tnFit;
   // fit() runs straight after tnFit and once more two frames later: Classic's other fitters (stat lines, right column) run

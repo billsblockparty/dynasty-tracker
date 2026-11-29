@@ -1071,7 +1071,9 @@ tokens. Position labels on the cards are Classic's position colours lightened to
    move between Dumb / Nerd or H2H / Median beyond what the data changes. Never highlight Bill's Block Party.
 10. **CSS first.** `retro/theme.js` holds only what CSS cannot do, each item with its reason: (1) re-fit after
     H2H / Median (a Classic bug, DESIGN.md §8; remove when Classic re-fits by itself); (2) rule 7 (CSS cannot see a
-    tile's text or where it meets the device-pixel grid). It wraps Classic's `tnFit` (runs after it and once more two
+    tile's text or where it meets the device-pixel grid): the FAAB figure and the rank tiles (seed `<img alt>`, Shotgun rows `data-n`,
+    2026-11-28 SG-3), and it copies the FAAB figure's snapped paddings to the Shotgun tally tile on the same line; it also exposes
+    `window.__sgBear` (Martian Mono bearings) for Classic's `sgInk`. It wraps Classic's `tnFit` (runs after it and once more two
     frames later) and never rewrites a Classic fitter; (3) rule 11 for the lineup score cells (CSS cannot see which
     glyphs a figure starts and ends with, or how many it has): sets `--fx` per cell and `fs5` per lineup from the
     text alone, no layout reads, at load and for nodes added later (`MutationObserver`); (4) rule 11 for chips and
@@ -1780,10 +1782,13 @@ Open items, most visible first. Each names where it was found.
 
 ## Decisions (2026-11-28, Shotgun mode)
 
-- Block "Shotgun mode" at the end of theme.css (structure in pipeline/readability.css "SHOTGUN MODE"). Rank tile: one neutral recipe for every ranked team (`--badge`, white digit; no yellow, yellow = the bye tier); zero teams: the "–" tile (`rgba(0,0,0,.45)`, `--peri-lt`). Week chips `.sgk`: `rgba(0,0,0,.45)`, `--peri-lt`, 2px radius, no shadow, weight 700. Player names / values `--white`; position pills `--black` on `--pos-*`, 2px radius. Foot strip label `--peri-lt`. Selected Shotgun button: `--badge` fill, white ink, 2px white inset ring. Caret and mug colour come from Classic's `--text-dim` mapping.
+- Block "Shotgun mode" at the end of theme.css (structure in pipeline/readability.css "SHOTGUN MODE"). Rank tile: one neutral recipe for every ranked team (`--badge`, white frame, white digit; no yellow, yellow = the bye tier). Week chips `.sgk`: `rgba(0,0,0,.45)`, `--peri-lt`, 2px radius, no shadow, weight 700. Player names / values `--white`; position pills `--black` on `--pos-*`, 2px radius. Foot strip label `--peri-lt`. Selected Shotgun button: `--badge` fill, white ink, 2px white inset ring. Caret and mug colour come from Classic's `--text-dim` mapping.
+- Rank digit (SG-3): `content:attr(data-n)` on `.sgr .rkn::before` (Shotgun rows hold no `<img>`, so the seed rules `:has(>img[alt=N])` never reached them) + per-rank `--dx` / `--dy` (`.sgr .rkn[data-n=N]`, the seed rules' values); theme.js item 2 snaps them like the seed tiles (text from `data-n`). Zero teams (`.sg0`) show their shared competition rank in the chasing tile (`.r.tier-out .rkn::before`: `--blue-3`, `--peri` frame, `--peri-lt` digit); the "–" tile is gone.
 - Closed-row week chips: right padding per last digit (`.sgw .sgk[data-d]`, 4.21-4.79px) from Martian Mono ink, so the W's ink and the last digit's ink sit equally far from the chip edges (WebKitGTK within 0.25px on all 20 chips).
-- Card tally T1: plate `rgba(0,0,0,.45)`, 2px radius, no text shadow on the count, `--sgpr` 5px (Martian Mono digits 1-5 within .3px of equal ink gaps at 5px).
-- The plate literal `rgba(0,0,0,.45)` is the existing rank-chip recipe (17 uses in theme.css). Shotgun chips, the "–" tile and the T1 plate reuse it; it is not tokenised (a rename of every use is outside this ship).
+- Card tally (SG-3, Nicklaus 2026-11-28 22:18 ET "go recs. approved", variant A): the FAAB tile's recipe, `--faab` fill, `--faab-ink` count and mug, `--sh-hard`, 3px corner, the FAAB tile's height and edges (stretch in `.fbl`), count without the T2 shadow at the FAAB figure's 14px; theme.js item 2 copies the FAAB figure's snapped paddings so both figures share one baseline (WebKitGTK 473: count ink vs the FAAB digits ≤ 0.23px). Right padding per last digit (`--sgpr` 1 5.31, 2 5.10, 3 5.15, 4 5.53, 5 5.00px). The dark plate `rgba(0,0,0,.45)` (T1) and the B / B2 mock variants are gone.
+- Names: `#list.board .r .nm .tn{overflow:visible}` (readability.css): the base `overflow:hidden` cut the T2 outline / shadow off the right end of every Standings and Shotgun name (names are fitted by ink, so nothing else crosses the box).
+- Foot strip: padding 11.5 / 10.5px so its cap ink (with the 1px shadow) is centred (WebKitGTK 12.10 / 11.54px).
+- The rank-chip literal `rgba(0,0,0,.45)` (17 uses in theme.css) is not tokenised; Shotgun chips reuse it.
 
 ## Checks before shipping a change to the theme
 

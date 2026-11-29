@@ -1597,6 +1597,14 @@ button.sgt{text-shadow:inherit;text-transform:inherit;word-spacing:inherit;text-
 .sgr .sgby{flex:none;font:600 11px/1 var(--display);letter-spacing:.06em;color:var(--text-dim)}
 .sgr .sgpv{flex:none;margin-left:auto;font:700 15px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--chalk)}
 .sgr.sg0 .sgpv{color:var(--text-dim)}
+/* SG-3: phones, chips inline (not .sgwl): the name block stays in grid row 1. The Standings rule .board .r>.nm (1 / span 2, !important)
+   put it across row 2 as well, which is the open list's row: closed, its 5.16px below the logo made a row-2 track; open, it ran into the
+   list's top margin instead, so an open row's band was 5.16px shorter than a closed row's and sgRows padded it with stale min-height */
+@media(max-width:1099.98px){#list.board>.tcard>.r.sgr:not(.sgwl)>.nm{grid-row:1!important}}
+/* SG-3b: Standings and Shotgun names are fitted by ink (tnFit, a Range against the box; the box shrink-wraps the name and its marker),
+   so the base .nm .tn{overflow:hidden} only cut the text shadow / outline off the right end of every name (retro T2: 8-45 device px per
+   row at 402P; Reverse Apache Master in Shotgun mode lost all of it): nothing else can pass the box edge */
+#list.board .r .nm .tn{overflow:visible}
 /* desktop (>= 1100px): every row open, no caret, no button; the week entries as equal cells after the name */
 @media(min-width:1100px){
   #list.board>.tcard>.r.sgr{grid-template-columns:111px var(--sgnw,270px) minmax(0,1fr) auto!important;grid-template-rows:auto!important;column-gap:9px}
@@ -1614,19 +1622,22 @@ button.sgt{text-shadow:inherit;text-transform:inherit;word-spacing:inherit;text-
   .sgr .sgpv{margin-left:12px}   /* 12px after its own player's last item (logo, BYE tag or name), not right-aligned in the cell (pass 3) */
   .sgr .sgw{display:none}
 }
-/* T1 (SG-2, 2026-11-28): the card tally stands on the week-chip plate (.sgk: Classic --line, 4px radius; retro theme.css rgba(0,0,0,.45),
-   2px), no shadow, no border. The 3px dot stays outside the plate: it moves to -11px (3px dot + 8px of ink to the plate) and the button's
-   margin grows by the same 11px, so label -> dot (8px) and dot -> plate edge (8px) hold and the FAAB tile and label do not move.
-   Plate = the count's trimmed cap box + 4px above and below (17.09px retro at 13px), so it is centred on the count's cap centre; the
-   14px mug (13 x 14 box, approved 2026-11-10) is placed on the plate, centred vertically, --sgpl from the left; the count's padding-left
-   keeps its 4px of ink after the mug. Chosen by WebKitGTK pixels (DESIGN.md §8), not headless Chromium (which snaps mug and digits to
-   whole CSS px by different rounding). --sgpr: right padding (per last digit in Classic, data-d). Hit area 51.8px from the dot. */
-.board .r .nm button.sgt{padding:4px var(--sgpr,5px) 4px calc(var(--sgpl,5px) + .9*var(--sgh,14px) + 4px - var(--sgl,0em));margin-left:calc(8px - 1.364px + 11px);background:var(--line);border-radius:4px}
+/* Card tally (SG-2 T1; SG-3, 2026-11-28: a raised tile in the FAAB recipe, Nicklaus "go recs. approved" 22:18 ET). The 3px dot stays
+   outside the tile: it moves to -11px (3px dot + 8px of ink to the tile) and the button's margin grows by the same 11px, so label -> dot
+   (8px) and dot -> tile edge (8px) hold and the FAAB tile and label do not move. Tile = the FAAB tile on the same line: --faab fill,
+   --faab-ink count and mug, --sh-hard, its corner; the FAAB figure's size and paddings (stretch in .fbl gives the FAAB tile's height and
+   edges; a <button> centres its content, so the count stays centred; the retro theme's theme.js item 2 copies the FAAB figure's snapped
+   paddings, so both figures share one baseline). The 14px mug (13 x 14 box, approved 2026-11-10) is placed on the tile, centred
+   vertically, --sgpl from the left; the count's padding-left keeps its 4px of ink after the mug. --sgpr: right padding (per last digit
+   in Classic, data-d). Hit area 51.8px from the dot. Pressed = the FAAB tile's press. */
+.board .r .nm button.sgt{align-self:stretch;font-size:14px;padding:6px var(--sgpr,5px) 6px calc(var(--sgpl,5px) + .9*var(--sgh,14px) + 4px - var(--sgl,0em));margin-left:calc(8px - 1.364px + 11px);background:var(--faab);color:var(--faab-ink);border-radius:7px;box-shadow:var(--sh-hard)}
+.board .r .nm button.sgt .sgi{color:var(--faab-ink)}
+.board .r .nm button.sgt:active{translate:2px 2px;box-shadow:none}
 .board .r .nm button.sgt .sgi{position:absolute;left:var(--sgpl,5px);top:calc(50% - var(--sgh,14px)/2);margin:0}
 .board .r .nm button.sgt::before{left:-11px}
 .board .r .nm button.sgt::after{left:-11px;width:max(100% + 11px,51.8px)}
 .board .r .nm button.sgt:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
-/* Classic (Barlow Condensed 700 tabular digits): right padding per last digit, measured at 402P (ink R - L with 5px: 1 +1.44, 2 +.95, 3 +1.18, 4 +.42, 5 +.14px) */
+/* Classic (Barlow Condensed 700 tabular digits): right padding per last digit, measured at 402P at 13px (ink R - L with 5px: 1 +1.44, 2 +.95, 3 +1.18, 4 +.42, 5 +.14px) */
 .board .r .nm button.sgt[data-d="1"]{--sgpr:3.56px}.board .r .nm button.sgt[data-d="2"]{--sgpr:4.05px}.board .r .nm button.sgt[data-d="3"]{--sgpr:3.82px}.board .r .nm button.sgt[data-d="4"]{--sgpr:4.58px}.board .r .nm button.sgt[data-d="5"]{--sgpr:4.86px}
 /* foot strip: the 11px text floor at <= 380px (the cutoff strips' 10.5px rule there does not apply to it) */
 @media(max-width:380px){#list>.pline.sgft{font-size:11px}}
