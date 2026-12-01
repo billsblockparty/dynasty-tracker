@@ -1790,6 +1790,14 @@ Open items, most visible first. Each names where it was found.
 - Foot strip: padding 11.5 / 10.5px so its cap ink (with the 1px shadow) is centred (WebKitGTK 12.10 / 11.54px).
 - The rank-chip literal `rgba(0,0,0,.45)` (17 uses in theme.css) is not tokenised; Shotgun chips reuse it.
 
+## Decisions (2026-12-01, Records + TD reliance)
+
+- Briefs NS-1 .. NS-1c (Nicklaus approved the NS-1b mock 2026-11-30 21:49 ET, "looks good only thing i'd change is the numbers are
+  all white here"; shipped by NS-1c). One theme.css rule, block "Records + TD reliance" at the end: the Stats › Records pace strip
+  (`.sxt.rcch>.sxr.sxhd`) = `--blue-3` + the grain every retro head strip carries (List pattern B's `--row-divider` strip, which is
+  `--blue-3` here). Everything else (tables, rows, pictures, game rows, Team Hub tiles, the TD weekly strip, the TD % headline in
+  `--label` = yellow, per-week lines `--text-dim` = `--peri-lt`) comes from Pass 4's rules unchanged.
+
 ## Checks before shipping a change to the theme
 
 - `tools/tilechk.py`'s check against the copy at 360P 402P 440P, Dumb and Nerd, H2H and Median: 0 violations

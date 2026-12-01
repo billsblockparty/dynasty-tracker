@@ -1431,3 +1431,6 @@ html.retro .sgw .sgk[data-d="0"]{padding-right:4.67px}html.retro .sgw .sgk[data-
 html.retro .sgw .sgk[data-d="3"]{padding-right:4.43px}html.retro .sgw .sgk[data-d="4"]{padding-right:4.79px}html.retro .sgw .sgk[data-d="5"]{padding-right:4.44px}
 html.retro .sgw .sgk[data-d="6"]{padding-right:4.47px}html.retro .sgw .sgk[data-d="7"]{padding-right:4.21px}html.retro .sgw .sgk[data-d="8"]{padding-right:4.45px}
 html.retro .sgw .sgk[data-d="9"]{padding-right:4.48px}
+/* ================= Records + TD reliance (brief NS-1b, 2026-11-30) =================
+   Stats › Records pace strip: List pattern B's strip = --row-divider (= --blue-3 here) + the grain every retro head strip carries. */
+html.retro .pane-sx .sxt.rcch>.sxr.sxhd{background:var(--blue-3) var(--grain) 0 0/96px 96px repeat}
