@@ -97,7 +97,7 @@ def m_sched():
 EW=D.everyweek()
 def _rec(r):return f'{r[0]}-{r[1]}'+(f'-{r[2]}' if r[2] else '')
 C3={"Team Ram Rod":"RAM","Bill's Block Party":"BBP","Homer's Heroes":"HOM","Mandingoes":"MAN","Team RIPMFL":"RIP","Cheating is Trying":"CHE",
-    "Convicts":"CON","Nuts in the Face":"NUT","Reverse Apache Master":"APA","Canton waitlist":"CAN"}  # three-letter column heads
+    "Convicts":"CON","Nuts in the Face":"NUT","Reverse Apache Master":"APA","Murphy's Law":"MUR"}  # three-letter column heads
 def m_everyweek():
     order=D.PH
     hd='<span></span>'+''.join(mxh(b) for b in order)

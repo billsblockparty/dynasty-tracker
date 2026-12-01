@@ -46,8 +46,8 @@ C={}
 for k in ('core','players'):C.update(json.load(gzip.open(os.path.join(RAWX,k+'.json.gz'))))
 A='https://api.sleeper.app/v1';S='https://api.sleeper.com';L=f'{A}/league/{LID}'
 LG=C[L];PL=C[f'{A}/players/nfl'];SCH=C[f'{S}/schedule/nfl/regular/{Y}']
-RN={1:'Convicts',2:"Homer's Heroes",3:'Team Ram Rod',4:'Team RIPMFL',5:'Reverse Apache Master',6:'Canton waitlist',7:'Nuts in the Face',8:"Bill's Block Party",9:'Mandingoes',10:'Cheating is Trying'}
-SH={1:"Convicts",2:"Homer's",3:"Ram Rod",4:"RIPMFL",5:"Apache",6:"Canton",7:"Nuts",8:"Bill's",9:"Mandingoes",10:"Cheating"}
+RN={1:'Convicts',2:"Homer's Heroes",3:'Team Ram Rod',4:'Team RIPMFL',5:'Reverse Apache Master',6:"Murphy's Law",7:'Nuts in the Face',8:"Bill's Block Party",9:'Mandingoes',10:'Cheating is Trying'}
+SH={1:"Convicts",2:"Homer's",3:"Ram Rod",4:"RIPMFL",5:"Apache",6:"Murphy's",7:"Nuts",8:"Bill's",9:"Mandingoes",10:"Cheating"}
 # ---------- remove the current season's state
 for f in ([] if BO else os.listdir(WS)):
     if re.match(r'(wk\d+|pull.*|po_home|po_proj|kick|weeks|stats|stats_detail|live|eff|skill_opt|ro_pg)\.json$',f):os.remove(os.path.join(WS,f))

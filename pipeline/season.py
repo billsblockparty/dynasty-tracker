@@ -11,13 +11,13 @@ with contextlib.redirect_stdout(io.StringIO()):
 act,mx,sched,season=_g['act'],_g['mx'],_g['sched'],_g['season']
 B,R,M,C,Pp,N,H_,T_,A,W_=_g['B'],_g['R'],_g['M'],_g['C'],_g['P'],_g['N'],_g['H'],_g['T'],_g['A'],_g['W']
 TEAMS=list(season)
-RID={"Convicts":1,"Homer's Heroes":2,"Team Ram Rod":3,"Team RIPMFL":4,"Reverse Apache Master":5,"Canton waitlist":6,"Nuts in the Face":7,"Bill's Block Party":8,"Mandingoes":9,"Cheating is Trying":10}
+RID={"Convicts":1,"Homer's Heroes":2,"Team Ram Rod":3,"Team RIPMFL":4,"Reverse Apache Master":5,"Murphy's Law":6,"Nuts in the Face":7,"Bill's Block Party":8,"Mandingoes":9,"Cheating is Trying":10}
 RN={v:k for k,v in RID.items()}
 if os.path.exists(P+'weeks.json'):
     for w,d in json.load(open(P+'weeks.json')).items():
         w=int(w);act[w]={RN[int(r)]:v for r,v in d['act'].items()};mx[w]={RN[int(r)]:v for r,v in d['mx'].items()}
         sched[w]=[(RN[a],RN[b]) for a,b in d['sched']]
-WKS={B:"Block Party",R:"Ram Rod",H_:"Homer's",Pp:"RIPMFL",M:"Mandingoes",C:"Convicts",A:"Apache",T_:"Cheating",W_:"Canton",N:"Nuts"}
+WKS={B:"Block Party",R:"Ram Rod",H_:"Homer's",Pp:"RIPMFL",M:"Mandingoes",C:"Convicts",A:"Apache",T_:"Cheating",W_:"Murphy's",N:"Nuts"}
 def build(G):
     W=range(1,G+1)
     def table(weeks):

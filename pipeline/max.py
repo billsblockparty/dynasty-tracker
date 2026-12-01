@@ -1,4 +1,4 @@
-B,R,M,C,P,N,H,T,A,W="Bill's Block Party","Team Ram Rod","Mandingoes","Convicts","Team RIPMFL","Nuts in the Face","Homer's Heroes","Cheating is Trying","Reverse Apache Master","Canton waitlist"
+B,R,M,C,P,N,H,T,A,W="Bill's Block Party","Team Ram Rod","Mandingoes","Convicts","Team RIPMFL","Nuts in the Face","Homer's Heroes","Cheating is Trying","Reverse Apache Master","Murphy's Law"
 act={1:{B:186.56,R:131.86,M:114.70,T:112.94,W:110.30,A:107.46,N:105.04,C:100.70,P:91.22,H:89.36},
 2:{C:148.36,M:138.18,P:133.26,H:125.72,N:121.58,R:118.64,B:101.32,T:79.38,A:66.90,W:56.40},
 3:{B:170.90,R:131.98,H:121.06,W:120.28,P:115.78,M:107.76,C:102.34,A:97.64,N:97.32,T:71.48},

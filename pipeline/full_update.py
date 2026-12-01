@@ -79,7 +79,7 @@ import season;importlib.reload(season)
 D=season.build(DONE)
 s=open(P+'data_block.js',encoding='utf-8').read()
 FUT=json.loads(re.search(r'const FUT=(\{.*?\});\n',s).group(1))
-SH={1:"Convicts",2:"Homer's",3:"Ram Rod",4:"RIPMFL",5:"Apache",6:"Canton",7:"Nuts",8:"Bill's",9:"Mandingoes",10:"Cheating"}
+SH={1:"Convicts",2:"Homer's",3:"Ram Rod",4:"RIPMFL",5:"Apache",6:"Murphy's",7:"Nuts",8:"Bill's",9:"Mandingoes",10:"Cheating"}
 m8={r[0]:(r[1],r[2]) for r in X8a['m8']}
 mp={r[0]:r[3] for r in X8a['m8'] if len(r)>3}  # each roster's week-NOW matchup players (2026-11-17); empty for older pulls
 def projtot(rid):return round(sum(PJ.get(p,[0])[0] for p in m8[rid][1]),2)

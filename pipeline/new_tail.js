@@ -1,7 +1,7 @@
 // FL(): the web fonts are still loading. The page stays hidden until they have loaded and the fitters have run on them, and every
 // fitter runs again on fonts.ready, so a fitter's first pass while they load is never seen: it is skipped (2026-11-04, WebKit memory).
 const FL=()=>!!(document.fonts&&document.fonts.status==='loading');
-const FN={"Ram Rod":"Team Ram Rod","Block Party":"Bill's Block Party","Bill's":"Bill's Block Party","Homer's":"Homer's Heroes","RIPMFL":"Team RIPMFL","Cheating":"Cheating is Trying","Nuts":"Nuts in the Face","Apache":"Reverse Apache Master","Canton":"Canton waitlist"},fn=n=>FN[n]||n;  // full team names everywhere
+const FN={"Ram Rod":"Team Ram Rod","Block Party":"Bill's Block Party","Bill's":"Bill's Block Party","Homer's":"Homer's Heroes","RIPMFL":"Team RIPMFL","Cheating":"Cheating is Trying","Nuts":"Nuts in the Face","Apache":"Reverse Apache Master","Murphy's":"Murphy's Law"},fn=n=>FN[n]||n;  // full team names everywhere
 const OPEN=new Set();
 const MAX=Math.max(...Object.values(T).map(d=>d[3]));
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");

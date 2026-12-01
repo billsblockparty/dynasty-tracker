@@ -19,7 +19,7 @@ R={_norm(k):v for k,v in R0.items()}
 TEAMS=list(T)
 G=len(WK[TEAMS[0]]);NOW=G+1;FIN=not any(FUT.values())
 RID={v:int(k) for k,v in X['rn'].items()}
-SHORT={"Team Ram Rod":"Ram Rod","Bill's Block Party":"Block Party","Homer's Heroes":"Homer's","Mandingoes":"Mandingoes","Team RIPMFL":"RIPMFL","Cheating is Trying":"Cheating","Convicts":"Convicts","Nuts in the Face":"Nuts","Reverse Apache Master":"Apache","Canton waitlist":"Canton"}
+SHORT={"Team Ram Rod":"Ram Rod","Bill's Block Party":"Block Party","Homer's Heroes":"Homer's","Mandingoes":"Mandingoes","Team RIPMFL":"RIPMFL","Cheating is Trying":"Cheating","Convicts":"Convicts","Nuts in the Face":"Nuts","Reverse Apache Master":"Apache","Murphy's Law":"Murphy's"}
 SHORT0=dict(SHORT);SHORT={k:k for k in SHORT}  # full team names everywhere; SHORT0 keeps the data-file short names
 FN=lambda n:{**{v:k for k,v in SHORT0.items()},"Bill's":"Bill's Block Party"}.get(n,n)
 # Owner's stated dynasty holds: never flagged as surplus or drop candidates.

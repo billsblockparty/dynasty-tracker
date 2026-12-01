@@ -77,7 +77,7 @@
   "2022 slot 6": "Team RIPMFL",
   "2022 slot 7": "Convicts",
   "2022 slot 8": "Bill's Block Party",
-  "2022 slot 9": "Canton waitlist",
+  "2022 slot 9": "Murphy's Law",
   "2022 slot 10": "Homer's Heroes",
   "2023 slot 1": "Nuts in the Face",
   "2023 slot 2": "Team Ram Rod",
@@ -87,13 +87,13 @@
   "2023 slot 6": "Convicts",
   "2023 slot 7": "Homer's Heroes",
   "2023 slot 8": "Reverse Apache Master",
-  "2023 slot 9": "Canton waitlist",
+  "2023 slot 9": "Murphy's Law",
   "2023 slot 10": "Team RIPMFL",
   "2024 slot 1": "Bill's Block Party",
   "2024 slot 2": "Cheating is Trying",
   "2024 slot 3": "Mandingoes",
   "2024 slot 4": "Nuts in the Face",
-  "2024 slot 5": "Canton waitlist",
+  "2024 slot 5": "Murphy's Law",
   "2024 slot 6": "Reverse Apache Master",
   "2024 slot 7": "Team Ram Rod",
   "2024 slot 8": "Convicts",
@@ -116,12 +116,6 @@
    "mfl_snapshot": null,
    "mfl_replay": "Bill's Block Party",
    "sleeper_start": "Bill's Block Party"
-  },
-  {
-   "pick": "2025 R1 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
   },
   {
    "pick": "2025 R1 (Cheating is Trying)",
@@ -148,6 +142,12 @@
    "sleeper_start": "Team Ram Rod"
   },
   {
+   "pick": "2025 R1 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
+  },
+  {
    "pick": "2025 R1 (Nuts in the Face)",
    "mfl_snapshot": null,
    "mfl_replay": "Convicts",
@@ -156,8 +156,8 @@
   {
    "pick": "2025 R1 (Reverse Apache Master)",
    "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2025 R1 (Team RIPMFL)",
@@ -173,12 +173,6 @@
   },
   {
    "pick": "2025 R2 (Bill's Block Party)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Nuts in the Face",
-   "sleeper_start": "Nuts in the Face"
-  },
-  {
-   "pick": "2025 R2 (Canton waitlist)",
    "mfl_snapshot": null,
    "mfl_replay": "Nuts in the Face",
    "sleeper_start": "Nuts in the Face"
@@ -203,6 +197,12 @@
   },
   {
    "pick": "2025 R2 (Mandingoes)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Nuts in the Face",
+   "sleeper_start": "Nuts in the Face"
+  },
+  {
+   "pick": "2025 R2 (Murphy's Law)",
    "mfl_snapshot": null,
    "mfl_replay": "Nuts in the Face",
    "sleeper_start": "Nuts in the Face"
@@ -238,12 +238,6 @@
    "sleeper_start": "Homer's Heroes"
   },
   {
-   "pick": "2025 R3 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
    "pick": "2025 R3 (Cheating is Trying)",
    "mfl_snapshot": null,
    "mfl_replay": "Cheating is Trying",
@@ -266,6 +260,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Mandingoes",
    "sleeper_start": "Mandingoes"
+  },
+  {
+   "pick": "2025 R3 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2025 R3 (Nuts in the Face)",
@@ -298,12 +298,6 @@
    "sleeper_start": "Bill's Block Party"
   },
   {
-   "pick": "2025 R4 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
    "pick": "2025 R4 (Cheating is Trying)",
    "mfl_snapshot": null,
    "mfl_replay": "Cheating is Trying",
@@ -326,6 +320,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Mandingoes",
    "sleeper_start": "Mandingoes"
+  },
+  {
+   "pick": "2025 R4 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2025 R4 (Nuts in the Face)",
@@ -354,20 +354,14 @@
   {
    "pick": "2026 R1 (Bill's Block Party)",
    "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
-   "pick": "2026 R1 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2026 R1 (Cheating is Trying)",
    "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2026 R1 (Convicts)",
@@ -386,6 +380,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Team Ram Rod",
    "sleeper_start": "Team Ram Rod"
+  },
+  {
+   "pick": "2026 R1 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2026 R1 (Nuts in the Face)",
@@ -418,12 +418,6 @@
    "sleeper_start": "Bill's Block Party"
   },
   {
-   "pick": "2026 R2 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Team Ram Rod",
-   "sleeper_start": "Team Ram Rod"
-  },
-  {
    "pick": "2026 R2 (Cheating is Trying)",
    "mfl_snapshot": null,
    "mfl_replay": "Mandingoes",
@@ -444,8 +438,14 @@
   {
    "pick": "2026 R2 (Mandingoes)",
    "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
+  },
+  {
+   "pick": "2026 R2 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Team Ram Rod",
+   "sleeper_start": "Team Ram Rod"
   },
   {
    "pick": "2026 R2 (Nuts in the Face)",
@@ -474,14 +474,8 @@
   {
    "pick": "2026 R3 (Bill's Block Party)",
    "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
-   "pick": "2026 R3 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2026 R3 (Cheating is Trying)",
@@ -506,6 +500,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Cheating is Trying",
    "sleeper_start": "Cheating is Trying"
+  },
+  {
+   "pick": "2026 R3 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2026 R3 (Nuts in the Face)",
@@ -538,12 +538,6 @@
    "sleeper_start": "Bill's Block Party"
   },
   {
-   "pick": "2026 R4 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
    "pick": "2026 R4 (Cheating is Trying)",
    "mfl_snapshot": null,
    "mfl_replay": "Cheating is Trying",
@@ -566,6 +560,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Convicts",
    "sleeper_start": "Convicts"
+  },
+  {
+   "pick": "2026 R4 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2026 R4 (Nuts in the Face)",
@@ -598,12 +598,6 @@
    "sleeper_start": "Bill's Block Party"
   },
   {
-   "pick": "2027 R1 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
    "pick": "2027 R1 (Cheating is Trying)",
    "mfl_snapshot": null,
    "mfl_replay": "Cheating is Trying",
@@ -620,6 +614,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Mandingoes",
    "sleeper_start": "Mandingoes"
+  },
+  {
+   "pick": "2027 R1 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2027 R1 (Nuts in the Face)",
@@ -640,12 +640,6 @@
    "sleeper_start": "Bill's Block Party"
   },
   {
-   "pick": "2027 R2 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
    "pick": "2027 R2 (Cheating is Trying)",
    "mfl_snapshot": null,
    "mfl_replay": "Cheating is Trying",
@@ -662,6 +656,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Mandingoes",
    "sleeper_start": "Mandingoes"
+  },
+  {
+   "pick": "2027 R2 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2027 R2 (Nuts in the Face)",
@@ -766,12 +766,6 @@
    "sleeper_start": "Homer's Heroes"
   },
   {
-   "pick": "2029 R1 (Canton waitlist)",
-   "mfl_snapshot": null,
-   "mfl_replay": "Canton waitlist",
-   "sleeper_start": "Canton waitlist"
-  },
-  {
    "pick": "2029 R1 (Cheating is Trying)",
    "mfl_snapshot": null,
    "mfl_replay": "Cheating is Trying",
@@ -788,6 +782,12 @@
    "mfl_snapshot": null,
    "mfl_replay": "Mandingoes",
    "sleeper_start": "Mandingoes"
+  },
+  {
+   "pick": "2029 R1 (Murphy's Law)",
+   "mfl_snapshot": null,
+   "mfl_replay": "Murphy's Law",
+   "sleeper_start": "Murphy's Law"
   },
   {
    "pick": "2029 R2 (Mandingoes)",
@@ -817,14 +817,6 @@
    "new_in_sleeper": [
     "4066"
    ]
-  },
-  "Canton waitlist": {
-   "mfl_end": 19,
-   "sleeper_import": 18,
-   "missing_in_sleeper": [
-    "11586"
-   ],
-   "new_in_sleeper": []
   },
   "Cheating is Trying": {
    "mfl_end": 19,
@@ -859,6 +851,14 @@
    "missing_in_sleeper": [
     "11559",
     "8208"
+   ],
+   "new_in_sleeper": []
+  },
+  "Murphy's Law": {
+   "mfl_end": 19,
+   "sleeper_import": 18,
+   "missing_in_sleeper": [
+    "11586"
    ],
    "new_in_sleeper": []
   },
