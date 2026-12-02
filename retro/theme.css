@@ -1434,3 +1434,20 @@ html.retro .sgw .sgk[data-d="9"]{padding-right:4.48px}
 /* ================= Records + TD reliance (brief NS-1b, 2026-11-30) =================
    Stats › Records pace strip: List pattern B's strip = --row-divider (= --blue-3 here) + the grain every retro head strip carries. */
 html.retro .pane-sx .sxt.rcch>.sxr.sxhd{background:var(--blue-3) var(--grain) 0 0/96px 96px repeat}
+/* ================= Playoffs › Final placings (brief FR-3a, 2026-12-02; second pass FR-3ab) =================
+   Structure and Classic values in pipeline/po_build.py placings() (section.lbx.pfpp = the Leaderboards panel, rows .lbr).
+   Retro Bracket view: the panel takes .bkx's spread-ring recipe (fill ring 12px in the panel's own fill, black 14px, hard
+   shadow 2px 2px 0 14px, radius 0, glow 12px out), so its painted left / right edges are .bkx's and its content sits on the
+   pane's content column (the LINEUPS head's x; padding 0, as .bkx). Gaps, painted edge to painted edge: 16px of clear ground
+   under .bkx (its paint ends 16px under its box; the panel's 14px above its box: 16 + 16 + 14 = 46px) and 16px over the
+   Glossary's ring (panel paint 16px under its box + 16px + the Glossary's 10px ring = 42px; the Glossary's own margin-top
+   24px stays, so the panel adds 18px). */
+html.retro .pane-po section.pox:has(>#pv-b:checked)>.pfpp{margin:46px 0 18px;padding:0;border:0!important;border-radius:0!important;
+  box-shadow:0 0 0 12px var(--deck),0 0 0 14px var(--black),2px 2px 0 14px var(--black)!important}
+html.retro .pane-po section.pox:has(>#pv-b:checked)>.pfpp::after{inset:-12px}
+/* ================= Playoffs › Bracket losers (brief FR-3a, 2026-12-02; FR-3ab) =================
+   Classic's .pbl{opacity:.62} (po_cols.py) put the loser's name / score at 3.41:1 on --blue-2 and 2.86:1 on the selected
+   --blue card. Retro paints the loser's text and seed chip at full strength (--peri-lt 6.19:1 / 4.80:1; winners white bold)
+   and only the loser's picture at Classic's .62 as the second cue. */
+html.retro .pbt.pbl{opacity:1}
+html.retro .pbt.pbl .pbav>.pba{opacity:.62}

@@ -204,6 +204,7 @@ links here ("Tracker"). Below, "the copy" means this page.
 | Playoffs, phones and desktop (bracket, game panels, matchup builder, schedule, lineups) | `LIVE` 2026-11-11 ("Game Day" below) | - |
 | Rosters, Drafts (list below 1100px and the board from 1100px) and Paper Trail (Picks, Players, the sheet with its two-column trade rows), phones and desktop (360P / 402P / 440P / 874L / 956L / 1440; every team, year, order, sort and colour mode, Glossary) | `LIVE` 2026-11-11 ("Pass 3" below) | - |
 | Stats (all 17 sections, every toggle, Glossary) and Team Hub (every team, Data and Trends, every week, Glossary), phones and desktop (360P / 402P / 440P / 874L / 956L / 1440) | `LIVE` 2026-11-11 ("Pass 4" below) | - |
+| 2025 season page (`/2025/`, year switch): every tab themed by the same theme (2021-24 stay Classic) | `LIVE` 2026-12-02 ("Decisions (2026-12-02, 2025 page in retro)" below) | the page is one page of about 635k elements (DESIGN.md §8) |
 
 **All twelve tabs are themed, phones and desktop (2026-11-12).** What is still open is listed under "Known issues / cleanup".
 
@@ -1797,6 +1798,22 @@ Open items, most visible first. Each names where it was found.
   (`.sxt.rcch>.sxr.sxhd`) = `--blue-3` + the grain every retro head strip carries (List pattern B's `--row-divider` strip, which is
   `--blue-3` here). Everything else (tables, rows, pictures, game rows, Team Hub tiles, the TD weekly strip, the TD % headline in
   `--label` = yellow, per-week lines `--text-dim` = `--peri-lt`) comes from Pass 4's rules unchanged.
+
+## Decisions (2026-12-02, 2025 page in retro)
+
+- Briefs FR-3a .. FR-3ad (Nicklaus approved 2026-12-02 16:59 ET, "go with recs").
+- `theme_build.py` themes `site/2025/index.html` when it exists (`past_pages()`, after the root is written): the root's patches 1-4,
+  7-9, the font block's URLs pointing one folder up (`../fonts/`: Martian Mono from the root's `site/fonts/`, no Google request).
+  A page already carrying `class="retro"` is left alone. A failure prints one line on stderr, leaves the Classic page and exits 0
+  (the root's own failure policy is unchanged). Year-button hrefs need no patch (`../2021/` .. `../2025/`, `../`).
+- Playoffs › Final placings (structure in `po_build.py`, DESIGN.md §6): in Bracket view the panel takes `.bkx`'s spread-ring recipe
+  (12px ring in the panel's own fill `--deck`, 14px black, hard shadow `2px 2px 0 14px`, radius 0, glow 12px out, padding 0), so
+  its painted edges are `.bkx`'s and its content sits on the LINEUPS head's x; margin 46px 0 18px = 16px of clear ground under
+  `.bkx`'s paint and over the Glossary's ring. Block "Playoffs › Final placings" at the end of theme.css.
+- Bracket losers: `.pbt.pbl` at opacity 1 (name / score `--peri-lt` 6.19:1 on `--blue-2`, 4.80:1 on the selected card; were 3.41 /
+  2.86 at Classic's .62), the loser's picture alone at .62 (`.pbt.pbl .pbav>.pba`); the seed chip unchanged (option A). Classic
+  keeps `.pbl{opacity:.62}` on the whole row.
+- Bracket connector lines leave from the bottom team row's centre (`po_cols.py`, both looks; DESIGN.md §6).
 
 ## Checks before shipping a change to the theme
 

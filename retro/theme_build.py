@@ -15,6 +15,7 @@ Reads: site/index.html (or site-classic/index.html, see above), site/p/*, site/b
 Writes: site/index.html (themed), site/fonts/ (Martian Mono), site/retro/tracker/index.html (a redirect to the root that keeps
 location.hash: the old address of the themed copy; retro/build.py replaces the whole site/retro/ folder, so this runs after it),
 site-classic/; removes site/DynastyStandings.html (moved to site-classic/: BBP no longer publishes it).
+Also themes site/2025/index.html (the year switch's 2025 page) when it exists: see past_pages() (FR-3a, never fatal).
 Any missing input or any marker that is not found exactly as expected: message on stderr, exit 1, and nothing under site/ is
 changed (site/index.html stays the Classic build, which is NOT fit to publish: the workflow step "Retro tracker theme" has no
 continue-on-error and sits before configure-pages / upload / deploy, so the last good deploy stays live). The themed page is
@@ -230,6 +231,36 @@ def publish(s, classic, fresh):
     write_atomic(os.path.join(SITE, 'index.html'), s)
 
 
+# the 2025 season page (year switch, 2026-12-02, brief FR-3a): the workflow step "Past seasons (year switch)" copies Classic's
+# 2025 page to site/2025/index.html; it gets the same patches as the root (1-4, 7-9), with the font URLs pointing at the root's
+# site/fonts/ (one folder up). Its year-button hrefs are already right at /2025/ (../2021/ .. ../2025/ ../): no patch. A page that
+# already carries class="retro" is left alone (a second local run). Never fatal: a failure prints one message on stderr and leaves
+# site/2025/index.html as it was (Classic), so the root still publishes. 2021-24 archive pages stay Classic.
+PAST = ('2025',)
+FONT_UP = FONT.replace('href="fonts/', 'href="../fonts/').replace('url(fonts/', 'url(../fonts/')
+
+
+def past_pages():
+    for y in PAST:
+        p = os.path.join(SITE, y, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        try:
+            s = open(p, encoding='utf-8').read()
+            if THEMED in s:
+                print(f'retro tracker: site/{y}/index.html already themed, left alone')
+                continue
+            out, _, v = build(s)
+            out = once(out, FONT, FONT_UP, f'{y} page font block')
+            need('href="fonts/' not in out and 'url(fonts/' not in out, f'{y} page: a font URL still points at {y}/fonts/')
+            write_atomic(p, out)
+            print(f'retro tracker: wrote site/{y}/index.html ({len(out.encode())} bytes, theme {v}; fonts from ../fonts/)')
+        except BaseException as e:
+            if isinstance(e, (KeyboardInterrupt, SystemExit)):
+                raise
+            print(f'retro tracker: site/{y}/index.html not themed (left as Classic): {e if isinstance(e, Bad) else repr(e)}', file=sys.stderr)
+
+
 def main():
     try:
         classic, fresh = classic_page()
@@ -242,6 +273,7 @@ def main():
             raise
         print(f'retro tracker: build failed, site/index.html not themed (not fit to publish): {e if isinstance(e, Bad) else repr(e)}', file=sys.stderr)
         sys.exit(1)
+    past_pages()
 
 
 if __name__ == '__main__':
