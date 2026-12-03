@@ -1815,6 +1815,17 @@ Open items, most visible first. Each names where it was found.
   keeps `.pbl{opacity:.62}` on the whole row.
 - Bracket connector lines leave from the bottom team row's centre (`po_cols.py`, both looks; DESIGN.md §6).
 
+## Decisions (2026-12-03, finished-season facts)
+
+- Briefs SIM-1 .. SIM-1d (Nicklaus approved 2026-12-03 00:27 ET). Structure only, in `pipeline/` (DESIGN.md §6 "Finished-season
+  facts"); **no theme rule was needed or added**, theme.css / theme.js unchanged.
+- The new markup rides on existing theme rules: the hero's two tiles on l.828 `html.retro .thx2 .tqod>div` (fill `--blue-3`,
+  radius 4px; `.tqo2` only changes the grid columns); the card's "Final" block on the Season sim block's `.dpc.so` cells (Martian
+  Mono 12px 700 labels, `--peri-lt` computed rgb(185,196,251); 15.5px 600 values), with "Missed" on `.z`; the table's last
+  column (Playoffs) on l.1095's `:last-child` padding-right 9px, so the right inset is main's (11px of ink).
+- Measured in retro (Chromium): hero height 164.17px = main; "Semi-final" 104.57px of ink in a 166.5px tile at 360P; card
+  rows Δ 0.00; "Missed" 6.19:1 / 4.80:1 on the plain / zebra row. tilechk (Classic 2025, nine widths) 0.
+
 ## Checks before shipping a change to the theme
 
 - `tools/tilechk.py`'s check against the copy at 360P 402P 440P, Dumb and Nerd, H2H and Median: 0 violations
