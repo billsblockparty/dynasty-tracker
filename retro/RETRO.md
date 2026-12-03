@@ -1813,6 +1813,8 @@ Open items, most visible first. Each names where it was found.
 - Bracket losers: `.pbt.pbl` at opacity 1 (name / score `--peri-lt` 6.19:1 on `--blue-2`, 4.80:1 on the selected card; were 3.41 /
   2.86 at Classic's .62), the loser's picture alone at .62 (`.pbt.pbl .pbav>.pba`); the seed chip unchanged (option A). Classic
   keeps `.pbl{opacity:.62}` on the whole row.
+- 2026-12-03 (BL-1c): Classic's loser rule now matches this treatment (`.pbl .pbav>.pba{opacity:.62}` in `po_cols.py`, row at
+  full strength); the themed pages are pixel-identical (the retro `.pbt.pbl{opacity:1}` rule is now redundant, kept).
 - Bracket connector lines leave from the bottom team row's centre (`po_cols.py`, both looks; DESIGN.md §6).
 
 ## Decisions (2026-12-03, finished-season facts)
