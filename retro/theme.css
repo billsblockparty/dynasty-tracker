@@ -120,8 +120,8 @@ html.retro header h1{color:var(--white)}
 html.retro .tgl,html.retro .dens>span,html.retro .eyebrow,html.retro .clock span{color:var(--yellow)}
 
 /* --- header chart --- */
-/* weekly league totals: at 360P Classic's four-digit values sit 0.25px apart (Martian Mono: 0.61px overlap); 11.5px and
-   tighter tracking below 440 CSS px leaves 2.5px or more */
+/* weekly bar labels (average team score, whole numbers since WA-1, 2026-12-03): 11.5px and tighter tracking below
+   440 CSS px; written for the old four-digit league totals (2.35px gap at 360P), kept: three-digit labels leave 7px or more */
 @media(max-width:440px){html.retro .wkc .wv{font-size:11.5px!important;letter-spacing:-.09em!important}}
 html.retro .wkc i.done .wrk{color:var(--black)}
 html.retro .wkc .wb i.fut{box-shadow:inset 0 0 0 1px var(--peri)}
