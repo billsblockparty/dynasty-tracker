@@ -106,6 +106,22 @@ export async function pullWeekly(get, D) {
 }
 
 // Playoff weeks 15-17: league-scored projections, home teams, kickoffs (same shape as po_pull.js)
+// finished playoff weeks (brief PD-1, 2026-12-04): Sleeper's brackets and the matchups of weeks 15 .. min(D, 17), D = the
+// UNCAPPED last complete NFL week, in the shape season_replay.py reads from its capture (po_results.py builds
+// po_actual.json from it). pl = name / position of every player in those weeks' players_points (the players-map
+// fallback the replay takes from its capture). No finished playoff week: { weeks: [] } and nothing else is fetched.
+export async function pullPoResults(get, D) {
+  const L = `${A}/league/${LEAGUE}`, weeks = [15, 16, 17].filter(w => w <= D);
+  if (!weeks.length) return { weeks };
+  const [bracket, losers, players, ...mw] = await Promise.all([get(`${L}/winners_bracket`), get(`${L}/losers_bracket`),
+    get(`${A}/players/nfl`), ...weeks.map(w => get(`${L}/matchups/${w}`))]);
+  const mu = {}, pl = {};
+  weeks.forEach((w, i) => { mu[w] = mw[i] || []; });
+  for (const m of Object.values(mu).flat()) for (const x of Object.keys((m && m.players_points) || {})) {
+    const p = players[x]; if (p && !(x in pl)) pl[x] = { full_name: p.full_name || null, position: p.position || null };
+  }
+  return { weeks, bracket: bracket || [], losers: losers || [], mu, pl };
+}
 export async function pullPlayoffs(get) {
   const L = `${A}/league/${LEAGUE}`;
   const [lg, ro, sch] = await Promise.all([get(L), get(`${L}/rosters`), get(`${S}/schedule/nfl/regular/${SEASON}`)]);

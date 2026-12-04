@@ -22,7 +22,7 @@ if MODE0 in('weekly','history'):
     subprocess.run(['node',P+'career.mjs'],cwd=P)  # Drafts tab: career points of every drafted player (never fatal)
 if mode=='weekly':
     st=json.loads(subprocess.run(['node',P+'pull.mjs','state'],check=True,cwd=P,capture_output=True,text=True).stdout)
-    D=st['done'];have=G()
+    D=st['done'];D0=D;have=G()  # D0 = uncapped (playoff results, brief PD-1)
     print('last complete week',D,'; data through week',have)
     if D>14:D=14  # regular season ends at week 14; playoffs are projected separately
     if D<=have and not force:
@@ -33,6 +33,9 @@ if mode=='weekly':
             sh('node',P+'pull.mjs','live',str(w));sh('python3',P+'score.py',P+'live.json','--no-build')
             sh('node',P+'pull.mjs','weekly',str(w));sh('python3',P+'full_update.py',str(w))
     sh('node',P+'pull.mjs','playoffs');sh('python3',P+'po_write.py')
+    # playoff results (brief PD-1, 2026-12-04): finished playoff weeks 15..min(D0,17) -> po_actual.json (Playoffs results,
+    # Final placings, FINP); completed-week, daily and push runs alike; no finished playoff week = file untouched; never fatal
+    subprocess.run(['python3',P+'po_results.py',str(D0)],cwd=P)
     if D<=have and not force:  # mid-week rebuild (daily 8:30 AM ET run, a code push): keep the current week's live scores instead of resetting them
         # current rosters (adds, drops, trades, IR / taxi) into rosters.json and wk<G+1>.json, week G+1 projections (2026-11-12); never fatal
         if subprocess.run(['node',P+'pull.mjs','midweek',str(have)],cwd=P).returncode==0:subprocess.run(['python3',P+'midweek.py',str(have)],cwd=P)

@@ -123,23 +123,9 @@ for w in range(1,REG+1):
 node('detail',f'1-{REG}');node('top',REG);node('playoffs');py('po_write.py')
 # ---------- playoff results (Weeks 15-17) in hist.json's week format: {week: {rid: [mid, pts, starters, bench], ...}}
 PO=J('pull_po.json');HM=J('hist.json')['m'];A8=J('pull_pts.json');M8=J('pull8.json')['META']
-POA={'bracket':C[f'{L}/winners_bracket'],'losers':C[f'{L}/losers_bracket'],'w':{},'m':{}}
-for w in (15,16,17):
-    home=set(PO['HOME'][str(w)]);pw=PO['PO'][str(w)];POA['w'][str(w)]={}
-    def ent(pid,pp):
-        pj,opp,tm=(pw.get(pid) or [0,None,None])
-        tm=tm or (M8.get(pid) or [None,None,None])[2] or (A8.get(pid) or [None,''])[1] or ''
-        o='' if not opp else (opp if tm in home else '@'+opp)
-        return f"{pid}|{tm}|{pj}|{pp}|{o}"
-    for m in C[f'{L}/matchups/{w}']:
-        if m['matchup_id'] is None:continue
-        pp=m.get('players_points') or {};st=[x for x in m['starters'] if x and x!='0']
-        assert abs(sum(pp.get(x,0) for x in st)-m['points'])<0.02,(w,m['roster_id'])
-        POA['w'][str(w)][str(m['roster_id'])]=[m['matchup_id'],m['points'],','.join(ent(x,pp.get(x,0)) for x in st),','.join(ent(x,v) for x,v in pp.items() if x not in st)]
-        for x in pp:
-            if x not in HM and x not in POA['m']:
-                mm=M8.get(x) or PL.get(x) and [PL[x].get('full_name') or x,PL[x].get('position')]
-                POA['m'][x]=[(mm or [x,'?'])[1],(mm or [x])[0]]
+# the one builder (po_results.py, brief PD-1 2026-12-04; run.py's weekly path uses it too); strict: the starter-sum check asserts
+sys.path.insert(0,WS);import po_results
+POA=po_results.build(C[f'{L}/winners_bracket'],C[f'{L}/losers_bracket'],lambda w:C[f'{L}/matchups/{w}'],(15,16,17),PO,HM,A8,M8,PL)
 W_('po_actual.json',POA)
 log('replay done')
 # ---------- build the site (.season/<year>/site)

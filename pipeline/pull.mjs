@@ -3,6 +3,8 @@
 //   node pull.mjs weekly D         -> pull_m7.json pull_pts.json pull8.json pull8a.json
 //   node pull.mjs midweek D        -> pull8.json pull8a.json, pull_m7.json RO/TP (week D matchups and pull_pts.json kept)
 //   node pull.mjs playoffs         -> pull_po.json
+//   node pull.mjs poresults D      -> stdout JSON: brackets + matchups of finished playoff weeks 15..min(D,17) (D uncapped;
+//                                     po_results.py runs it and writes po_actual.json)
 //   node pull.mjs live W           -> live.json (in-week scores for week W)
 //   node pull.mjs faab           -> pull_faab.json (FAAB budget and each roster's balance)
 //   node pull.mjs wire D           -> pull_wire.json (THE WIRE: unrostered players, week D+1 projections)
@@ -15,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lastCompleteWeek, pullWeekly, pullPlayoffs, pullLive, pullDetail, pullTop, pullWire, pullTeams, pullNfl } from './sleeper.mjs';
+import { lastCompleteWeek, pullWeekly, pullPlayoffs, pullLive, pullDetail, pullTop, pullWire, pullTeams, pullNfl, pullPoResults } from './sleeper.mjs';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const out = (f, o) => fs.writeFileSync(path.join(DIR, f), JSON.stringify(o));
 // Offline replay of a captured season (pull_season.mjs): DT_CACHE=history/raw/2025 answers every request from the capture
@@ -73,6 +75,9 @@ if (cmd === 'state') {
 } else if (cmd === 'playoffs') {
   out('pull_po.json', await pullPlayoffs(get));
   console.log('playoff pull ok');
+} else if (cmd === 'poresults') {
+  // brief PD-1: printed, not written; po_results.py checks it and writes po_actual.json (an error exits non-zero)
+  process.stdout.write(JSON.stringify(await pullPoResults(get, +arg)));
 } else if (cmd === 'live') {
   const wk = JSON.parse(fs.readFileSync(path.join(DIR, `wk${arg}.json`), 'utf8'));
   // per roster: a player listed on another roster in wk W (moved since it was written) still needs a row (2026-11-08)
@@ -108,4 +113,4 @@ if (cmd === 'state') {
   const x = await pullDetail(get, Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i));
   Object.assign(D, x); out('stats_detail.json', D);
   console.log('detail pull ok:', Object.entries(x).map(([w, v]) => `wk${w} ${Object.keys(v).length}`).join(', '));
-} else { console.error('usage: node pull.mjs state|weekly D|midweek D|playoffs|live W|detail a-b|teams W [full]|nfl D'); process.exit(2); }
+} else { console.error('usage: node pull.mjs state|weekly D|midweek D|playoffs|poresults D|live W|detail a-b|teams W [full]|nfl D'); process.exit(2); }
