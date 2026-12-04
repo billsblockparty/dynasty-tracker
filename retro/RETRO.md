@@ -1815,7 +1815,7 @@ Open items, most visible first. Each names where it was found.
   keeps `.pbl{opacity:.62}` on the whole row.
 - 2026-12-03 (BL-1c): Classic's loser rule now matches this treatment (`.pbl .pbav>.pba{opacity:.62}` in `po_cols.py`, row at
   full strength); the themed pages are pixel-identical (the retro `.pbt.pbl{opacity:1}` rule is now redundant, kept).
-- Bracket connector lines leave from the bottom team row's centre (`po_cols.py`, both looks; DESIGN.md §6).
+- Bracket connector lines leave from the bottom team row's centre (`po_cols.py`, both looks; DESIGN.md §6). Superseded 2026-12-03 (BK-1): the advancing team's row, see "Decisions (2026-12-03, bracket lines)".
 
 ## Decisions (2026-12-03, finished-season facts)
 
@@ -1827,6 +1827,22 @@ Open items, most visible first. Each names where it was found.
   column (Playoffs) on l.1095's `:last-child` padding-right 9px, so the right inset is main's (11px of ink).
 - Measured in retro (Chromium): hero height 164.17px = main; "Semi-final" 104.57px of ink in a 166.5px tile at 360P; card
   rows Δ 0.00; "Missed" 6.19:1 / 4.80:1 on the plain / zebra row. tilechk (Classic 2025, nine widths) 0.
+
+## Decisions (2026-12-03, bracket lines)
+
+- Briefs BK-1 .. BK-1c (Nicklaus approved 2026-12-03 22:01 ET, "go with recs"). Structure in `po_cols.py` (shared, DESIGN.md §6
+  "Playoffs › Bracket and Final placings"); **no theme rule changed**, theme.css / theme.js untouched.
+- What changed on the themed pages (root and 2025) with the shared geometry: a game card's line leaves from the advancing team's row
+  (was always the bottom row), a Wild Card won by its top-row team sends a straight stub across the column gap into the Semi Final
+  card's side (`.pbc.hz`; behind retro's 2px hard shadow less of it shows than in Classic), lit = the champion's path only (2025:
+  Block Party's bye and Semi Final lines; root, projected: Ram Rod's), stroke and key swatch declared 2px (Chromium painted 2px before).
+- Retro's own line rules still win (`html.retro .pbc:not(#_)` 1,2,1 / `.pbc.on` 1,3,1 over the Classic rules' 1,2,0 / 1,3,0): unlit
+  `--peri` rgb(139,157,248) 4.82-5.46:1, lit `--white` 12.22-13.86:1 on the ground (the 2026-11-21 sampled ground range), lit vs unlit
+  2.54:1, unchanged. Classic's selected-card border rule is `:root:not(.retro)`, so retro's selected card (white inner ring, black
+  border) is unchanged; retro's 4px card corner still beats Classic's new 10px bye corner.
+- Measured (Chromium, Playoffs, full page, main vs new, threshold 2/255): root 402P 13,605 px / 1440 2,923 px, 2025 402P 17,619 px /
+  1440 4,029 px differ, 0 of them outside the old and new connector / key boxes. Every other tab identical apart from raster noise (≤ 1/255, and
+  the root's Standings Nerd 1440 capture's 143 px, which two runs of main also show).
 
 ## Checks before shipping a change to the theme
 
