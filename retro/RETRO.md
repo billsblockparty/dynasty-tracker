@@ -1844,6 +1844,47 @@ Open items, most visible first. Each names where it was found.
   1440 4,029 px differ, 0 of them outside the old and new connector / key boxes. Every other tab identical apart from raster noise (≤ 1/255, and
   the root's Standings Nerd 1440 capture's 143 px, which two runs of main also show).
 
+## Decisions (2026-12-03, slate slabs)
+
+- 2026-12-03 · Matchups and Playoffs lineups, Slate order: one framed slab per slate (briefs SL-1 .. SL-1c; Nicklaus 2026-12-03 16:33 ET
+  with a screenshot: "not enough of a visual break between the slates, it's one big running blue background"; variant A approved
+  22:01 ET, with the status chip text to 11px). theme.css block "Slate slabs" at the end. Markup unchanged: `mu_build.py` already wraps
+  every slate in `.slx`, which is the slab. No new colour, no new token; Classic / YILM unchanged (DESIGN.md §8).
+- What main looked like (402P, pixel means, text hidden): the slate header `.slg` was the panel with a second grain layer (1.096:1 against
+  the ground), the SLATE line the panel itself (1.018:1), Running total / Needs a grained stripe (~1.09:1); the only edge was the rows'
+  black frame and foot; 22px of layout (20px visible) between slates and 18px above Bench. The eye read one blue field from rows to rows.
+- Recipe (every selector `html.retro :is(.pane-mu,.pane-po) .lsv>.slx…`):
+  - slab `.slx`: `margin: 26px var(--slm) 0` (`--slm` = the rows' own side margin: -10.5px; 0px for desktop Matchups >= 1100px, where
+    Classic's rows sit at 0); `box-shadow: 0 2px 0 0 var(--black)` (the rows' foot); `.slx::after` inset 0, `inset 0 0 0 1px var(--black)`,
+    z-index 3, pointer-events none (four edges; the rows' own frame lines paint the same pixels); rows inside `margin-inline: 0` (boxes
+    unchanged).
+  - band `.slg`: `--blue-3` + the existing `--grain`; padding 9.5px 16px 8.5px (6px of band above and below the 22px day tile, inside
+    the 1px frame and the 1px `--black` foot line, Classic's border kept); band 36px tall in layout (was 24px).
+  - stat lines `.slh` / `.slc`: `--blue-2` + `--grain` 96px (the rows' shade), padding-inline 16px; the Running total / Needs line stays
+    Classic's 1px `--black`.
+  - 24px of visible ground from a foot shadow to the next slab (26px layout); `.lsv{margin-bottom:26px}` collapses with the Bench strip's
+    18px, so the Bench strip after the last slab also gets 24px (Slate order only: `.lsv` is display:none in Position order).
+  - content 16px from the slab frame (the Bench strip's label inset): day tile, stat figures and BENCH share one left edge
+    (402P: frame 19.5, content 35.5; 874L 177.5 / 193.5; 1440 Matchups 452 / 468). Header and stat text sit 5.5px further in than
+    before on phones and Playoffs, 16px on desktop Matchups; the rows do not move.
+  - day tile on the band: fill = band (`--blue-3`, 1.00:1 by token, 1.06:1 from pixels with grain), carried by its ring and 1px shadow,
+    as the slate picker tiles; the bye slate's ring `--blue-2` (1.26:1 on the band) -> `--peri` (5.23:1), its label stays `--peri-lt`.
+  - stat labels `.slh em` / `.slc em` 10.5 -> 11px (line heights unchanged: 35.19 / 22.59 / 30.59px); status chip `.ss` 10.5 -> 11px,
+    padding 3px 6px 2px -> 2.5px 6px 2px (chip height 15.50px kept, band unchanged). Chip ink gaps (Chromium, device px read back to CSS
+    px), before -> after: 402P FINAL T 4.00 / B 4.33 -> 3.67 / 4.33, UPCOMING 3.33 / 4.00 -> 3.00 / 4.00, L / R 6.33-7.00 both;
+    1440 |T - B| <= 1.00 both (whole-pixel snapping; 2.75 / 1.75px padding flipped the bias per chip and was not kept).
+- Measured (Chromium; tokens are the lightest surface, grain only darkens): band vs ground 1.56:1 (was 1.10), stat lines vs ground 1.23
+  (was 1.02), band vs stat lines 1.27, rows vs ground 1.27 (unchanged), stat lines vs rows 1.03 (same shade on purpose, split by the
+  rows' black top frame). Lines inside the slab: band foot black vs band 1.58 / vs stat lines 2.00; Running total / Needs line 2.00;
+  stats -> rows frame 2.00; slab frame vs ground 2.57. Text on the slab: lowest 6.10:1 (loss delta 13px on `--blue-2`), labels 11px
+  `--peri-lt` 6.19, starters count 7.81, day tile labels 7.81-13.28; chip (rgba(0,0,0,.45) over the band = #121a2b, 1.31:1 darker than
+  the band) text 10.22 / 13.81 / 16.37 (`--peri-lt` / win / yellow); day-tile rings vs band: peri 5.23, win 10.55, yellow 12.52.
+  Smallest text on the slab 11px. Height at 402P: +16px a slate (band +12, gap +4) and +8px above Bench: Playoffs Optimal (4 slates)
+  +72px (0.07 screens of 1,028px), 5 slates +88px. Rows' boxes identical to the parent (360P / 402P / 1440; Playoffs Optimal / Actual,
+  Matchups current / past); Position order pixel-identical; outside the slate view only the containers grow; the pinned Points band /
+  Optimal total / nav are never covered (elementFromPoint, 0 of 435-555 samples); clipped / wrapped / outside 0; console errors 0.
+  Not measured: WebKit. Not changed: the rows' player-to-player line `--blue-3` on `--blue-2` 1.26:1 (rule 1).
+
 ## Checks before shipping a change to the theme
 
 - `tools/tilechk.py`'s check against the copy at 360P 402P 440P, Dumb and Nerd, H2H and Median: 0 violations

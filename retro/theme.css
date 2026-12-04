@@ -1451,3 +1451,28 @@ html.retro .pane-po section.pox:has(>#pv-b:checked)>.pfpp::after{inset:-12px}
    and only the loser's picture at Classic's .62 as the second cue. */
 html.retro .pbt.pbl{opacity:1}
 html.retro .pbt.pbl .pbav>.pba{opacity:.62}
+
+/* ================= Slate slabs (2026-12-03, briefs SL-1 .. SL-1c; RETRO.md "Decisions (2026-12-03, slate slabs)"): Slate view, one slab per slate.
+   Matchups + Playoffs Slate order (.lsv>.slx; markup unchanged: mu_build.py already wraps every slate in .slx = the slab).
+   band .slg = --blue-3 + --grain (the Points band / totals well fill), 1px --black foot, content 16px from the frame (the Bench strip label inset); stat lines .slh / .slc = --blue-2 + --grain
+   (the rows' shade), the Running total / Needs line 1px --black (Classic's); frame 1px --black on four sides (.slx::after, the rows draw the
+   same pixels); foot 0 2px 0 0 --black (the rows' recipe); 24px of visible ground from a foot shadow to the next slab (26px layout) and
+   to the Bench strip after the last slab; stat labels and the status chip 11px (Classic 10.5px, new_head.html .slh em / .slc em / .ss). No new colour, no new token.
+   Rows: x / width / height unchanged (the slab takes the rows' own side margin --slm; rows inside it 0). --- */
+html.retro :is(.pane-mu,.pane-po) .lsv{--slm:-10.5px;margin-bottom:26px}   /* rows' side margin (readability.css -10.5px; desktop Matchups 0); 26px = 24px of ground under the last foot shadow, collapses with the Bench strip's 18px */
+@media (min-width:1100px){html.retro .pane-mu .lsv{--slm:0px}}
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx{position:relative;margin:26px var(--slm) 0;box-shadow:0 2px 0 0 var(--black)}
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.cr.lu{margin-inline:0}
+/* four edges: one inset 1px --black frame over the slab's children */
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px var(--black)}
+/* band: the slab's top edge. 6px of band above and below the 22px day tile (1px frame above it, the 1px --black foot below) */
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.slg{background-color:var(--blue-3);padding:9.5px 16px 8.5px;border-bottom:1px solid var(--black)}
+/* stat lines: one quiet shade inside the slab (the rows' shade + grain); content 16px from the frame */
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.mcr:is(.slh,.slc){background-color:var(--blue-2)!important;background-image:var(--grain)!important;background-size:96px 96px!important;padding-inline:16px!important}
+/* labels to the 11px floor (Classic 10.5px !important) */
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.mcr:is(.slh,.slc)>em{font-size:11px!important}
+/* the bye slate's day tile ring --blue-2 is 1.26:1 on the band: --peri (5.23:1); its label stays --peri-lt */
+html.retro .lsv>.slx.sx-bye .slg b{--str:var(--peri)}
+/* status chip to the 11px floor (Classic .ss 10.5px, padding 3px 6px 2px, line-height 1): the chip keeps its 15.5px height (padding-top
+   takes the .5px) and the band its height */
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.slg .ss:not(#_){font-size:11px;padding:2.5px 6px 2px}
