@@ -55,6 +55,7 @@ html.retro:root{
   --faab:var(--white);
   --faab-ink:var(--black);
   --sh-hard:2px 2px 0 0 var(--black);
+  --sh-slab:2px 2px 0 1px var(--black);   /* the raised slate card's hard shadow, taken from its 2px ring (SL-2, 2026-12-04) */
   --sh-1:1px 1px 0 0 var(--black);
   --r-panel:2px;
   --chart-po-line:var(--peri);
@@ -1476,3 +1477,23 @@ html.retro .lsv>.slx.sx-bye .slg b{--str:var(--peri)}
 /* status chip to the 11px floor (Classic .ss 10.5px, padding 3px 6px 2px, line-height 1): the chip keeps its 15.5px height (padding-top
    takes the .5px) and the band its height */
 html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.slg .ss:not(#_){font-size:11px;padding:2.5px 6px 2px}
+/* ---- Slate cards (SL-2, 2026-12-04; RETRO.md "Decisions (2026-12-04, raised slate cards)"): raised slate cards, replace the SL-1 slab's edge. Slate order only (the Bench /
+   IR / Taxi rules key on the Slate-order radios; Position order untouched). Ring: solid 2px --black = one outline (outline-offset -1px: 1px
+   outside the box, 1px inside, over the rows' own side frame); retro --sh-hard (2px 2px) taken from the ring
+   (--sh-slab); corner var(--r-panel) outside the ring. Cards sit above the panel's inner glow (.mux::after / .pox::after, z 1: it greyed the outer
+   ring half) with z-index 2. Inset: --slm -7px, ring 4px off the panel frame on both sides (rows 7px narrower); desktop Matchups 0.
+   24px of visible ground before every card: margin 24 + 1 (next ring) + 3 (this shadow) = 28px. Bench / IR / Taxi: strip + rows, no
+   wrapper, ring drawn per element (downward spill covered by the next sibling); strip 36px = the band. --- */
+/* the ring is an outline (one shape); --sh-slab (token block) = the hard shadow taken from the ring */
+html.retro :is(.pane-mu,.pane-po) :is(.lus-a,.lus-o),html.retro :is(.pane-mu,.pane-po) .lsv{--slm:-7px}
+@media (min-width:1100px){html.retro .pane-mu :is(.lus-a,.lus-o),html.retro .pane-mu .lsv{--slm:0px}}
+html.retro :is(.pane-mu,.pane-po) .lsv{margin-bottom:28px}
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx{margin-top:28px;z-index:2;box-shadow:var(--sh-slab);outline:2px solid var(--black);outline-offset:-1px;border-radius:calc(var(--r-panel) - 1px);overflow:hidden;overflow:clip}
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx::after{border-radius:inherit}
+/* status chip by ink: 16px (3px over 2px under; a whole pixel, so its box never paints 15 / 16px), band height unchanged */
+html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.slg .ss:not(#_){padding:3px 6px 2px}
+html.retro :is(#lv-s:checked~.mwx,#blv-s:checked~.bkx,#plv-s:checked~.ppx,#plv-s:checked~.ppn) :is(.lus-a,.lus-o)>.msh.lbh{margin:28px var(--slm) 0!important;position:relative;z-index:2;padding-top:12.25px!important;padding-bottom:12.25px!important;border-radius:calc(var(--r-panel) - 1px) calc(var(--r-panel) - 1px) 0 0;
+  box-shadow:var(--sh-slab)!important;outline:2px solid var(--black);outline-offset:-1px}
+html.retro :is(#lv-s:checked~.mwx,#blv-s:checked~.bkx,#plv-s:checked~.ppx,#plv-s:checked~.ppn) :is(.lus-a,.lus-o)>.cr.lu{margin-inline:var(--slm)!important;z-index:2;box-shadow:-1px 0 0 0 var(--black),3px 0 0 0 var(--black)!important}
+html.retro :is(#lv-s:checked~.mwx,#blv-s:checked~.bkx,#plv-s:checked~.ppx,#plv-s:checked~.ppn) :is(.lus-a,.lus-o)>.cr.lu:is(:last-child,:has(+.msh)){border-radius:0 0 calc(var(--r-panel) - 1px) calc(var(--r-panel) - 1px)!important;box-shadow:-1px 0 0 0 var(--black),3px 0 0 0 var(--black),-1px 1px 0 0 var(--black),1px 1px 0 0 var(--black),2px 2px 0 1px var(--black)!important}
+html.retro :is(#lv-s:checked~.mwx,#blv-s:checked~.bkx,#plv-s:checked~.ppx,#plv-s:checked~.ppn) :is(.lus-a,.lus-o)>.cr.lu:is(:last-child,:has(+.msh))::before{border-radius:inherit!important}

@@ -1886,6 +1886,37 @@ Open items, most visible first. Each names where it was found.
   Optimal total / nav are never covered (elementFromPoint, 0 of 435-555 samples); clipped / wrapped / outside 0; console errors 0.
   Not measured: WebKit. Not changed: the rows' player-to-player line `--blue-3` on `--blue-2` 1.26:1 (rule 1).
 
+## Decisions (2026-12-04, raised slate cards)
+
+- 2026-12-04 · Matchups and Playoffs lineups, Slate order: every slate and every Bench / IR / Taxi block is one raised card (briefs SL-2c ..
+  SL-2e; Nicklaus 2026-12-04 09:14 ET with a screenshot of the YILM card: "this one is best, this is what all the trackers slate option
+  should look like, the elevated button look just like this"; 13:09 ET "go with recs and ship": the 2px corner, R2). theme.css block
+  "Slate cards (SL-2)" after "Slate slabs" and the token `--sh-slab` in `html.retro:root`. Markup unchanged. DESIGN.md §6 "Slate cards" holds
+  the shared structure and both sites' figures.
+- What changed from SL-1 (402P, CSS px): the slab's 1px inset `--black` frame + 2px foot line become a solid 2px `--black` ring drawn as
+  one `outline` (offset -1px: 1px outside the box, 1px over the rows' own side frame) + `--sh-slab` 2px 2px 0 1px `--black` (retro
+  `--sh-hard` taken from the ring): +1px of black on every edge, 3px of black right of the ring and under the card (SL-1: none on the
+  right, 2px under); corner `--r-panel` 2px outside the ring (1px inside), overflow clipped. Gaps: 24px of visible ground kept, layout
+  26px -> 28px between slabs (24 + 1 ring + 3 shadow), `.lsv` margin-bottom 26px -> 28px. `--slm` -10.5px -> -7px (set on `.lus-a/.lus-o`
+  and `.lsv`; Matchups from 1100px still 0): the ring sits 4px off the panel frame on both sides in Matchups (`.mux`) and Playoffs (`.bkx`
+  plate), where SL-1's slab was 1.5px from it; rows inside cards 7px narrower. Status chip 15.5px -> 16px (padding 2.5px 6px 2px -> 3px 6px
+  2px; band height unchanged): ink top / bottom within 0.34px at 402P (UPCOMING 4.00 / 3.67, LIVE 4.33 / 4.00, FINAL 4.34 / 4.00, BYE
+  4.32 / 3.98); 1440 UPCOMING 4 / 3 (round-letter overshoot at DPR 1), accepted.
+- Bench / IR / Taxi (Slate order only, keyed on the `#lv-s` / `#blv-s` / `#plv-s` radios): the same card. Strip `.msh.lbh` 33.5px -> 36px
+  (= the band; padding 12.25px), its 2px inset black lines replaced by the card's ring; middle rows `-1px 0` / `3px 0` black pieces; the
+  block's last row: side + bottom pieces + `2px 2px 0 1px`, bottom corners 1px inside; 28px layout before each card. Labels and tiles on
+  the slab's text / tile edges (402P Matchups 39 / 433 and 24 / 448 CSS px; spread 0.00 at 360P-1440).
+- The glow: `.mux::after` / `.pox::after` (inset 8px 3px `--glow`, z-index 1) painted over the outer half of the ring, which read as a
+  two-tone side (`#2B2B2B` + black). Cards, strips and rows in Slate order now take z-index 2 and sit above it; consequence: rows inside
+  cards no longer take the glow's tint near the panel edge (accepted).
+- Why 2px and not 6px (R6, mocked alongside): with a 6px corner the outline and the offset shadow leave a seam at every bottom corner
+  (7-10 device px per corner, luminance 10-28 on black; extra spread layers did not remove it); the last row's position tile loses 3.43 px²
+  per corner, 1.66px deep on the diagonal (R2: 0); and it would be the only 6px corner on the retro screen (panels 2px, buttons 3-4px).
+- Measured (Chromium, 402P): ring solid `#000` (6 device px left, 12 right with the shadow, 12 under); text unchanged from SL-1 (lowest
+  6.51:1, `.slc` figures); rows' boxes: x +3.5px, width -7px inside cards, heights 0.00 except 360P (two rows -0.50 / -0.23px from the
+  name fit); fit changes at 360P / 402P only (Matchups 3,139 / 800 name sizes, 10 game times "1p" at 360P; Playoffs 1,728 / 186 sizes);
+  Position order pixel-identical; pinned bands never covered; tilechk 0. Not measured: WebKit.
+
 ## Checks before shipping a change to the theme
 
 - `tools/tilechk.py`'s check against the copy at 360P 402P 440P, Dumb and Nerd, H2H and Median: 0 violations
