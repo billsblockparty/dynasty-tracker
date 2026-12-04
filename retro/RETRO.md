@@ -1827,6 +1827,7 @@ Open items, most visible first. Each names where it was found.
   column (Playoffs) on l.1095's `:last-child` padding-right 9px, so the right inset is main's (11px of ink).
 - Measured in retro (Chromium): hero height 164.17px = main; "Semi-final" 104.57px of ink in a 166.5px tile at 360P; card
   rows Δ 0.00; "Missed" 6.19:1 / 4.80:1 on the plain / zebra row. tilechk (Classic 2025, nine widths) 0.
+- 2026-12-03 (SIM-2c): the seeded state (Weeks 15-17, "Seeded" block, hero Seed / Playoffs tiles) rides the same theme rules; no theme change.
 
 ## Decisions (2026-12-03, bracket lines)
 
