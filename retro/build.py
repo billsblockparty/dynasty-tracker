@@ -153,10 +153,13 @@ def build():
         need(re.fullmatch(r'\d{4}', str(y)) and t in T, f'champions.json: {y}: {t!r} is not a current team name')
     champs = {y: ch[y] for y in sorted(ch)}
 
-    # ---------- 2 + 3 current week (wk{G+1}.json + FUT). No file (after the last regular-season week): both screens are skipped
+    # ---------- 2 + 3 current week (wk{G+1}.json + FUT). No file (after the last regular-season week): both screens are skipped.
+    # Regular season over (PD-2, 2026-12-04: no team has a FUT row for week G+1, mu_build's FIN rule; the daily run still writes
+    # wk15.json in Weeks 15-17): skipped as well, so the loop shows standings, Week G's results, almanac and champions
     mus, state = None, None
     wp = os.path.join(P, f'wk{G + 1}.json')
-    if os.path.isfile(wp):
+    nxt = any(isinstance(x, list) and x and x[0] == G + 1 for t in teams for x in FUT.get(t, []))
+    if os.path.isfile(wp) and nxt:
         wk = load(f'wk{G + 1}.json')
         need(isinstance(wk, dict) and isinstance(wk.get('out'), dict), f'wk{G + 1}.json: out missing')
         name_of = {v: k for k, v in rid_of.items()}
@@ -220,7 +223,7 @@ def main():
         os.chmod(OUT, 0o755)
         tmp = None
         print(f'retro: wrote site/retro/index.html + data.json ({len(html.encode())} + {len(data.encode())} bytes; week {D["G"]}, '
-              f'{"screens 2-3 skipped (no wk%d.json)" % (D["G"] + 1) if D["mus"] is None else D["wk"]}, v {D["v"]})')
+              f'{"screens 2-3 skipped (no wk%d.json, or the regular season is over)" % (D["G"] + 1) if D["mus"] is None else D["wk"]}, v {D["v"]})')
     except BaseException as e:
         shutil.rmtree(OUT, ignore_errors=True)  # never leave a stale or partial page
         if tmp:

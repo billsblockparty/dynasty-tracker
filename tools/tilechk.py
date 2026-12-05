@@ -29,13 +29,13 @@ JS='''(tol)=>{const out=[];let n=0;const C=document.createElement('canvas').getC
   if(Math.abs(up)>tol||Math.abs(dn)>tol)out.push(lab+' top '+(-up).toFixed(2)+' bottom '+dn.toFixed(2))});
  return {n,out}}'''
 U={'bbp':os.environ.get('TC_BBP','/home/claude/dynasty-tracker/site-classic/index.html'),  # BBP's Classic page (site/index.html is the retro theme since 2026-11-24)
-   'yilm':'/home/claude/yilm-tracker.github.io/.season/2026/site/index.html'}
+   'yilm':os.environ.get('TC_YILM','/home/claude/yilm-tracker.github.io/.season/2026/site/index.html')}
 bad=0
 with sync_playwright() as p:
     b=p.chromium.launch()
     for k,u in U.items():
       for w in (sys.argv[1:] or ['402','440','360','1440']):
-        pg,_d=device.new_page(b,w,1800);pg.route('**/api.sleeper.app/**',lambda r:r.abort());realfonts.setup(pg);pg.goto('file://'+u);pg.wait_for_timeout(1500)
+        pg,_d=device.new_page(b,w,1800);pg.route('**/api.sleeper.app/**',lambda r:r.abort());realfonts.setup(pg);pg.goto('file://'+u+'#standings');pg.wait_for_timeout(1500)
         for st in ('Dumb','Nerd'):  # the page loads in Dumb; click the other level and check again
           pg.click('label[for="%s"]'%('dn-lean' if st=='Dumb' else 'dn-full'));pg.wait_for_timeout(800)
           res=pg.evaluate(JS,TOL);bad+=len(res['out'])

@@ -2017,3 +2017,12 @@ Open items, most visible first. Each names where it was found.
 - Classic's page (`site-classic/index.html`) byte-identical to `pipeline/`'s build, before / after `retro/build.py` +
   `retro/theme_build.py`; `git status` shows only `retro/` (plus the documented one-liners). The themed page is served from
   `site/`, Classic from `site-classic/` (`retro/qa/README.md`).
+
+## Decisions (2026-12-04, PD-2: loop page in the playoffs)
+
+- `retro/build.py` (the /retro/ loop page): screens 2-3 (current week) are skipped when no team has a FUT row for week G+1, i.e. the
+  regular season is over (mu_build's `FIN` rule), as when `wk<G+1>.json` is missing. Before, the daily run's `wk15.json` made it fail
+  with "FUT[...]: no single week 15 row" from G = 14, which removed the loop page in Weeks 15-17. In the playoffs the loop shows
+  standings, Week 14's results, the almanac and the champions. Today's output (G = 12) is byte-identical. The bracket's in-progress
+  states (played / projected / undecided cards) are po_build.py / po_cols.py markup; retro styles them with its existing bracket rules
+  (no theme.css change).
