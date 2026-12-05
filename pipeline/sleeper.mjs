@@ -92,6 +92,7 @@ export async function pullWeekly(get, D) {
   const pull8 = { PJ, META, S8, K8 };
   const tr = t => ({ ts: t.status_updated, rids: t.roster_ids, adds: t.adds, picks: t.draft_picks, faab: t.waiver_budget, st: t.status });
   const pull8a = {
+    w: N,  // the week these matchups / lineups are for (PD-3, 2026-12-04: midweek.py checks it; S8 is empty in the playoffs)
     state, ss, pos: lg.roster_positions,
     // IR / taxi slot counts (2026-11-14, brief Q2: Matchups / Playoffs IR and Taxi bands); null when Sleeper omits them
     reserve_slots: (lg.settings || {}).reserve_slots ?? null, taxi_slots: (lg.settings || {}).taxi_slots ?? null,
@@ -118,7 +119,9 @@ export async function pullPoResults(get, D) {
   const mu = {}, pl = {};
   weeks.forEach((w, i) => { mu[w] = mw[i] || []; });
   for (const m of Object.values(mu).flat()) for (const x of Object.keys((m && m.players_points) || {})) {
-    const p = players[x]; if (p && !(x in pl)) pl[x] = { full_name: p.full_name || null, position: p.position || null };
+    // name as pullWeekly's META gives it (a team defense has no full_name: "Dallas Cowboys"); PD-3: the playoffs' daily pulls
+    // prepare Weeks 16-17, so a player seen only in Week 15 is no longer in pull8.json's META (po_results.py's first source)
+    const p = players[x]; if (p && !(x in pl)) pl[x] = { full_name: p.full_name || `${p.first_name || ''} ${p.last_name || ''}`.trim() || null, position: p.position || null };
   }
   return { weeks, bracket: bracket || [], losers: losers || [], mu, pl };
 }

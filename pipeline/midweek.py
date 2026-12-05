@@ -16,10 +16,13 @@ P=__DTP__;sys.path.insert(0,P)
 L=lambda f:json.load(open(P+f,encoding='utf-8'))
 DONE=int(sys.argv[1]);NOW=DONE+1
 G=int(re.search(r'const G=(\d+);',open(P+'data_block.js',encoding='utf-8').read()).group(1))
-if G!=DONE:print('midweek.py: files are through week',G,'not',DONE,'; nothing written');sys.exit(0)
+# PD-3 (2026-12-04): in the playoffs (G == 14) DONE may also be a finished playoff week (15, 16): run.py passes PW-1, and this
+# writes wk<PW>.json + kick.json[PW] for the bracket's live week; season figures (rosters.json ranks) stay through week G
+if G!=DONE and not (G==14 and 14<DONE<=16):print('midweek.py: files are through week',G,'not',DONE,'; nothing written');sys.exit(0)
 M7=L('pull_m7.json');A=L('pull_pts.json');X8=L('pull8.json');X8a=L('pull8a.json');HI=L('hist.json')
 PJ,META,S8,K8=X8['PJ'],X8['META'],X8['S8'],X8['K8']
 if min((s[0] for s in S8),default=NOW)!=NOW:print('midweek.py: pull8.json is not for week',NOW,'; nothing written');sys.exit(0)
+if X8a.get('w',NOW)!=NOW:print('WARNING midweek.py: pull8a.json is for week',X8a.get('w'),'not',NOW,'; nothing written',file=sys.stderr);sys.exit(0)   # PD-3
 RO={r['rid']:r for r in M7['RO']}
 def nm(pid):
     if pid in META and META[pid]:return META[pid][0]
@@ -32,7 +35,8 @@ def pos(pid):
 import season,roster_files as RF
 m8={r[0]:(r[1],r[2]) for r in X8a['m8']}
 mp={r[0]:r[3] for r in X8a['m8'] if len(r)>3}  # each roster's week-NOW matchup players (2026-11-17); empty for older pulls
-R=RF.rosters(RO,A,META,nm,pos,DONE,season.RID)
+if not m8:print('WARNING midweek.py: Sleeper has no week',NOW,'matchups yet; nothing written',file=sys.stderr);sys.exit(0)   # PD-3: keep the previous files
+R=RF.rosters(RO,A,META,nm,pos,min(DONE,G),season.RID)
 f=P+f'wk{NOW}.json';old=L(f'wk{NOW}.json') if _dt_os.path.exists(f) else None
 played=set((L('stats.json') if _dt_os.path.exists(P+'stats.json') else {}).get(str(NOW),{}))
 wk=RF.lineups(m8,RO,PJ,META,S8,K8,nm,pos,NOW,old=old,played=played,mp=mp)
@@ -48,7 +52,7 @@ for t,F in FUT.items():
     if not F or F[0][0]!=NOW or rid not in m8:continue
     opp=opp_of(rid)
     if F[0][1]!=SH[opp]:print('midweek.py: FUT',t,'week',NOW,'opponent',F[0][1],'!= Sleeper',SH[opp],'; FUT not changed');nf=-1;break
-if nf==0:
+if nf==0 and any(F and F[0][0]==NOW for F in FUT.values()):   # PD-3: the playoffs have no FUT week: data_block.js left alone
     for t,F in FUT.items():
         rid=season.RID[t]
         if not F or F[0][0]!=NOW or rid not in m8:continue
