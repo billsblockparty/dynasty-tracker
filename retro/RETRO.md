@@ -1917,6 +1917,23 @@ Open items, most visible first. Each names where it was found.
   name fit); fit changes at 360P / 402P only (Matchups 3,139 / 800 name sizes, 10 game times "1p" at 360P; Playoffs 1,728 / 186 sizes);
   Position order pixel-identical; pinned bands never covered; tilechk 0. Not measured: WebKit.
 
+## Decisions (2026-12-04, slate figures)
+
+- 2026-12-04 · Matchups and Playoffs lineups, Slate order: the slate figures run change, projection, points from the edge in, points against
+  the centre label on both sides (briefs SO-1 .. SO-1c; Nicklaus 2026-12-04 23:18 ET, option B: both scores in one glance). Structure, slots
+  and fallback are shared (DESIGN.md §6 "Slate view figures"); this theme adds, in theme.css block "Slate figures (SO-1)" after "Slate cards":
+  - Lower Slate score `--peri-lt`. Classic's `.slh>span` is `--label`, which this theme points at `--yellow`, so the LOWER score (and both
+    sides of a slate not started, and a tie) was the loudest colour on the card: yellow vs white luminance 1.06:1, more saturated than the
+    leader. A span without `.up` now takes `--peri-lt` (the theme's dim text, as the Running total figures); `.up` stays `--white` (white vs
+    `--peri-lt` 1.70:1). Contrast from pixels on the grained `--blue-2` row: 6.66:1 (fill `#B9C4FB`, row mean rgb(38.9, 57.4, 98.1));
+    6.19:1 on the flat token, the lightest pixel. Projection and change keep their colours; type treatment unchanged (T1 on every figure).
+  - Label spacer from this look's Points band: tighter side 29.30px (21.39px at ≤ 440px) minus the widest label's ink inset (.47px), so
+    `--sl-gap` 28.83 / 20.92px; `--sl-gap-min` 11.53px (12px of ink). Label `padding-right:.05em` cancels its -.05em trailing letter-spacing.
+  - Martian Mono side bearings (wght 700 / 600 / 500 parentheses, wdth 75, size-adjust 87.5%; canvas at 1000px in the built page) for the
+    ink offsets; the slots' hidden copies restate `letter-spacing:-.05em` (a pseudo-element inherits the parent's px value).
+  - Fallback (b) (word space between projection and change) is cancelled here: the widest figures fit at 360P with (a) alone (synthetic
+    `199.9 (188.8) −88.8` both sides: 13.10px of ink to the label).
+
 ## Checks before shipping a change to the theme
 
 - `tools/tilechk.py`'s check against the copy at 360P 402P 440P, Dumb and Nerd, H2H and Median: 0 violations
