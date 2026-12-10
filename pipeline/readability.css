@@ -1646,3 +1646,10 @@ button.sgt{text-shadow:inherit;text-transform:inherit;word-spacing:inherit;text-
 .board .r .nm button.sgt[data-d="1"]{--sgpr:3.56px}.board .r .nm button.sgt[data-d="2"]{--sgpr:4.05px}.board .r .nm button.sgt[data-d="3"]{--sgpr:3.82px}.board .r .nm button.sgt[data-d="4"]{--sgpr:4.58px}.board .r .nm button.sgt[data-d="5"]{--sgpr:4.86px}
 /* foot strip: the 11px text floor at <= 380px (the cutoff strips' 10.5px rule there does not apply to it) */
 @media(max-width:380px){#list>.pline.sgft{font-size:11px}}
+
+/* 2026-12-09 MU-15 C: Playoffs lineups (opened bracket game .bkx, matchup builder .ppx / .ppn) stay inside their panel.
+   Rows were widened 10.5px each side (.cr.lu{margin-inline:-10.5px}, as in Matchups), but the Playoffs panel has no side
+   padding, so they ran 10.5px past it (402P: rows 5.5-466.5, panel 16-456). Rows, and in Slate order the slate cards and
+   Bench / IR / Taxi blocks (--slm), now span the panel = the card and the Points band (16-456). Matchups unchanged. */
+.pane-po :is(.bkx,.ppx,.ppn) .lus .cr.lu{margin-inline:0}
+.pane-po :is(.bkx,.ppx,.ppn) :is(.lus-a,.lus-o,.lsv){--slm:0px}

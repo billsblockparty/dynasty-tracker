@@ -1781,6 +1781,26 @@ Open items, most visible first. Each names where it was found.
 37. Slate view surfaces: **already fixed by Game Day (pass 1)**: the Playoffs lineups gained the `.pox` plate; `--blue-2` measured behind
     every slate header and total line on Matchups and Playoffs. No change in cleanup job 1.
 
+
+## Decisions (2026-12-09, Matchups playoff weeks)
+
+Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro rules added, theme.css end of file:
+- **Round strips in the game picker** (block "2026-12-09 MU-15b: Matchups playoff-week round strips"): the strip is Classic's
+  `.msh.lbh` (Bench band) inside `.mpk`, so it takes this theme's Bench band as is (rule 1: `--blue-3` fill, 2px black inset lines
+  top and bottom, label `--yellow` 13.27:1 sampled, note `--peri-lt` 8.28:1, inner rule `--blue`, grain, 33.5px). One value is
+  the theme's own: `html.retro .pane-mu .mpk>.msh.lbh.mpg{margin-bottom:3.5px}`, so the label baseline -> the lower black line
+  (11.5px) equals that line -> the next tile (3.5px + the 8px grid gap); Classic uses 4.5px (its rule is the strip's edge). 18px above
+  a strip (the Bench band's `margin-top`). Bye note (Week 15): the note slot, 11px, full names (Bill's Block Party gets nothing extra).
+- **Playoffs lineups inside the panel** (block "2026-12-09 MU-15 C: Playoffs panels' slate cards / Bench blocks span the panel"):
+  `html.retro .pane-po :is(.bkx,.ppx,.ppn) :is(.lus-a,.lus-o,.lsv){--slm:0px}` (was −7px from this theme's own rule): slate cards
+  and Bench / IR / Taxi blocks span the panel, as the rows (Classic `.pane-po … .cr.lu{margin-inline:0}`).
+- Picker tiles of the playoff weeks are the regular tiles (rule 4 selected 1px case, PART 5): no theme change; the finished card's
+  "Seed" tile uses this theme's `.hrk .ch` figure as the Playoffs finished card does.
+- Checks: dark-ink audit (light ink only on the new strips and note: yellow / `--peri-lt` on `--blue-3`); text never touches a frame
+  (rule 11) on the strips: label ink 11px clear of the top line, 11.5px of the bottom line. MU-15c (2025 fixtures F1 / F2, Matchups,
+  `darkink.py` 402P / 1440, 84 states): 0 FAIL, 0 low; strip labels 13.15-13.22:1, bye note 8.25:1 (sampled). `gapf.py` 360P / 402P /
+  440P / 1440: 0 violations.
+
 ## Decisions (2026-11-28, Shotgun mode)
 
 - Block "Shotgun mode" at the end of theme.css (structure in pipeline/readability.css "SHOTGUN MODE"). Rank tile: one neutral recipe for every ranked team (`--badge`, white frame, white digit; no yellow, yellow = the bye tier). Week chips `.sgk`: `rgba(0,0,0,.45)`, `--peri-lt`, 2px radius, no shadow, weight 700. Player names / values `--white`; position pills `--black` on `--pos-*`, 2px radius. Foot strip label `--peri-lt`. Selected Shotgun button: `--badge` fill, white ink, 2px white inset ring. Caret and mug colour come from Classic's `--text-dim` mapping.
