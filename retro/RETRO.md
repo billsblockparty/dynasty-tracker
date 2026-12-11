@@ -200,7 +200,7 @@ links here ("Tracker"). Below, "the copy" means this page.
 | Standings, phones (360P / 402P / 440P / 874L; Dumb, Nerd, H2H, Median) | `LIVE` 2026-11-09; Glossary 2026-11-12; rank chips and streak tile on the one solid recipe 2026-11-12 (cleanup job 2) | - |
 | Standings, desktop (>= 1100px, incl. 956L: the table, the one-team-per-row cards with the Nerd column, Glossary; 1100 / 1240 / 1440 / 1920) | `LIVE` 2026-11-12 ("Pass 5" below); every rank chip on the solid recipe 2026-11-12 (cleanup job 2) | - |
 | Leaderboards, Players, The Wire, Compare, phones and desktop (360P / 402P / 440P / 874L / 956L / 1440; every stat, position, filter, Position / Team, Pts / per game, the eight Compare sections, menus, Glossary) | `LIVE` 2026-11-11 ("Pass 2" below) | - |
-| Matchups, phones and desktop (360P / 402P / 440P / 1100 / 1440 / 1920; every week, Lineup / Optimal, Position / Slate, Lean / Detailed, Colors, FINAL / LIVE / PROJ, week menu) | `LIVE` 2026-11-11 ("Game Day" below) | - |
+| Matchups, phones and desktop (360P / 402P / 440P / 1100 / 1440 / 1920; every week, Lineup / Optimal, Position / Slate, Lean / Detailed, Colors, FINAL / LIVE / PROJ, week menu) | `LIVE` 2026-11-11 ("Game Day" below); pre-game sim figures leave on start, "· Live" card header, SIM SUB row 2026-12-11 ("Decisions (2026-12-11, pre-game sim figures)" below) | SIM SUB names in `--yellow` until the on-bye list job |
 | Playoffs, phones and desktop (bracket, game panels, matchup builder, schedule, lineups) | `LIVE` 2026-11-11 ("Game Day" below) | - |
 | Rosters, Drafts (list below 1100px and the board from 1100px) and Paper Trail (Picks, Players, the sheet with its two-column trade rows), phones and desktop (360P / 402P / 440P / 874L / 956L / 1440; every team, year, order, sort and colour mode, Glossary) | `LIVE` 2026-11-11 ("Pass 3" below) | - |
 | Stats (all 17 sections, every toggle, Glossary) and Team Hub (every team, Data and Trends, every week, Glossary), phones and desktop (360P / 402P / 440P / 874L / 956L / 1440) | `LIVE` 2026-11-11 ("Pass 4" below) | - |
@@ -1781,6 +1781,22 @@ Open items, most visible first. Each names where it was found.
 37. Slate view surfaces: **already fixed by Game Day (pass 1)**: the Playoffs lineups gained the `.pox` plate; `--blue-2` measured behind
     every slate header and total line on Matchups and Playoffs. No change in cleanup job 1.
 
+
+## Decisions (2026-12-11, pre-game sim figures)
+
+Briefs WP-3 .. WP-3c (DESIGN.md §6 "Pre-game sim figures in Matchups"). No theme.css / theme.js change: every value is Classic's
+component carried by this theme's own rules.
+- **Sim figures leave on start** (picker Sim chip, card Sim pts / Sim win; playoff weeks Best lineup / Win chance): the started tile
+  is the finished tile (402P: "vs" 11.50px down, `g4vs` top 51.75px in the 130.5px tile, the same as a finished week's tile); the
+  card loses two 35.391px rows (−70.781px). `.g4sim small` computes to 11px (Classic's 10.5px declaration is overridden by
+  readability.css 11px).
+- **"· Live" in the card header** ("WEEK 14 · LIVE"): the card header's own text and style (`.mch>span`), as "· Final"; no colour.
+- **SIM SUB row**: label = this theme's row label (Martian Mono 13.5px, `--peri-lt`); line 1 = the on-bye list's player line,
+  Martian Mono 14px / 400 `--yellow` `#ffff6f` (kept for now, Nicklaus 2026-12-11 15:04 ET; revisit with the on-bye list), line 2
+  Martian Mono 12.5px `--peri-lt` `#b9c4fb`; on the card `--blue-2` `#2a3e6a`: 9.91:1 / 6.19:1 (lightest grain pixel 8.12 / 5.07).
+  Rows 46.797px (1 fill a side) / 86.594px (2 on a side) beside 35.391px rows. Fit (value-to-label gap, smallest card): 360P
+  64.25px, 402P 88.75, 440P 111.25, 874L 208.75, 1440 53.14; 956L two cards in the `LUA` form at 13px (12.52) and 12px (12.41).
+- Checks: light ink on the card's own surface (no dark ink, rule 3); `tilechk_r.py r` 360P .. 1440: 0.
 
 ## Decisions (2026-12-09, Matchups playoff weeks)
 
