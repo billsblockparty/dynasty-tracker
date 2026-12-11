@@ -1,4 +1,5 @@
 name: Build and publish site
+run-name: ${{ inputs.tag || github.event_name }}
 
 on:
   workflow_dispatch:
@@ -8,6 +9,11 @@ on:
         default: weekly
         type: choice
         options: [weekly, live, build, history]
+      tag:
+        description: run title (the run clock sets daily / live)
+        required: false
+        default: ''
+        type: string
   push:
     branches: [main]
     paths: ['pipeline/**', 'retro/**', '.github/workflows/**', '.github/live-trigger']
