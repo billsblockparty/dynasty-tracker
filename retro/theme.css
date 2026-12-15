@@ -1537,18 +1537,24 @@ html.retro .btx::after{content:"";position:absolute;inset:-12px;z-index:1;pointe
 html.retro .btx .btp{border-color:var(--black)!important}
 html.retro .btx .btr{background-image:var(--grain);background-size:96px 96px}
 html.retro .btx .bth{background:var(--blue-3) var(--grain) 0 0/96px 96px repeat}
-html.retro .btx .bth b{color:var(--yellow)}
+html.retro .btx .bth>b{color:var(--white)}
 html.retro .btx .btw{height:17px;padding:.667px 5px 0;border-radius:2px;font:700 11px/1 var(--display);letter-spacing:0!important;text-shadow:none;
   background:var(--win);color:var(--black);text-indent:calc(var(--ix,0em) + var(--iw,0px))}
+/* BT-2 status chips (the WON chip component, strip and rider): Open --label (yellow), Void --loss (--loss-lt), Settled --win, Triggered --faab (white); black ink. BT-2b: strip kind label white */
+html.retro .btx .bsc-open{background:var(--label)}html.retro .btx .bsc-void{background:var(--loss)}html.retro .btx .bsc-settled{background:var(--win)}html.retro .btx .bsc-triggered{background:var(--faab);color:var(--faab-ink)}
+html.retro .btx .btw{--bwph:0}html.retro .btx .btw[data-k]{--bwx:0px}html.retro .btx .btw[data-k=won]{--bwx:-.333px}   /* BT-2b label ink centring (--ix does the rest) */
 html.retro .btx .pz{color:var(--black)!important;border-radius:2px;letter-spacing:0!important;text-shadow:none;text-indent:calc(var(--ix,0em) + var(--iw,0px))}
 /* figures meet the centre line by glyph ink: Martian Mono 700 side bearings (em, right incl. -.05em tracking), the Slate figures' table;
    --bsx = the T1 shadow's 1px to the right of the left figure (its visible ink keeps 12px to the line) */
 html.retro .btx .bfg>b{--bsx:1px}html.retro .btx .bc0.bfg>b{--bfx:.25px}
 /* body padding by ink (measured from pixels, 402P): title cap + ascender overshoot, last line by its lowest glyph */
-html.retro .btx .btr{--btpt:17.6px;--btpb:11.9px;--btpd:14.3px;--btpv:15.2px;--btpw:13.4px;--btpr:19.5px;--btpl:13.8px;--btprd:19.1px;--brxp:12.8px;--bzy:.5px}
+html.retro .btx .btr{--btpt:16.9px;--btpb:14.24px;--btpd:15.03px;--btpr:19.8px;--btprd:16.5px;--brxp:12.8px;--bzy:.5px;--brrg:.67px;--bful:2.66px;--bfur:1px;
+  --btgt:14.84px;--btgtd:17.17px;--brlt:10px;--brlb:3px;--brlbp:4px;--brlbn:4.8px;--bfgt:14px;--bfgp:9.66px;--bskt:14.33px;--bsktf:15.5px;--bskp:13.66px;--brxt:16.33px;--bthy:0px}
+/* BT-2: coverage words -> status chip 8px of ink (Martian tracking + the 1px shadow) */
+html.retro .btx .bth .bst{margin-right:1.13px}
 /* right-hand status words (strip, rider): Martian's running tracking + the 1px shadow; ink incl. shadow on the 16px inset */
-html.retro .btx :is(.bth span,.brxh span,.bdh>span:last-child){margin-right:1.1px}
+html.retro .btx :is(.brxh span,.bdh>span:last-child){margin-right:1.1px}
 /* division tables (BT-1g): records' ink incl. the 1px shadow on the 16px inset; 16px of ink from the picks' lowest ink to the head line */
-html.retro .btx .bdw{margin-right:1px}html.retro .btx .bdv{--bdvt:15px}
+html.retro .btx .bdw{margin-right:1px}html.retro .btx .bdv{--bdvt:13.67px}
 html.retro .btx .bdr::before{background-image:var(--grain);background-size:96px 96px}   /* BT-1h zebra: the Standings rows' grain */
 html.retro .btx .bfg>b[data-l="0"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="0"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="1"]{--bl:0.0547}html.retro .btx .bfg>b[data-r="1"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="2"]{--bl:0.041}html.retro .btx .bfg>b[data-r="2"]{--br:-0.0035}html.retro .btx .bfg>b[data-l="3"]{--bl:0.041}html.retro .btx .bfg>b[data-r="3"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="4"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="4"]{--br:-0.0445}html.retro .btx .bfg>b[data-l="5"]{--bl:0.041}html.retro .btx .bfg>b[data-r="5"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="6"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="6"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="7"]{--bl:0.0547}html.retro .btx .bfg>b[data-r="7"]{--br:0.0102}html.retro .btx .bfg>b[data-l="8"]{--bl:0.041}html.retro .btx .bfg>b[data-r="8"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="9"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="9"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="-"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="-"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="–"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="–"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="+"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="+"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="−"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="−"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="±"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="±"]{--br:-0.0309}

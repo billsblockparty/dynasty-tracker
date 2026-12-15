@@ -2,6 +2,7 @@
  "_doc": [
   "Season-long side bets (Bets tab, BBP; bets_build.py). Add a bet by adding an object to 'bets'; nothing else to edit.",
   "id: number, unique. title: the bet in words. note: optional quiet line under the title.",
+  "label: optional, the bet's subject on the strip for 'text' / 'cond' bets (default \"Side bet\" / \"Playoff game\").",
   "sides: exactly two, [side A, side B]. owners: team names as in owners.json (one or more). pick: optional, one of",
   "  {player: Sleeper id (name / pos / nfl optional, else read from the pipeline)}, {nfl: team code, e.g. PHI},",
   "  {team: league team name}, {text: words}.",
@@ -13,7 +14,7 @@
   "  void if they cannot meet), 'text' (no tracking; open until 'status' says otherwise).",
   "riders: optional list on a bet: conditions on it, shown inside its block (never a bet of their own). Rider kind 'cond': title, game [A, B]: triggered if A knocks B out, not triggered if B wins the meeting, void if they cannot meet; status override 'open' | 'triggered' | 'not' | 'void' (+ 'reason').",
   "status: optional manual override 'open' | 'settled' | 'void'; winner: 0 (side A) or 1 (side B) with 'settled'.",
-  "amt / paid: optional, accepted, not shown yet."
+  "stake: optional, the stake in words, shown as written (e.g. \"$100 at 4-1\"); amt: optional number, shown as \"$50\" when there is no 'stake'; neither = \"TBD\". paid: true adds \"· Paid\". Every bet shows a Stake row (BT-2)."
  ],
  "season": 2026,
  "bets": [
@@ -44,12 +45,12 @@
       "player": "13417"
      }
     }
-   ]
+   ],
+   "amt": 50
   },
   {
    "id": 2,
    "title": "Bill's Block Party threepeat",
-   "note": "+400",
    "kind": "title",
    "team": "Bill's Block Party",
    "sides": [
@@ -73,13 +74,14 @@
    "riders": [
     {
      "kind": "cond",
-     "title": "Stake doubles if Mandingoes knock out Bill's Block Party in the playoffs",
+     "title": "Stake becomes $200 if Mandingoes knock Bill's Block Party out",
      "game": [
       "Mandingoes",
       "Bill's Block Party"
      ]
     }
-   ]
+   ],
+   "stake": "$100 at 4-1 · Carter wins $400, pays $100 if it misses"
   },
   {
    "id": 4,

@@ -2099,6 +2099,22 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
   6.3 / >= 3.6px; clip / ellipsis / wrap / under-11px / sideways scan, retro and Classic, 360P .. 1440: 0; `tilechk.py` 0 on both
   trackers. Known: label ink top / bottom balance in the pill and chip varies up to 3.8 device px in headless Chromium.
 
+## Decisions (2026-12-15, Bets balance; briefs BT-2 .. BT-2c)
+
+- **Strip:** kind label `.bth>b` white (was `--yellow`; the selector is narrowed so chips keep black ink), 16px, strip 32px; coverage
+  `.bst` `margin-right:1.13px` (8px of ink to the chip, its 1px shadow included). Status chips (`.btw .bsc`, the WON chip component:
+  17px, `.667px 5px 0`, Martian 700 11px, tracking 0, 2px corner, black ink): `.bsc-open` `--label` (yellow), `.bsc-void` `--loss`
+  (`--loss-lt`), `.bsc-settled` `--win`, `.bsc-triggered` `--faab` (white) with `--faab-ink`; the same chips carry rider states.
+- **Chip label centring:** `--bwph:0` (the box on a whole CSS px; Classic .667), label `translateY(.333px)`, `--bwx` 0 except WON
+  -.333px (`--ix` from theme.js item 4 does the rest): label ink 16 / 16, 13 / 13 device px at 402P (3x), WON 17 / 17, 13 / 14.
+- **Constants** (`.btr`, measured from pixels, 3x raster, page-aligned clip, 360P / 402P / 440P): `--btpt 16.9 --btpb 14.24 --btpd 15.03
+  --btpr 19.8 --btprd 16.5 --brxp 12.8 --bzy .5 --brrg .67 --bful 2.66 --bfur 1 --btgt 14.84 --btgtd 17.17 --brlt 10 --brlb 3 --brlbp 4
+  --brlbn 4.8 --bfgt 14 --bfgp 9.66 --bskt 14.33 --bsktf 15.5 --bskp 13.66 --brxt 16.33 --bthy 0` (px); `--bdvt` 13.67px; `--btpv`,
+  `--btpw`, `--btpl`, `--bsktp` (retro) removed (`--bsktp` falls back to Classic's 12.66px).
+- **Void bets:** body `--peri-lt`, pictures at .5, the position pill's fill `--peri-lt` with black ink (12.35:1).
+- **Checks:** `darkink.py` bets 402P / 440P / 1440: 0 FAIL, 0 low-contrast (real data 175 text nodes; states fixture 208); scan (clip,
+  ellipsis, under 11px, sideways, unallowed wraps) 0 at 360P .. 1440 and plain 360 / 402 / 440; `tilechk.py` 0 both trackers.
+
 ## Decisions (2026-12-15, side game; briefs SG-1 .. SG-1c)
 
 - **No theme rule added.** The side game (Matchups, live playoff week, BBP only; DESIGN.md §6 "Side game") is built from shared components and its CSS lives in mu_build.py; the retro look comes from rules already here: `.av` ring + offset (the tile's three pictures), the `.mcr` card rows, the lineup rows, and the game line's `.gwhen` inline-block offset, which the owner line reuses (it is built as a second game line), so its ink lands as the kickoff time's does.
