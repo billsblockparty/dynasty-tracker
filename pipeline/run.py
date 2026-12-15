@@ -46,6 +46,9 @@ if mode=='weekly':
     # playoff results (brief PD-1, 2026-12-04): finished playoff weeks 15..min(D0,17) -> po_actual.json (Playoffs results,
     # Final placings, FINP); completed-week, daily and push runs alike; no finished playoff week = file untouched; never fatal
     subprocess.run(['python3',P+'po_results.py',str(D0)],cwd=P)
+    # Bets tab (brief BT-1d, 2026-12-15): the players of bets.json's player-v-player bets in weeks 15 .. min(D0, the bets' last week)
+    # -> bets_pts.json (committed by Save season data); only when bets.json exists; never fatal (one WARNING bets pull, file kept)
+    if os.path.exists(P+'bets.json'):subprocess.run(['node',P+'bets_pull.mjs',str(D0)],cwd=P)
     if D<=have and not force:  # mid-week rebuild (daily 8:30 AM ET run, a code push): keep the current week's live scores instead of resetting them
         # current rosters (adds, drops, trades, IR / taxi) into rosters.json and wk<G+1>.json, week G+1 projections (2026-11-12); never fatal
         # PD-3 (2026-12-04): in the playoffs (regular season complete) the current week is the bracket's PW (15 + the finished playoff

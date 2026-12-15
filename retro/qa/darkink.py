@@ -177,6 +177,8 @@ def run(tok):
         click('gl-s');audit('the-wire/glossary')
     if WANT('drafts'):
         tab('drafts');audit('drafts/default');sweep('drafts','',{'*':1,'dfy':6},set())
+    if WANT('bets'):
+        tab('bets');audit('bets/default')
     if WANT('paper-trail'):
         SHEET="()=>{const b=[...document.querySelectorAll('.pane-pt .ptv-k .ptk')].filter(e=>e.getClientRects().length&&e.querySelector('.ptxn'));const c=b.find(e=>+e.querySelector('.ptxn').textContent.trim()>=2)||b[0];if(c)c.click();return !!c}"
         tab('paper-trail');audit('paper-trail/picks');sweep('paper-trail','',{'*':1,'pty':8},set())

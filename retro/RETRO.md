@@ -2079,3 +2079,21 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
   standings, Week 14's results, the almanac and the champions. Today's output (G = 12) is byte-identical. The bracket's in-progress
   states (played / projected / undecided cards) are po_build.py / po_cols.py markup; retro styles them with its existing bracket rules
   (no theme.css change).
+
+## Decisions (2026-12-15, Bets tab; briefs BT-1 .. BT-1d)
+
+- **Block:** theme.css "Bets" (scoped `html.retro .btx`; structure and Classic in `pipeline/bets_build.py`). Overrides only: the section =
+  the Paper Trail plate (`.ptx` recipe: `--blue-2` + 12px plate `0 0 0 12px var(--blue-2)`, 2px black frame `0 0 0 14px`, 2px hard
+  offset `2px 2px 0 14px`, the glow `::after` inset -12px `inset 0 0 8px 3px var(--glow)`); the bets panel `.btp` frame black; rows
+  `.btr` + `--grain` at 96px; strip `.bth` `--blue-3` + grain, kind label `--yellow`; WON chip `.btw` = the Paper Trail sheet's
+  move-type tile (17px, `.667px 5px 0` padding, Martian 700 11px, tracking 0, T0, 2px corner) on `--win` with black ink; position
+  pill `.pz` = `.pts .pz` (black ink, 2px corner, tracking 0); figures' side bearings = the Slate-figure Martian 700 table (`--bl` /
+  `--br`) with `--bsx:1px` (the T1 shadow) and `--bfx:.25px` on the left figure; the right-hand status words (strip, rider)
+  `margin-right:1.1px` so their ink, shadow included, ends on the 16px inset; body padding constants `--btpt 17.6px`, `--btpb 11.9px`,
+  `--btpd 14.3px`, `--btpv 15.2px`, `--btpw 13.4px`, `--btpr 19.5px`, `--btpl 13.8px`, `--btprd 19.1px`, `--brxp 12.8px`, pill nudge `--bzy .5px`
+  (measured from pixels, Chromium 360P / 402P / 440P).
+- **theme.js item 4:** two entries, `['.btx .pz',700,0]` and `['.btx .btw',700,1]` (`--ix`, ink-centred across).
+- **Checks run** (Chromium; WebKitGTK not installed in the sandbox): `darkink.py` (new `bets` state) 402P / 440P / 1440: 0 FAIL,
+  0 low-contrast; frame gaps from pixels: chip ink >= 5px left / right (balanced within 0.4 device px), >= 3.9px top / bottom, pill
+  6.3 / >= 3.6px; clip / ellipsis / wrap / under-11px / sideways scan, retro and Classic, 360P .. 1440: 0; `tilechk.py` 0 on both
+  trackers. Known: label ink top / bottom balance in the pill and chip varies up to 3.8 device px in headless Chromium.
