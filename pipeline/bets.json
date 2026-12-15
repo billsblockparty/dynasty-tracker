@@ -9,6 +9,7 @@
   "  such as 'rec'; weeks [first, last]; higher wins unless 'lower': true),",
   "  'title' (team: league team; side A wins if that team wins the title, side B if it is out),",
   "  'cond' (game: [team, team]: decided by a playoff game between the two; the side that owns the game's winner wins;",
+  "  'div' (div: an NFL division, e.g. 'NFC East'; sides' picks {nfl: team}; weeks [1, 18]: the side whose team has the better division place wins once the last week is final; places from W-L-T by win % (a tie = half a win), level teams share a place; level at the end = open until a manual 'status' / 'winner'). Scores: ESPN's scoreboard via bets_pull.mjs.",
   "  void if they cannot meet), 'text' (no tracking; open until 'status' says otherwise).",
   "riders: optional list on a bet: conditions on it, shown inside its block (never a bet of their own). Rider kind 'cond': title, game [A, B]: triggered if A knocks B out, not triggered if B wins the meeting, void if they cannot meet; status override 'open' | 'triggered' | 'not' | 'void' (+ 'reason').",
   "status: optional manual override 'open' | 'settled' | 'void'; winner: 0 (side A) or 1 (side B) with 'settled'.",
@@ -83,7 +84,7 @@
   {
    "id": 4,
    "title": "Eagles finish above Cowboys in the NFC East",
-   "kind": "text",
+   "kind": "div",
    "sides": [
     {
      "owners": [
@@ -101,12 +102,17 @@
       "nfl": "DAL"
      }
     }
+   ],
+   "div": "NFC East",
+   "weeks": [
+    1,
+    18
    ]
   },
   {
    "id": 5,
    "title": "Bills finish above Patriots in the AFC East",
-   "kind": "text",
+   "kind": "div",
    "sides": [
     {
      "owners": [
@@ -124,6 +130,11 @@
       "nfl": "NE"
      }
     }
+   ],
+   "div": "AFC East",
+   "weeks": [
+    1,
+    18
    ]
   }
  ]

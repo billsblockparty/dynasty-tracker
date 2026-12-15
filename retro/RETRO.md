@@ -2093,6 +2093,7 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
   `--btpd 14.3px`, `--btpv 15.2px`, `--btpw 13.4px`, `--btpr 19.5px`, `--btpl 13.8px`, `--btprd 19.1px`, `--brxp 12.8px`, pill nudge `--bzy .5px`
   (measured from pixels, Chromium 360P / 402P / 440P).
 - **theme.js item 4:** two entries, `['.btx .pz',700,0]` and `['.btx .btw',700,1]` (`--ix`, ink-centred across).
+- **Division bets (BT-1f .. BT-1i, 2026-12-15):** no place figures since BT-1g (the BT-1f ordinal bearing entries are removed). The division table `.bdv` takes the Classic structure (DESIGN.md §6 Bets) with four retro values in theme.css "Bets": `--bdvt` 15px (picks' lowest ink to the head's cap 16.0-18.0px), records' `margin-right` 1px and the head's "W-L" +1.1px (ink incl. the 1px shadow on the 16px inset), and the zebra rows' `--grain` on `.bdr::before` (BT-1h; shades `--blue` / `--blue-2`, the Standings rows', 1px `--blue-3` dividers). Rows `--white` (picks) / `--peri-lt` (others, logos at .5): 8.16 / 10.52:1 and 4.80 / 6.19:1 on the two shades. darkink 0 FAIL / 0 low-contrast at 402P / 440P / 1440 (stub data); clip scan 0.
 - **Checks run** (Chromium; WebKitGTK not installed in the sandbox): `darkink.py` (new `bets` state) 402P / 440P / 1440: 0 FAIL,
   0 low-contrast; frame gaps from pixels: chip ink >= 5px left / right (balanced within 0.4 device px), >= 3.9px top / bottom, pill
   6.3 / >= 3.6px; clip / ellipsis / wrap / under-11px / sideways scan, retro and Classic, 360P .. 1440: 0; `tilechk.py` 0 on both
