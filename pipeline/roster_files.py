@@ -3,7 +3,7 @@ import os as _dt_os;__DTP__=_dt_os.path.dirname(_dt_os.path.abspath(__file__)).r
 #   rosters(): rosters.json, ro_ranks.json, ro_pg.json  (section 4 of full_update.py until 2026-11-12)
 #   lineups(): wk<NOW>.json + kick.json[NOW]            (section 6 of full_update.py until 2026-11-12)
 # Inputs are the pull files of `node pull.mjs weekly D` (RO = pull_m7 RO, A = pull_pts, META/PJ/S8/K8 = pull8, m8 from pull8a).
-import json
+import json,sys
 P=__DTP__
 L=lambda f:json.load(open(P+f,encoding='utf-8'))
 INJ={'Questionable','Doubtful','Out','IR','PUP','Sus'}
@@ -48,6 +48,10 @@ def lineups(m8,RO,PJ,META,S8,K8,nm,pos,NOW,old=None,played=(),mp=None):
     NFL team and opponent of his row, as teams.py does; old rows are matched within the same roster only. old=None
     (completed-week pull) writes a fresh week."""
     home8={h for w_,a_,h in S8 if w_==NOW}
+    if not home8:   # HM-1 (2026-12-15): a pull8.json from before the S8 fix had no playoff weeks; po_write.py's po_home.json has them
+        try:home8=set(json.load(open(P+'po_home.json')).get(str(NOW)) or [])
+        except Exception:home8=set()
+        if not home8:print('WARNING roster_files: no home-team list for week',NOW,'(pull8.json S8, po_home.json); wk%d.json home = []'%NOW,file=sys.stderr)
     prev={(r_,p[0]):p for r_,X in (old or {}).get('out',{}).items() for p in X['st']+X['bn']}
     out={}
     for rid,(mid,st) in m8.items():
