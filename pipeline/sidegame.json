@@ -1,0 +1,33 @@
+{
+ "week": 15,
+ "label": "Side game",
+ "note": "One-off Week 15 game between the two halves of the winners bracket. To change a lineup, edit a row: [slot, Sleeper player id (team code for a defense), the fantasy team he comes from].",
+ "sides": [
+  {"name": "Ball Knowers",
+   "teams": ["Team Ram Rod", "Reverse Apache Master", "Bill's Block Party"],
+   "lineup": [
+    ["QB", "6770", "Team Ram Rod"],
+    ["RB", "11586", "Reverse Apache Master"],
+    ["RB", "8151", "Bill's Block Party"],
+    ["WR", "7547", "Team Ram Rod"],
+    ["WR", "6801", "Bill's Block Party"],
+    ["TE", "8130", "Reverse Apache Master"],
+    ["FLEX", "9221", "Team Ram Rod"],
+    ["K", "11539", "Reverse Apache Master"],
+    ["DEF", "SEA", "Bill's Block Party"]
+   ]},
+  {"name": "The Schedule",
+   "teams": ["Homer's Heroes", "Team RIPMFL", "Cheating is Trying"],
+   "lineup": [
+    ["QB", "4984", "Homer's Heroes"],
+    ["RB", "4034", "Team RIPMFL"],
+    ["RB", "7594", "Cheating is Trying"],
+    ["WR", "7564", "Team RIPMFL"],
+    ["WR", "6786", "Homer's Heroes"],
+    ["TE", "4217", "Team RIPMFL"],
+    ["FLEX", "13345", "Cheating is Trying"],
+    ["K", "3451", "Homer's Heroes"],
+    ["DEF", "TB", "Cheating is Trying"]
+   ]}
+ ]
+}

@@ -2097,3 +2097,8 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
   0 low-contrast; frame gaps from pixels: chip ink >= 5px left / right (balanced within 0.4 device px), >= 3.9px top / bottom, pill
   6.3 / >= 3.6px; clip / ellipsis / wrap / under-11px / sideways scan, retro and Classic, 360P .. 1440: 0; `tilechk.py` 0 on both
   trackers. Known: label ink top / bottom balance in the pill and chip varies up to 3.8 device px in headless Chromium.
+
+## Decisions (2026-12-15, side game; briefs SG-1 .. SG-1c)
+
+- **No theme rule added.** The side game (Matchups, live playoff week, BBP only; DESIGN.md §6 "Side game") is built from shared components and its CSS lives in mu_build.py; the retro look comes from rules already here: `.av` ring + offset (the tile's three pictures), the `.mcr` card rows, the lineup rows, and the game line's `.gwhen` inline-block offset, which the owner line reuses (it is built as a second game line), so its ink lands as the kickoff time's does.
+- **Checks** (retro, from pixels): tile 130.5px = a real tile; points figure ink 5.3 / 4.81 / 4.81 / 3.81px under the last line's ink at 360P / 402P / 440P / 1440 = the real rows; slate cards at `--slm` −7px (0 from 1100px) as the real lineups.
