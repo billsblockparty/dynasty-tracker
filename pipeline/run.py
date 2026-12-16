@@ -69,8 +69,10 @@ if mode=='weekly':
     subprocess.run(['python3',P+'trades.py'],cwd=P)  # Compare / Stats > Trades: new league trades from the Paper Trail pull (never fatal)
     subprocess.run(['node',P+'pull.mjs','top',str(G())],cwd=P)  # Players tab: top players by position (never fatal)
     # new stats data (brief newstats-data 2026-11-17): NFL stat lines of completed weeks 1..D, schedule, matchup lists ->
-    # nfl_wk.json.gz (read by nflx.py; committed by Save season data). Weekly and midweek runs alike; never fatal
-    subprocess.run(['node',P+'pull.mjs','nfl',str(D)],cwd=P)
+    # nfl_wk.json.gz (read by nflx.py; committed by Save season data). Weekly and midweek runs alike; never fatal.
+    # PS-4d (2026-12-16): through the playoff weeks too (D0 = Sleeper's uncapped last complete week, at most 17: the player sheet's
+    # game log); readers that cover the regular season only cap inside themselves (sx_data.tdrel, bets_build.metric)
+    subprocess.run(['node',P+'pull.mjs','nfl',str(min(D0,17))],cwd=P)
     sh('node',P+'pull.mjs','detail',f'1-{G()+1}')  # full stat lines for the Detailed view (all played weeks + current)
     # current NFL teams (trades/signings since the last completed-week pull) into the current week's files; never fatal
     if subprocess.run(['node',P+'pull.mjs','teams',str(G()+1),'full'],cwd=P).returncode==0:subprocess.run(['python3',P+'teams.py'],cwd=P)

@@ -184,8 +184,8 @@ try:
                         _nt=_f[1] if len(_f)>1 else ''
                         # bye = kick.json has the week and the player's NFL team has no game in it (the rule fut_lu.mp uses)
                         _by='bye' if (_nt and str(_w) in _KSG and _nt not in _KSG[str(_w)]) else ''
-                        _SGT.setdefault(_tm,[]).append([int(_w),_SGM.get(_pid,['',_pid])[1],round(_pt,2),_SGM.get(_pid,[''])[0] or '',_nt,_by])
-        d+='// shotgun list: starters at zero or less (and empty slots), completed weeks only: team -> [[week, player, points, pos, nfl team, kind ""|"bye"|"empty"], ...]\nconst SGT='+json.dumps(_SGT,ensure_ascii=False)+';\n'
+                        _SGT.setdefault(_tm,[]).append([int(_w),_SGM.get(_pid,['',_pid])[1],round(_pt,2),_SGM.get(_pid,[''])[0] or '',_nt,_by,_pid])   # [6] = Sleeper id (PS-4: the name opens the player sheet)
+        d+='// shotgun list: starters at zero or less (and empty slots), completed weeks only: team -> [[week, player, points, pos, nfl team, kind ""|"bye"|"empty", sleeper id], ...]\nconst SGT='+json.dumps(_SGT,ensure_ascii=False)+';\n'
 except Exception as _e:print('shotgun tally skipped:',_e)
 # standings seed numerals (Jaguars Rivalries art): 1-2 alabaster patch (bye), 3-6 gold glow (playoffs), 7+ white shadow
 import base64 as _b64r
@@ -249,7 +249,11 @@ if _dt_os.path.exists(P+'paper_build.py') and _PTA:
         _t,_l,_c=_PTA
         h=h.replace(f'<input type="radio" name="tab" id="{_t}" class="lr tabr">',f'<input type="radio" name="tab" id="{_t}" class="lr tabr"><input type="radio" name="tab" id="tab-pt" class="lr tabr">',1)
         h=h.replace(f'<label for="{_t}" class="tpo">{_l}</label>',f'<label for="{_t}" class="tpo">{_l}</label><label for="tab-pt" class="tpo">Paper Trail</label>',1)
-        h=h.replace(f'  <div class="pane pane-{_c}">','  <div class="pane pane-pt">\n  '+open(P+'paper_section.html',encoding='utf-8').read()+f'\n  </div>\n  <div class="pane pane-{_c}">',1)
+        # player sheet (PS-4, 2026-12-16): the sheet shell + psheet.js sit OUTSIDE the Paper Trail pane (any tab opens it; lazy.py cuts panes
+        # only); psheet_build.py writes this season's game logs (current season only: a past season's page has History only)
+        _PSH=open(P+'paper_sheet.html',encoding='utf-8').read() if _dt_os.path.exists(P+'paper_sheet.html') else ''
+        if _dt_os.environ.get('DT_PAST')!='1' and _PSH:sp0.run(['python3',P+'psheet_build.py'])
+        h=h.replace(f'  <div class="pane pane-{_c}">','  <div class="pane pane-pt">\n  '+open(P+'paper_section.html',encoding='utf-8').read()+'\n  </div>\n  '+_PSH+f'\n  <div class="pane pane-{_c}">',1)
         _PTCSS=open(P+'paper_css.css',encoding='utf-8').read()+'#tab-pt:checked~.pane-pt{display:block}'
 # Bets tab (brief BT-1, 2026-12-15): Game Day, after Playoffs; bets_build.py writes bets_section.html / bets_css.css only when
 # bets.json exists. new_tail.js's group list and hash maps gain the tab only here, so a page without bets keeps its bytes.

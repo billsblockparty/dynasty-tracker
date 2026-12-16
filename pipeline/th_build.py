@@ -492,7 +492,7 @@ def draft_view(t):
         rd,pk,slot,orig,by,pl,pos,nfl=r;on=bool(s) and s in mine
         dot='<i class="tqfo" role="img" title="On the roster" aria-label="On the roster"></i>' if on else ''
         return (f'<div class="tqfk{"" if on else " tqfx"}" style="--pc:{DB.PC.get(pos or "","var(--line)")}"><span class="tqfrn" aria-label="Round {rd}">{rd}</span><i class="dfn"><b>{rd}.{pk:02d}</b><span>{e(pos or "")}</span></i>'
-                f'<span class="tqfn"><b title="{e(str(pl).replace("FootballTeam","Football Team"))}">{e(str(pl).replace("FootballTeam","Football Team"))}</b>{DB.badge(nfl).replace('<em class="nfl','<em class="nfl tm',1) if nfl else ""}</span>{dot}</div>')
+                f'<span class="tqfn"><b title="{e(str(pl).replace("FootballTeam","Football Team"))}"{f' data-ps="{e(s)}" role="button" tabindex="0" aria-label="Open {e(str(pl))}"' if s else ""}>{e(str(pl).replace("FootballTeam","Football Team"))}</b>{DB.badge(nfl).replace('<em class="nfl','<em class="nfl tm',1) if nfl else ""}</span>{dot}</div>')
     def block(y,typ,R,rows,cls):
         rr=[(r,s) for r,s in rows if r[4]==t];n=len(rr);k=sum(1 for r,s in rr if s and s in mine)
         # year label (TD-7d, Nicklaus 2026-11-25 10:20 ET): the year alone, big (.tqfyn); the startup adds the small word STARTUP

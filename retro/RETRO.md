@@ -2119,3 +2119,17 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
 
 - **No theme rule added.** The side game (Matchups, live playoff week, BBP only; DESIGN.md §6 "Side game") is built from shared components and its CSS lives in mu_build.py; the retro look comes from rules already here: `.av` ring + offset (the tile's three pictures), the `.mcr` card rows, the lineup rows, and the game line's `.gwhen` inline-block offset, which the owner line reuses (it is built as a second game line), so its ink lands as the kickoff time's does.
 - **Checks** (retro, from pixels): tile 130.5px = a real tile; points figure ink 5.3 / 4.81 / 4.81 / 3.81px under the last line's ink at 360P / 402P / 440P / 1440 = the real rows; slate cards at `--slm` −7px (0 from 1100px) as the real lineups.
+
+## Decisions (2026-12-16, player sheet; briefs PS-4 .. PS-4d)
+
+- **Where:** retro/theme.css blocks "Player sheet (PS-4 mock ...)", "Player sheet framing (PS-4c)" and "Player sheet ship pass (PS-4d)"; structure in
+  pipeline/paper_build.py / psheet.js (DESIGN.md §6 "Player sheet"). No theme.js change.
+- **Panels and strips** (the Bets look): black frame via `--frame`, strip `--blue-3` + `--grain` 96px from 0 0, label white, `--plhy` 0,
+  right-hand words `--plqr` 1.1px (Martian tracking + the 1px shadow on the 16px inset). **Wells** `--blue-3` (`--row-divider`), one step darker
+  than the panel; chips unchanged (rgba(0,0,0,.45)).
+- **Head band:** one surface: the first head cell's `::after`, sized to the band by stFit, `--row-divider` + `--grain` 96px from 0 0, so the
+  grain runs on across cells and both rows (per-cell grain showed seams at every cell edge); padding `--plbt` 9.667px / `--plbb` 10.333px.
+  Sticky with both rows as one block.
+- **Rows:** `--grain` 96px per row (the Bets / Standings rows). Figures' last glyph ink on the cell edge: Martian Mono wdth 75 wght 600 / 700 right
+  side bearings x .875 (`td>b[data-e]`). vs / at on the figures' baseline, logo on their cap centre: `.gp` top 2.4px, `.gha.ht.h` -.68px,
+  `.gha.ht.r` -1.52px. Kickoff time `--label` (the lineup game line's yellow).

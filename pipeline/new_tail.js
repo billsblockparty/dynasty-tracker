@@ -90,7 +90,7 @@ function sgOrd(){const W={};H.forEach(t=>W[t]=sgW(t));return [...H].sort((a,b)=>
   for(let i=0;i<Math.max(x.length,y.length);i++){const p=x[i]?x[i][0]:0,q=y[i]?y[i][0]:0;if(p!==q)return q-p}return H.indexOf(a)-H.indexOf(b)}).map(t=>[t,W[t]])}
 function sgPl(p){if(p[5]==='empty')return `<div class="sgp sge0"><span class="sgpn"><b class="sgpe">Empty slot</b></span><span class="sgpv">–</span></div>`;
   const ps=(p[3]||'').toUpperCase(),nf=p[4]?`<em class="nfl n-${esc(p[4])}"><span class="ct">${esc(p[4])}</span></em>`:'';
-  return `<div class="sgp"><span class="sgpn">${ps?`<i class="pz p-${ps.toLowerCase()}">${esc(ps)}</i>`:''}<b class="sgpb" data-full="${sgQ(p[1])}">${esc(p[1])}</b>${nf}${p[5]==='bye'?'<small class="sgby">BYE</small>':''}</span><span class="sgpv">${sgF(p[2])}</span></div>`}
+  return `<div class="sgp"><span class="sgpn">${ps?`<i class="pz p-${ps.toLowerCase()}">${esc(ps)}</i>`:''}<b class="sgpb" data-full="${sgQ(p[1])}"${p[6]?` data-ps="${esc(p[6])}" role="button" tabindex="0" aria-label="Open ${sgQ(p[1])}"`:''}>${esc(p[1])}</b>${nf}${p[5]==='bye'?'<small class="sgby">BYE</small>':''}</span><span class="sgpv">${sgF(p[2])}</span></div>`}
 function sgDraw(){const O=sgOrd();
   // competition ranks (pass 2): 1 + the number of teams with more shotguns; ties share (1, 2, 3, 3, 5, 5, 7); zero teams share theirs (SG-3; was '–')
   document.getElementById('list').innerHTML='<section class="tcard sgb">'+O.map(([t,W],i)=>{const n=W.length,op=n&&SGO.has(t),id='sgx-'+i,k=1+O.filter(([,x])=>x.length>n).length;
