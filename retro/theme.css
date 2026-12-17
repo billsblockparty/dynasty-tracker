@@ -1699,3 +1699,19 @@ html.retro .cmx .mtg>.mtf>.mprev{margin:0}html.retro .cmx .mtg>.mtf>.mprev+.mpre
    trailing tracking - first glyph's left bearing (Martian Mono table), added to the left padding (the cell does not move). Best player: no 5px row margin under the last row (12px = 12px above the switch) */
 html.retro :is(.mcard>.mcmp,.cmx .mcmp)>.mcr>em:not(#_){padding-left:calc(14px + var(--eml,0px))}
 html.retro .cmx .cbpw>.cr:last-child{margin-bottom:0!important}
+/* ---- Compare head (FR-3, 2026-12-17). Scoped to .cmx; the .lbc pills elsewhere (Leaderboards, Players, Stats, nav) are untouched.
+   (1) Meeting tiles (.mtg) take the team tile's surface (.mcard.chead): --blue, 2px black frame, 4px corner, the 2px 2px black hard
+   shadow; the foot band .mtf keeps its well. (2) One gap: section keys -> team tile -> meeting tiles -> SEASON (and the first block of
+   every other view) 16px frame to frame = the page's block gap (the 16px between Compare blocks), 14px of clear ground under each 2px
+   shadow; new_tail.js __cmHd puts the key grid on a whole CSS px and makes the key grid, team tile and meeting row whole CSS px tall,
+   so every block below lands on a whole px (--gcsn 0) and the three gaps draw the same device pixels. (3) Section keys raised in the
+   team pickers' recipe (.dd summary: --blue-3, 1px black, 4px corner, --sh-hard); the selected key keeps the badge (--seg-on) and casts
+   the same shadow; 9px between keys both ways (7px of clear ground beyond each 2px shadow). */
+html.retro .cmx .mtg:not(#_){background:var(--blue)!important;border:2px solid var(--black)!important;border-radius:4px!important;box-shadow:var(--sh-hard)!important}
+html.retro .cmx .lbc.csub:not(#_){gap:9px!important}
+html.retro .cmx .lbc.csub label:not(#_){box-shadow:var(--sh-hard)!important}
+/* (FR-3) the key's ink centred on its face by its glyphs alone: the old - 1px (it centred ink + the 1px text shadow) is dropped */
+html.retro .cmx .lbc.csub label:not(#_){text-indent:calc(var(--ix,0em) + var(--it,.05em) + var(--iw,0px))}
+/* FR-3b (M2): beside a Last meeting tile with its foot band, the Next tile's lines stay at the top (label / figure / caption on the Last
+   tile's baselines; the spare room falls at the bottom). Replaces FR-2f's centred content. */
+html.retro .cmx .mtgs:has(.mtf)>.mtg:not(:has(>.mtf)):not(#_){justify-content:flex-start}

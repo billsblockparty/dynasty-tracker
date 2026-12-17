@@ -2158,3 +2158,16 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
   Seed row figures carry main's tones (`.gold` `--yellow`, `.g` `--win`, `.b` `--loss-lt`, !important over `.up`).
 - **FR-2g:** `--eml` on rail labels (theme.js item 8, left padding `calc(14px + var(--eml))`: ink centred within 0.17px); Best player's last
   row without its 5px margin (12px = 12px); one card-name form and size per card (shared `fcfit`).
+
+## Decisions (2026-12-17, Compare head; briefs FR-3 .. FR-3c; Nicklaus approved the FR-3b mock, "go with recs")
+
+- **Where:** retro/theme.css block "Compare head (FR-3, 2026-12-17)" (end of file); theme.js item 8 calls `window.__cmHd` (new_tail.js)
+  first, before its `--gcsn` pass. Structure (16px gaps, `--cmk` key columns, whole-px helper) in pipeline/cmp_build.py + new_tail.js
+  (DESIGN.md §6 "Game card framing", Compare head).
+- **Meeting tiles** `.cmx .mtg` = the team tile's recipe: `--blue`, 2px `--black`, 4px corner, `--sh-hard` (was `--blue-2` = the
+  panel, 1px). Foot band `.mtf` unchanged. Beside a footed Last tile the Next tile is top-aligned (`justify-content:flex-start`, over
+  FR-2f's centring).
+- **View keys** `.cmx .lbc.csub` = the team pickers' recipe (`--blue-3`, 1px black, 4px) + `--sh-hard`, selected badge + the same
+  shadow; gutters 9px (overrides the 760-1099px 3px rule; columns snapped by `__cmHd`); text-indent `--ix + --it + --iw` (the old
+  -1px dropped). Gaps: 14px of clear ground beyond every 2px shadow down the head.
+- **Contrast** on the tile: yellow 7.69, white 8.16, `--peri-lt` 4.80 (dim score, caption).

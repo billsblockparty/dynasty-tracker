@@ -241,6 +241,7 @@
   function br(t,w,last){var B=window.__gcB,C=window.__gcC;if(!B||!C||!t)return 0;var i=C.indexOf(last?t.charAt(t.length-1):t.charAt(0)),g=B[w];return i<0||!g?0:g[2*i+(last?1:0)]*K/1000}
   function mk(){var m=document.createElement('i');m.style.cssText='display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline';return m}
   function run(){
+    if(window.__cmHd)window.__cmHd();   // FR-3: Compare head rhythm first (new_tail.js), so the --gcsn pass below sees the final layout
     var E=[].filter.call(document.querySelectorAll(SEL),function(e){return e.offsetParent}),W=[];
     E.forEach(function(e){var cs=getComputedStyle(e),t=(e.textContent||'').replace(/\s+/g,' ').trim();if(cs.textTransform==='uppercase')t=t.toUpperCase();
       var fs=parseFloat(cs.fontSize)||0,ls=parseFloat(cs.letterSpacing)||0,w=wt(cs);
