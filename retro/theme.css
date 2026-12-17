@@ -487,18 +487,6 @@ html.retro .cr .cn.b>.pq{padding-left:1px}
   /* "N on bye": centred on the ink of "b" and "y" (2.8px to the ring); the pill keeps Classic's 18.8px */
   html.retro .mby{display:inline-block;line-height:1;text-box:trim-both cap alphabetic;padding:4.3px 8px 6.1px}
 }
-/* "Week rank N": Classic's fitter sizes this chip beside the 11.5px label and gives it a 7.25px digit: 0.4 to 2px to the frame, under
-   rule 11 at any digit size worth reading. No tile here: the rank is a figure in the label's own size (11.5px), centred on the chip's
-   box, in the tier colour. The fitter's inline !important styles pin the digit's own size, so the figure is drawn by ::after from
-   data-tx (set by theme.js item 4: CSS cannot copy a text node into content) and Classic's digit is hidden.
-   .385em: Classic's fitter leaves this chip 4.43px above the label's cap centre (in Classic too, every width: the label is a flex
-   item, where a baseline marker does not sit on the baseline); the figure is put back on the label's cap band */
-html.retro .hrk .ch:not(#_){background:none!important;box-shadow:none!important;position:relative}
-html.retro .hrk .ch.gold:not(#_){color:var(--yellow)!important}html.retro .hrk .ch.last:not(#_){color:var(--loss)!important}   /* a figure, not a tile: it keeps its digit colour (job 3, item 4: the base chip rule now sets black ink for the solid tiles) */
-html.retro .hrk .ch .ct{-webkit-text-fill-color:transparent!important}   /* not visibility:hidden: Classic's fitter must still measure it */
-html.retro .hrk .ch::after{content:attr(data-tx);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11.5px/1 var(--display);
-  letter-spacing:0!important;white-space:nowrap;text-indent:calc(var(--ix,0em) - 1px);text-shadow:1px 1px 0 var(--black)}
-@supports (text-box:trim-both cap alphabetic){html.retro .hrk .ch::after{display:block;inset:auto 0;top:calc(50% + .385em);height:.7em;margin-top:-.35em;text-align:center;text-box:trim-both cap alphabetic}}
 /* no synthetic italic: Martian Mono has no italic face (Classic sets the seed chips of the Playoffs card in Barlow Condensed italic) */
 html.retro .ch,html.retro .ch .ct{font-style:normal}
 html.retro :is(.mres,.pp.sm,.ch:not([data-oh])) .ct{letter-spacing:0!important}
@@ -1574,3 +1562,140 @@ html.retro .plgx tbody tr{background-image:var(--grain);background-size:96px 96p
 html.retro .plgx{--plbt:9.667px;--plbb:10.333px}
 /* Player sheet ship pass (PS-4d): the head band is one grained surface, as the strip (its one box = the first head cell's ::after, sized by stFit) */
 html.retro .plgx thead tr:first-child>th:first-child::after{background:var(--row-divider) var(--grain) 0 0/96px 96px repeat}
+
+
+
+/* ================= Game card framing (FR-2 .. FR-2c, 2026-12-17; DESIGN.md §6 "Game card framing", RETRO.md "Decisions (2026-12-17, game
+   card framing)"). Game cards (.mcard: Matchups, Playoffs, side game, finished cards; Compare's header card), Compare's sec() blocks and the
+   lineup controls. Every group in its own frame or strip (rule 19): strip | team block | stat list with the label rail | foot band.
+   theme.js item 8 writes --fx (one 16px ink edge), --fvs (VS on the names' cap centre) and --gcsn (each list / Compare block on a whole px).
+   Not touched: the Points band (.mcr.ltot), slate rows, Compare player rows (.cr, .cgh), Compare lists holding .cpk2 / .csr / .ctg rows,
+   Results / Remaining lists (.mrow). */
+html.retro{--gcrc:126px;--gcrp:157px;--gcrh:38px;--gcfy:1.333px;--gclt:1.667px;--gclb:0px;--gcty:.5px;--gcg:var(--grain) 0 0/96px 96px repeat}
+/* frame 2px black (corner 4px and hard shadow unchanged), 16px inset */
+html.retro .mcard{border:2px solid var(--black)!important}
+html.retro .mcard:has(>.mch){overflow:clip;padding:0 16px}
+html.retro .mcard.chead{padding-left:16px;padding-right:16px}
+html.retro .mcard .mus>.ch{margin-left:0;margin-right:0}
+/* text ink on the inset: --fx = minus the first glyph's left bearing (left-aligned) / plus the last glyph's right bearing and the trailing
+   tracking (right-aligned), Martian Mono bearings from theme.js item 4's table */
+html.retro :is(.mcard .mus>:is(b,.mrec,.hsc),.mcard>.mch>span){translate:var(--fx,0px) 0}
+/* strip = the Bets / player sheet strip: 32px band + 2px black rule (34px box), --blue-3 + grain, white 700 16px caps, edge to edge */
+html.retro .mcard>.mch{height:34px;box-sizing:border-box;margin:0 -16px;padding:0 16px 2px;justify-content:flex-start;align-items:center;
+  background:var(--blue-3) var(--gcg);box-shadow:inset 0 -2px 0 0 var(--black)}
+html.retro .mcard>.mch>span{font:700 16px/1 var(--display)!important;letter-spacing:-.05em;text-transform:uppercase;color:var(--white);white-space:nowrap}
+/* team block on the card ground, 12px above and below; VS on the names' cap centre (--fvs) */
+html.retro .mcard:has(>.mch)>.mvs{margin-top:12px}
+html.retro .mcard:has(>.mch)>.mvs:last-child{margin-bottom:12px}
+html.retro .mcard .mvs>.mv2{translate:0 var(--fvs,0px)}
+/* stat list: edge to edge, 2px black rule above; the card's 2px frame closes it when last, the foot's 2px rule when a foot follows */
+html.retro .mcard>.mcmp{margin:calc(12px + var(--gcsn,0px)) -16px 0;border-top:2px solid var(--black);container-type:inline-size}
+/* rows: 38px (114 device px at 3x; the list starts on a whole px), zebra --blue (first) / --blue-2 + grain, 1px --blue-3 divider */
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr{grid-template-columns:calc((100% - var(--gcrc))/2 + var(--gcrs,0px)) minmax(0,var(--gcrc)) minmax(0,1fr);padding:0 16px;border-bottom:0!important;min-height:var(--gcrh);
+  box-sizing:border-box;background:var(--blue-2) var(--gcg);box-shadow:inset 0 1px 0 0 var(--blue-3)}
+html.retro .cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg)))>.mcr{grid-template-columns:calc((100% - var(--gcrp))/2 + var(--gcrs,0px)) minmax(0,var(--gcrp)) minmax(0,1fr)}
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr:not(.mss):not(.xgtm){height:var(--gcrh)}
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr.mss{height:calc(var(--gcrh) + 12px)}
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr.xgtm{height:72px}
+html.retro :is(.mcard:not(.mstd)>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr:nth-child(odd),html.retro .mcard.mstd>.mcmp>.mcr:nth-child(odd of :not(.msim)){background-color:var(--blue)}
+html.retro :is(.mcard:not(.mstd)>.mcmp,.cmx .mcmp)>.mcr:first-child,html.retro .mcard.mstd>.mcmp>.mcr:not(.msim):nth-child(1 of :not(.msim)){box-shadow:none;--gcfy:1px;--gclt:.667px;--gclb:0px;--gcty:.167px}
+/* figures: ink centred in the band (translate measured from pixels); 16px ink edge */
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr>span{translate:var(--fx,0px) 0}
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr:not(.mss):not(.xgtm)>span{translate:var(--fx,0px) var(--gcfy)}
+html.retro .mcard>.mcmp>.mcr.mrk>span.gold{color:var(--yellow)!important}html.retro .mcard>.mcmp>.mcr.mrk>span.g{color:var(--win)!important}html.retro .mcard>.mcmp>.mcr.mrk>span.b{color:var(--loss-lt)!important}
+/* the label rail: one continuous --blue-3 + grain column the full height of the list, 2px black rules down both sides; the row
+   dividers stop at the rules (the rail cell covers them). The rail cell never moves (a moved cell shows the row through a seam): its
+   label is centred by padding (--gclt / --gclb), the HOME · ROAD tiles by a translate of the tiles. Widths: cards --gcrc = the widest
+   card label (the HOME · ROAD tiles, 95.9-96.9px of ink) + 2 x (12px + 2px rule) + 1px, rounded up to a whole px (126px); Compare --gcrp = "WITH OTHER'S SCHEDULE" 128.0px + the same (157px). Both are whole px and theme.js puts the rail's left edge on the device-pixel grid (--gcrs, a shift
+   of its first column), so both 2px rules land on whole device pixels at every width. The rail exists only where it has room: a card
+   whose stat list is under 300px wide (the Matchups card column at 1100-1240px of layout, 234.6px at 956L) takes the plain zebra form
+   (below: no rail, no column rules, the label centred in the row as on main, figures on the 16px insets), one form per list, chosen by
+   a container query on the list itself (.mcard>.mcmp is the container), so the same rule holds for any card at any width */
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr>em{align-self:stretch;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:var(--gclt) 14px var(--gclb);
+  white-space:nowrap;background:var(--blue-3) var(--gcg);box-shadow:inset 2px 0 0 0 var(--black),inset -2px 0 0 0 var(--black)}
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr:is(.mss,.xgtm)>em{padding-top:0;padding-bottom:0}
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr>em:has(.hrt){padding-top:0;padding-bottom:0}html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr:not(.mss):not(.xgtm)>em:has(.hrt)>*{translate:0 var(--gcty)}
+/* the plain zebra form, list under 300px: same zebra, dividers and row pitch; three columns 1fr | label | 1fr; the label cell has no
+   fill and no rules (12px of padding each side keeps 12px of space to the figures) */
+@container (max-width:299.98px){html.retro .mcard>.mcmp>.mcr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
+  html.retro .mcard>.mcmp>.mcr>em{background:none!important;box-shadow:none!important;padding-left:12px!important;padding-right:12px!important}}
+/* foot band (.mft): --blue-3 + grain, 2px black rule above, 12px top / bottom, 16px sides; groups: history line(s) and Margin centred;
+   a 2px black rule; the bye list: "On bye" centred on the card's centre line, each side's players under their side (left / right at 16px) */
+html.retro .mcard>.mft{margin:0 -16px;padding:12px 16px;background:var(--blue-3) var(--gcg);border-top:2px solid var(--black)}
+html.retro .mcard>.mft>:is(.mprev,.hmar){margin:0}html.retro .mcard>.mft>.mprev+.mprev{margin-top:8px}
+html.retro .mcard>.mft>.mbys{margin:0;row-gap:8px;align-items:start}
+html.retro .mcard>.mft>.mprev+.mbys{margin:12px -16px 0;padding:12px 16px 0;border-top:2px solid var(--black)}
+/* (FR-2d D1) each bye row is its position tile's 15px: the tiles are the rows' ink, so rule -> label cap 12px, label baseline -> first
+   tile 8px, last tile -> frame 12px at every name size the fitter picks */
+html.retro .mcard>.mft>.mbys .mbr>span:last-child{line-height:15px}
+html.retro .mcard>.mft>.mbys>.mbh{margin:0;font:600 11px/1 var(--display);letter-spacing:-.05em;text-transform:uppercase;color:var(--peri-lt);text-align:center;text-box:trim-both cap alphabetic}
+/* lineup controls: the Lineups head = the card strip (2px frame + 32px band + 2px rule); the switches on the Bets panel body (--blue-2 +
+   grain) in one 2px black frame, flat (a block inside the Matchups / Playoffs panel), 12px / 16px padding, 8px between rows */
+html.retro .lus>.msh.lsh{height:36px;box-sizing:border-box;padding:0 16px 2px;align-items:center;border:2px solid var(--black)!important;border-bottom:0!important;
+  border-radius:var(--r-panel) var(--r-panel) 0 0;background:var(--blue-3) var(--gcg);box-shadow:inset 0 -2px 0 0 var(--black);
+  font:700 16px/1 var(--display)!important;letter-spacing:-.05em;color:var(--white)}
+html.retro .lus>.msh.lsh+.lctl{margin-top:0;padding:12px 16px;row-gap:8px!important;border:2px solid var(--black);border-top:0;
+  border-radius:0 0 var(--r-panel) var(--r-panel);background:var(--blue-2) var(--gcg)}
+/* Compare blocks: strip + rows in one 2px black frame (the header card's 4px corner and 2px hard shadow), on the header card's edges, 16px
+   apart (+ the whole-px snap); the WEEKLY SCORES chart + legend the same block, the chart on the card ground with 16px insets */
+html.retro .cmx .msh:is(:has(+.mcmp),:has(+.cch),:has(+.cbpc)):not(:has(+.mcmp>:is(.cpk2,.csr,.ctg))){display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;box-sizing:border-box;margin:calc(16px + var(--gcsn,0px)) 0 0!important;
+  padding:0 16px 2px!important;border:2px solid var(--black)!important;border-bottom:0!important;border-radius:4px 4px 0 0;background:var(--blue-3) var(--gcg);
+  box-shadow:inset 0 -2px 0 0 var(--black),2px 2px 0 0 var(--black);font:700 16px/1 var(--display)!important;letter-spacing:-.05em;color:var(--white)!important;position:relative;z-index:0}
+html.retro .cmx .msh:is(:has(+.mcmp),:has(+.cch),:has(+.cbpc)):not(:has(+.mcmp>:is(.cpk2,.csr,.ctg)))>small{font:600 11px/1 var(--display)!important;letter-spacing:-.05em!important;text-transform:uppercase;color:var(--peri-lt)!important;white-space:nowrap;margin:0!important;text-align:right}
+/* the note: one form per view, decided at 360P (label + 12px + note at 11px against the strip's 335px). Scoring needs the second form
+   (Schedule swap 95.7 + 12 + 231.9 = 339.6px): the note on its own line under the strip, on the well; every other view fits on one line */
+html.retro .cmx .cs-sc .msh:is(:has(+.mcmp),:has(+.cch)):not(:has(+.mcmp>:is(.cpk2,.csr,.ctg))):has(>small){display:grid;grid-template-columns:1fr;grid-template-rows:32px auto;gap:0;height:auto;padding:0 16px!important;box-shadow:2px 2px 0 0 var(--black);align-items:center}
+html.retro .cmx .cs-sc .msh:is(:has(+.mcmp),:has(+.cch)):not(:has(+.mcmp>:is(.cpk2,.csr,.ctg))):has(>small)>small{margin:0 -16px!important;padding:8px 16px calc(9px + var(--gccp,0px))!important;text-align:left;white-space:normal;
+  border-top:2px solid var(--black);box-shadow:inset 0 -1px 0 0 var(--blue-3);background:var(--blue-2) var(--gcg);text-box:trim-both cap alphabetic;box-sizing:content-box}
+/* (FR-2d D2) the caption row is the list's: its dark zebra shade, a 1px --blue-3 divider under it, so it never reads as a second strip;
+   the list's first row then has no divider of its own */
+html.retro .cmx .cs-sc .msh:has(>small)+.mcmp>.mcr:first-child{box-shadow:none}
+html.retro .cmx .msh+.mcmp:not(:has(>:is(.cpk2,.csr,.ctg))){margin:0!important;border:2px solid var(--black);border-top:0;border-radius:0 0 4px 4px;overflow:clip;box-shadow:2px 2px 0 0 var(--black);position:relative;z-index:0}
+html.retro .cmx .msh+.cch{display:block;box-sizing:border-box;margin:0!important;padding:16px 16px 8px;border:2px solid var(--black);border-top:0;border-bottom:0;
+  background:var(--blue);box-shadow:2px 2px 0 0 var(--black);width:100%;position:relative;z-index:0}
+html.retro .cmx .cch+.cleg{margin:0!important;padding:0 16px 16px;border:2px solid var(--black);border-top:0;border-radius:0 0 4px 4px;background:var(--blue);
+  box-shadow:2px 2px 0 0 var(--black);position:relative;z-index:0}
+/* Matchups › Results / Remaining (FR-2d C1): each list one framed block, the Lineups controls block's recipe (flat, a block inside the
+   panel, with the game card's hard shadow, FR-2f): the 36px strip head (2px frame + 32px band + 2px rule, the card strip's label), rows on the stat list's zebra (--blue first,
+   --blue-2 + grain) with its 1px --blue-3 divider, 2px black frame, the panel corner at the foot; rows 54px (162 device px at 3x;
+   the block starts on a whole px, --gcsn), 16px inset. Row content, columns, chips and the .now marker unchanged. */
+html.retro .msch>.msh{display:flex;align-items:center;height:36px;box-sizing:border-box;margin:calc(12px + var(--gcsn,0px)) 0 0;padding:0 16px 2px;
+  border:2px solid var(--black)!important;border-bottom:0!important;border-radius:var(--r-panel) var(--r-panel) 0 0;background:var(--blue-3) var(--gcg);
+  box-shadow:inset 0 -2px 0 0 var(--black),2px 2px 0 0 var(--black);font:700 16px/1 var(--display)!important;letter-spacing:-.05em;color:var(--white)!important;position:relative;z-index:0}
+html.retro .msch>.msh>span{translate:var(--fx,0px) 0}
+html.retro .msch>.mrow+.msh{margin-top:calc(16px + var(--gcsn,0px))}
+html.retro .msch>.mrow{height:54px;box-sizing:border-box;padding:0 16px;border:2px solid var(--black);border-top:0!important;border-bottom:0;
+  background:var(--blue-2) var(--gcg);box-shadow:inset 0 1px 0 0 var(--blue-3),2px 2px 0 0 var(--black);position:relative;z-index:0}
+html.retro .msch>.msh+.mrow{box-shadow:2px 2px 0 0 var(--black)}
+html.retro .msch>.mrow:nth-child(odd of .mrow:not(.fut)),html.retro .msch>.mrow.fut:nth-child(odd of .mrow.fut){background-color:var(--blue)}
+html.retro .msch>.mrow:is(:last-child,:has(+.msh)){height:56px;border-bottom:2px solid var(--black);border-radius:0 0 var(--r-panel) var(--r-panel)}
+/* the narrow form (list under 300px wide: the Matchups card column at 1100-1240px of layout, 956L): the same row content on two lines
+   so nothing wraps: WK over the W / L tile in the first column, the opponent line across the rest of line 1, the score line and the
+   running record (Remaining: the record line and the bye pill) on line 2; names fitted by the card-name rule (__fcfR) */
+html.retro .msch{container-type:inline-size}
+@container (max-width:299.98px){html.retro .msch>.mrow{grid-template-columns:38px minmax(0,1fr) auto!important;grid-template-rows:auto auto;row-gap:2px;align-content:center}
+  html.retro .msch>.mrow>.mmid{display:contents}
+  html.retro .msch>.mrow>.mwk{grid-area:1/1}html.retro .msch>.mrow>.mres{grid-area:2/1;justify-self:start}
+  html.retro .msch>.mrow>.mmid>.mop{grid-area:1/2/2/4}html.retro .msch>.mrow>.mmid>:is(.msc,.mor){grid-area:2/2}
+  html.retro .msch>.mrow>:is(.mrun,.mby){grid-area:2/3}}
+/* Compare › Positions, Best player (FR-2d C2): the strip (above), then one framed body: the Pts / Gm switch in a control row under the
+   strip (it does not fit in the strip beside the note at 360P; one form at every width), then the player rows on the 16px inset (switch and rows), 12px apart */
+html.retro .cmx .msh+.cbpc{margin:0;padding:12px 16px 0;border:2px solid var(--black);border-top:0;border-bottom:0;background:var(--blue-2) var(--gcg);box-shadow:2px 2px 0 0 var(--black);position:relative;z-index:0}
+html.retro .cmx .cbpc>.cpg{margin:0}
+html.retro .cmx .cbpc+.cbpw{margin:0;padding:12px 16px;border:2px solid var(--black);border-top:0;border-radius:0 0 4px 4px;background:var(--blue-2) var(--gcg);box-shadow:2px 2px 0 0 var(--black);position:relative;z-index:0}
+/* Compare › Players (FR-2d C3): each position group's head = the strip the IR / Taxi groups use there (.lbh.cxb: --blue-3, 2px black
+   rules top and bottom, 33.594px: that strip is 33.5px, the .094px keeps every player row on main's pixel phase (main head 26.594px + 7), 12px above, 16px insets); totals and the position pill unchanged */
+html.retro .cmx .cgh{margin:12px 0 0;padding:0 16px;height:33.594px;box-sizing:border-box;background:var(--blue-3);box-shadow:inset 0 2px 0 var(--black),inset 0 -2px 0 var(--black);border-bottom:0!important}
+/* Compare › Overview (FR-2d C4): earlier meetings in the Last meeting tile's foot band (the card foot recipe: --blue-3 + grain, a 2px
+   black rule above, edge to edge in the tile); in that tile, not under both: the Next meeting tile is about a game not yet played */
+html.retro .cmx .mtg:has(>.mtf){overflow:clip}
+html.retro .cmx .mtg>.mtf{align-self:stretch;margin:4px -8px -10px;padding:10px 8px;background:var(--blue-3) var(--gcg);border-top:2px solid var(--black)}
+html.retro .cmx .mtgs:has(.mtf)>.mtg:not(:has(>.mtf)){justify-content:center}   /* FR-2f: the stretched Next tile, content centred */
+html.retro .cmx .mtg>.mtf>.mprev{margin:0}html.retro .cmx .mtg>.mtf>.mprev+.mprev{margin-top:6px}
+/* (FR-2d D4) desktop, the lineup beside its card: the Lineups block's frame top on the card's frame top (was 16px lower: .lus 4px + the
+   strip's 12px) */
+@media (min-width:1100px){html.retro .lus:has(>.msh.lsh:first-child){margin-top:0!important}html.retro .lus>.msh.lsh:first-child{margin-top:0}}
+/* FR-2g: rail labels: ink centred on the rail by its own glyphs: theme.js item 8 writes --eml = last glyph's right bearing + the
+   trailing tracking - first glyph's left bearing (Martian Mono table), added to the left padding (the cell does not move). Best player: no 5px row margin under the last row (12px = 12px above the switch) */
+html.retro :is(.mcard>.mcmp,.cmx .mcmp)>.mcr>em:not(#_){padding-left:calc(14px + var(--eml,0px))}
+html.retro .cmx .cbpw>.cr:last-child{margin-bottom:0!important}

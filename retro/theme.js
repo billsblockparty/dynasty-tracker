@@ -146,10 +146,10 @@
       When: at load, and for nodes added later (tabs built on demand, live scores). It holds no element between runs. */
 (function(){
   var K=.875,C="!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00b7\u2013\u2022\u2212",B={400:[221,221,139,139,42,42,80,54,35,35,64,32,240,240,200,140,140,200,57,57,60,60,213,211,60,60,221,221,105,105,55,55,100,60,80,80,75,75,54,46,78,76,75,75,87,87,74,74,75,75,221,221,213,211,100,100,90,90,100,100,88,92,44,48,45,45,105,55,76,54,80,55,120,80,140,60,65,65,80,80,80,80,70,90,115,49,160,60,60,60,74,74,55,55,110,42,55,55,98,32,80,54,50,50,74,74,45,45,20,20,46,46,36,36,90,90,240,140,105,105,140,240,94,94,60,60,138,138,70,106,92,62,91,68,62,92,88,74,114,16,64,98,100,90,125,75,75,144,136,46,110,90,67,63,100,90,74,74,92,62,62,92,84,56,96,84,76,76,90,100,60,60,24,24,60,60,60,60,108,108,170,110,253,253,110,170,80,80,221,221,65,65,125,125,60,60],500:[212,212,124,124,37,37,71,51,32,32,57,26,231,231,191,131,131,191,48,48,51,51,203,200,51,51,211,211,99,99,47,47,93,53,72,72,67,67,48,38,68,68,66,66,82,82,66,66,66,66,211,211,203,200,91,91,90,90,91,91,83,85,40,46,39,39,95,47,67,47,71,47,109,73,126,55,58,56,71,71,71,71,61,81,105,40,149,55,53,53,66,66,47,47,96,36,47,47,85,26,71,51,44,44,65,65,39,39,18,18,41,41,30,30,83,83,231,131,99,99,131,231,83,83,51,51,128,129,61,96,84,55,84,62,55,84,80,68,104,8,58,89,91,82,117,65,66,138,123,39,102,80,58,54,91,82,67,67,84,55,55,84,78,49,89,77,70,68,82,91,53,53,22,22,51,51,53,53,100,100,161,101,247,247,101,161,80,80,211,211,56,56,114,114,51,51],600:[203,203,106,106,32,32,62,47,28,28,48,20,222,222,181,121,121,181,38,38,41,41,192,187,41,41,199,199,92,92,38,38,85,45,63,63,58,58,40,28,58,58,56,56,76,76,56,56,56,56,199,199,192,187,81,81,90,90,81,81,78,77,35,43,32,32,83,38,58,39,61,38,96,65,111,50,50,45,61,61,61,61,51,71,93,31,136,50,45,45,58,58,38,38,81,30,38,38,71,20,62,47,36,36,55,55,32,32,16,16,35,35,23,23,75,75,221,121,92,92,121,221,70,70,41,41,117,118,52,86,76,46,75,55,46,76,72,61,93,-2,52,79,81,72,108,53,57,131,109,31,93,68,48,44,81,72,59,59,76,46,46,76,71,41,81,68,63,58,72,81,45,45,20,20,41,41,46,45,90,90,151,91,240,240,91,151,80,80,199,199,46,46,101,101,41,41],700:[194,194,88,88,27,27,52,44,24,24,40,14,212,212,170,110,110,170,29,29,30,30,180,175,30,30,188,188,85,85,29,29,78,38,54,54,49,49,33,19,47,49,46,46,70,70,47,47,46,46,188,188,180,175,70,70,90,90,70,70,73,70,31,41,25,25,72,29,48,32,50,29,83,58,95,45,42,34,50,50,50,50,40,60,82,22,123,45,38,38,49,49,29,29,65,24,29,29,56,14,52,44,29,29,44,44,25,25,14,14,29,29,17,17,68,68,210,110,85,85,110,210,57,57,30,30,106,108,42,75,67,38,66,49,38,67,63,54,81,-11,46,68,70,63,99,42,48,125,94,24,84,57,38,34,70,63,52,52,67,38,38,67,65,34,74,60,57,49,63,70,38,38,18,18,30,30,38,37,81,81,140,80,233,233,80,140,80,80,188,188,35,35,88,88,30,30]};
-  // [selector, weight the bearings are taken at, text is shown in capitals, also copy the text to data-tx ("Week rank" figure, see theme.css)]
+  // [selector, weight the bearings are taken at, text is shown in capitals, also copy the text to data-tx (no entry uses it since FR-2: the finished cards' "Week rank" chip became a stat row)]
   var LIST=[['.cnm .gp .gha.ht',700,0],['.cr.lu .flg',700,0],['.cnm b .inj',700,0],['.mby',400,0],['.mcr em .hrt',700,1],['.mpk .stk',500,0],['.g4 .gsd',600,0],
     ['.hres',700,0],['.g4 .g4vs',700,1],['.slg .ss',700,1],['.pseg label',600,0],['.msw label',600,0],['.dd summary .ddk',700,0],['.mop .mt',700,0],['.dxl>u',700,0],['.stc b',700,1],['.stc i',400,0],['.stc em',700,0],['.slg b',700,1],
-    ['.mres',700,0],['.pp.sm',700,0],['.pq .pqi>span',700,0],['.pq .pqi>b',700,0],['.ch:not([data-oh])',600,0],['.hrk .ch',700,0,1],
+    ['.mres',700,0],['.pp.sm',700,0],['.pq .pqi>span',700,0],['.pq .pqi>b',700,0],['.ch:not([data-oh])',600,0],
     ['.pane-pt .ptxn b',700,0],['.pane-pt .ptn b',700,0],['.pane-pt .ptn span',700,0],
     ['.pane-pt .pthx i',700,1],['.pane-df .dfn b',700,0],['.pane-df .dfn span',700,0],['.pane-df .dftl',700,0],['.pts .pz',700,0],['.pts .ptkr',700,1],['.btx .pz',700,0],['.btx .btw',700,1],['.rox .rat',700,1],['.rox .txc',700,1],
     ['.cmx .pk',700,0],['.cmx .cgh>em',700,0],['.wrr .wpt b',700,0],['.wrr .wpt span',700,0],['.cmx .lbc.csub label',700,1],
@@ -161,6 +161,7 @@
     // cleanup job 2 (2026-11-12): the season chart's SVG chip digits (theme.css PART 9 moves each digit by half of --ix: text-anchor centres the advance box, not the ink)
     ['.szn rect[rx="3"]+text',500,0]];   // pass 2: Compare team chips, pick chips, position heads and section pills, The Wire position tiles   // Paper Trail > Picks tile digits (see theme.css)
   var SEL=LIST.map(function(a){return a[0]}).join(','),RND=null,P={};
+  window.__gcB=B;window.__gcC=C;   // the bearing table, also read by item 8 (game card framing)
   function ix(t,w){var a=C.indexOf(t.charAt(0)),b=C.indexOf(t.charAt(t.length-1)),g=B[w];return a<0||b<0?'':((g[2*b+1]-g[2*a])*K/1000).toFixed(4)+'em'}
   function adv(w,fs){var k=w+' '+fs;if(P[k]!==undefined)return P[k];var e=document.createElement('span');e.style.cssText='position:absolute;left:-999px;top:0;visibility:hidden;white-space:nowrap;font:'+w+' '+fs+'px/1 "Martian Mono"';
     e.style.setProperty('letter-spacing','0','important');e.textContent='0000000000';document.body.appendChild(e);var d=e.getBoundingClientRect().width/10-.525*fs;e.remove();return P[k]=Math.abs(d)>=.02&&Math.abs(d)<1?d:0}
@@ -225,4 +226,55 @@
   run(document);
   if(window.MutationObserver)new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i],a=m.addedNodes,j;
     for(j=0;j<a.length;j++){if(a[j].nodeType===1)run(a[j]);else if(a[j].nodeType===3&&m.target.matches&&m.target.matches('.board .r .rr b'))fix(m.target)}}}).observe(document.body,{childList:true,subtree:true});
+})();
+
+/* 8. Game card framing (FR-2 .. FR-2c, 2026-12-17; theme.css block "Game card framing (FR-2)"). Why a script: CSS cannot see which glyphs a
+      text starts and ends with, where a list lands on the pixel grid, or where a name's baseline is. (1) one 16px ink edge in the game cards and Compare lists: --fx = minus the
+   first glyph's left bearing (left-aligned text) or the last glyph's right bearing plus the trailing letter-spacing (right-aligned text),
+   from item 4's bearing table B and the text alone; (2) "VS" (.mv2): its cap centre on the first name's cap centre (zero-size baseline
+   markers, Martian Mono cap height .8em x .875); (3) --gcsn: each card list and Compare block starts on a whole CSS px, so every
+   row of one height draws the same number of device pixels. Runs on load, fonts ready, resize, change, panebuilt, after Classic's fitters (two frames). */
+(function(){
+  var K=.875;
+  var SEL='.mcard .mus>:is(b,.mrec,.hsc),.mcard>.mch>span,.msch>.msh>span,.mcard>.mcmp>.mcr:not(.mss):not(.xgtm)>span,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg)))>.mcr>span';
+  function wt(cs){var w=+cs.fontWeight;return w>=650?700:w>=550?600:w>=450?500:400}
+  function br(t,w,last){var B=window.__gcB,C=window.__gcC;if(!B||!C||!t)return 0;var i=C.indexOf(last?t.charAt(t.length-1):t.charAt(0)),g=B[w];return i<0||!g?0:g[2*i+(last?1:0)]*K/1000}
+  function mk(){var m=document.createElement('i');m.style.cssText='display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline';return m}
+  function run(){
+    var E=[].filter.call(document.querySelectorAll(SEL),function(e){return e.offsetParent}),W=[];
+    E.forEach(function(e){var cs=getComputedStyle(e),t=(e.textContent||'').replace(/\s+/g,' ').trim();if(cs.textTransform==='uppercase')t=t.toUpperCase();
+      var fs=parseFloat(cs.fontSize)||0,ls=parseFloat(cs.letterSpacing)||0,w=wt(cs);
+      var right=!!(e.closest('.msr')||(e.parentElement.matches('.mcr')&&e===e.parentElement.lastElementChild));
+      W.push([e,right?(br(t,w,1)*fs+ls):-br(t,w,0)*fs])});
+    W.forEach(function(x){x[0].style.setProperty('--fx',x[1].toFixed(3)+'px')});
+    // (FR-2g) rail labels: --eml = right bearing of the last glyph + trailing tracking - left bearing of the first (the text box is centred, its ink is not)
+    var EM=[].filter.call(document.querySelectorAll('.mcard>.mcmp>.mcr>em,.cmx .mcmp>.mcr>em'),function(e){return e.offsetParent&&!e.querySelector('.hrt')}).map(function(e){
+      var cs=getComputedStyle(e),t=(e.textContent||'').replace(/\s+/g,' ').trim().toUpperCase(),fs=parseFloat(cs.fontSize)||0,ls=parseFloat(cs.letterSpacing)||0,w=wt(cs);
+      return [e,t?(br(t,w,1)*fs+ls-br(t,w,0)*fs):0]});
+    EM.forEach(function(x){x[0].style.setProperty('--eml',x[1].toFixed(3)+'px')});
+    // whole device pixels: each card list and each Compare block starts on a whole CSS px (--gcsn, a margin added to its
+    // 12 / 16px), so every row of equal height draws equal (rows are whole px: 38 / 50 / 72px)
+    var SN=[].filter.call(document.querySelectorAll('.mcard>.mcmp,.cmx .msh,.msch>.msh'),function(e){return e.offsetParent&&(!e.matches('.cmx .msh,.msch>.msh')||getComputedStyle(e).borderTopWidth==='2px')});
+    // (FR-2d) a strip note on its own line (the caption row): its bottom padding takes the list under it to a whole CSS px too
+    var CP=[].filter.call(document.querySelectorAll('.cmx .msh>small'),function(e){return e.offsetParent&&e.parentElement.nextElementSibling&&getComputedStyle(e.parentElement).display==='grid'});
+    var A=SN.map(function(e){return [e,'--gcsn',e]}).concat(CP.map(function(e){return [e,'--gccp',e.parentElement.nextElementSibling]}));
+    A.sort(function(a,b){return a[2].compareDocumentPosition(b[2])&4?-1:1});
+    A.forEach(function(a){a[0].style.setProperty(a[1],'0px')});
+    /* whole CSS px (= whole device px at any integer DPR): Chromium snaps text runs to whole CSS px, so every list puts its ink at one
+       phase; in document order, one read and one write each (a caption row's padding moves everything under it) */
+    A.forEach(function(a){var y=a[2].getBoundingClientRect().top+scrollY;a[0].style.setProperty(a[1],(Math.ceil(y-1e-3)-y).toFixed(4)+'px')});
+    // the rail's 2px rules on whole device pixels: --gcrs shifts the first column so the rail's left edge lands on the grid (the rail width is a whole px)
+    var dp=window.devicePixelRatio||1,RL=[].filter.call(document.querySelectorAll('.mcard>.mcmp,.cmx .mcmp'),function(l){return l.offsetParent&&l.querySelector(':scope>.mcr>em')});
+    RL.forEach(function(l){l.style.setProperty('--gcrs','0px')});
+    var RS=RL.map(function(l){var x=l.querySelector(':scope>.mcr>em').getBoundingClientRect().left*dp;return (Math.round(x)-x)/dp});
+    RL.forEach(function(l,i){l.style.setProperty('--gcrs',RS[i].toFixed(4)+'px')});
+    var V=[].filter.call(document.querySelectorAll('.mcard .mvs>.mv2'),function(v){return v.offsetParent});
+    V.forEach(function(v){v.style.removeProperty('--fvs')});
+    var M=V.map(function(v){var b=v.parentElement.querySelector('.mus>b');if(!b)return null;var a=mk(),c=mk();b.insertBefore(a,b.firstChild);v.insertBefore(c,v.firstChild);return [v,b,a,c]});
+    var R=M.map(function(m){if(!m)return null;var fb=parseFloat(getComputedStyle(m[1]).fontSize),fv=parseFloat(getComputedStyle(m[0]).fontSize);
+      return (m[2].getBoundingClientRect().bottom-.4*K*fb)-(m[3].getBoundingClientRect().bottom-.4*K*fv)});
+    M.forEach(function(m,i){if(!m)return;m[2].remove();m[3].remove();m[0].style.setProperty('--fvs',R[i].toFixed(3)+'px')})}
+  function later(){requestAnimationFrame(function(){requestAnimationFrame(run)})}
+  later();['change','panebuilt','click'].forEach(function(n){document.addEventListener(n,later)});addEventListener('resize',later);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){later();setTimeout(run,300)});setTimeout(run,1200);
 })();

@@ -2133,3 +2133,28 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
 - **Rows:** `--grain` 96px per row (the Bets / Standings rows). Figures' last glyph ink on the cell edge: Martian Mono wdth 75 wght 600 / 700 right
   side bearings x .875 (`td>b[data-e]`). vs / at on the figures' baseline, logo on their cap centre: `.gp` top 2.4px, `.gha.ht.h` -.68px,
   `.gha.ht.r` -1.52px. Kickoff time `--label` (the lineup game line's yellow).
+
+## Decisions (2026-12-17, game card framing; briefs FR-2 .. FR-2d)
+
+- **Where:** retro/theme.css block "Game card framing (FR-2 .. FR-2c)" (end of file) and retro/theme.js item 8; structure in pipeline/mu_build.py
+  (`_mft`, `_hmar`, `_rkrow`, `card`, `hcard`, `pcard`) and pipeline/po_build.py (`card`, `fcard`) (DESIGN.md §6 "Game card framing").
+- **Tokens / values:** `--gcrc` 126px (card rail), `--gcrp` 157px (Compare rail), a `@container (max-width:299.98px)` plain zebra form for a card list under 300px (no rail: `1fr auto 1fr`, the label cell without fill or rules, 12px padding; FR-2d), `--gcrh` 38px (row), `--gcg` = `--grain` 96px from 0 0; strip
+  `--blue-3` + grain, white 700 16px caps, -.05em; rows `--blue` (first) / `--blue-2` + grain, divider `--blue-3`; rail `--blue-3` + grain with
+  2px black rules (inset shadows); foot `--blue-3` + grain; controls body `--blue-2` + grain; frames black 2px.
+- **Ink offsets** (measured from pixels, Chromium at 3x, 360P / 402P / 440P): figures `translate` `--gcfy` 1.333px (first row 1px); rail labels
+  by padding, never a translate of the cell (a moved cell showed the row through a 1px seam): `--gclt` 1.667px (first row .667px); HOME · ROAD
+  tiles `--gcty` .5px (first row .167px; FR-2d: tile boxes on the band centre, 0.00px; 2px left them 1.5px low). Result: |ink centre - band centre| <= 0.35px for every label and figure.
+- **theme.js item 8:** `--fx` (16px ink edge from item 4's bearing table, exposed as `window.__gcB` / `__gcC`), `--fvs` (VS on the names' cap
+  centre, baseline markers), `--gcsn` (each card list and Compare block on a whole CSS px), `--gcrs` (the rail's left edge on the device-pixel grid).
+  Item 4's `.hrk .ch` entry and the old "Week rank N" chip rules are removed (the chip became a stat row).
+- **FR-2d additions** (same block): Results / Remaining (`.msch>.msh` strip, `.msch>.mrow` 54px rows, zebra by `nth-child(odd of ...)`, last row of
+  each list framed and rounded; narrow form by `@container` on `.msch`: `38px 1fr auto`, `.mmid{display:contents}`); Best player body `.cbpc` +
+  `.cbpw`; Players heads `.cgh` = the `.lbh.cxb` strip (33.594px: +.094px keeps the rows on main's pixel phase); Overview tile foot `.mtf`; Scoring caption row (`--blue-2` + grain, 1px
+  `--blue-3` under it); bye rows `line-height:15px` (rows = the 15px tile), `.mprev+.mbys` padding-top 12px; from 1100px `.lus` / its strip
+  margin-top 0 (Lineups frame level with the card). theme.js item 8 also snaps `.msch>.msh` (--gcsn) and sets `--fx` on its label.
+- **FR-2f** (2026-12-17, third blind critique): every piece of a framed Compare block casts `2px 2px` black (the Weekly scores chart and
+  the Best player switch row cast `2px 0`, which left a 2x2px notch in the right shadow at each joint); Results / Remaining strip and
+  rows cast the card's `2px 2px` black; the stretched Next meeting tile centres its content (`justify-content:center`); the Week rank /
+  Seed row figures carry main's tones (`.gold` `--yellow`, `.g` `--win`, `.b` `--loss-lt`, !important over `.up`).
+- **FR-2g:** `--eml` on rail labels (theme.js item 8, left padding `calc(14px + var(--eml))`: ink centred within 0.17px); Best player's last
+  row without its 5px margin (12px = 12px); one card-name form and size per card (shared `fcfit`).
