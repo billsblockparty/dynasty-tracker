@@ -2171,3 +2171,14 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
   shadow; gutters 9px (overrides the 760-1099px 3px rule; columns snapped by `__cmHd`); text-indent `--ix + --it + --iw` (the old
   -1px dropped). Gaps: 14px of clear ground beyond every 2px shadow down the head.
 - **Contrast** on the tile: yellow 7.69, white 8.16, `--peri-lt` 4.80 (dim score, caption).
+
+## Decisions (2026-12-17, raised keys; briefs FR-4 .. FR-4d; Nicklaus approved the FR-4c mock, "approved, go")
+
+- **Where:** retro/theme.css block "Raised keys (FR-4, 2026-12-17)" (end of file): the FR-3 `.cmx` shadow / text-indent rules became
+  ONE selector list `:is(.cmx .lbc.csub,.pane-lb .lbc,.pane-sx .lbc.sxnav,.plx .lbc.plc,.thx2 .tqwk) label` (`--sh-hard`); theme.js
+  item 4 has one entry for the `.lbc` key rows + `['.thx2 .tqwk label',700,0]`. A new key row joins the list, never a copy.
+- **Ink:** `--ix + --it + --iw`, `--it` -.05em outside Compare (the keys' tracking), week keys `-.05em - 1px` (ink + text shadow,
+  rule 11); Leaderboards / Stats (auto-width scroller keys) move the ink by `padding-left/right: 12px ± --ik`, width unchanged.
+- **Players** gap 6 -> 8px. **Week keys** fill `--blue` -> `--blue-3` (the recipe's; yellow 12.52:1); below 760px two rows of 7,
+  36px keys, 9px both ways, WEEK beside (11px); from 760px one row, 32px keys, gaps 8px; values `--wkk:25px --wkgx --wkrg --wkh
+  --wkli:22px --wkph` on `html.retro .thx2 .tqwk` (grid in th_build.py, `keySnap` in new_tail.js).

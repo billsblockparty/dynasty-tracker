@@ -795,7 +795,7 @@ html.retro .pane-sx .odsw{background:var(--blue-3);border-radius:4px;box-shadow:
 html.retro .pane-sx .odsw label{border-radius:2px;color:var(--peri-lt)}
 html.retro .thx2 .tqsk{background:var(--blue-2)}
 html.retro .thx2 .tqwk{background:none}
-html.retro .thx2 .tqwk label{background:var(--blue);border-radius:4px;border-color:var(--black);color:var(--yellow)}
+html.retro .thx2 .tqwk label{background:var(--blue-3);border-radius:4px;border-color:var(--black);color:var(--yellow)}   /* FR-4b: --blue-3 (the key recipe's fill; was --blue) */
 /* team picker: Rosters' recipe (pass 3). --blue cells on --blue-3 grid lines, selected = the badge with the white 2px inner ring,
    the other pictures dimmed by opacity alone (Classic: --ink as the selected fill, filter:grayscale(1)) */
 html.retro .thx2 .tqpk label{background:var(--blue)!important}
@@ -1709,9 +1709,29 @@ html.retro .cmx .cbpw>.cr:last-child{margin-bottom:0!important}
    the same shadow; 9px between keys both ways (7px of clear ground beyond each 2px shadow). */
 html.retro .cmx .mtg:not(#_){background:var(--blue)!important;border:2px solid var(--black)!important;border-radius:4px!important;box-shadow:var(--sh-hard)!important}
 html.retro .cmx .lbc.csub:not(#_){gap:9px!important}
-html.retro .cmx .lbc.csub label:not(#_){box-shadow:var(--sh-hard)!important}
-/* (FR-3) the key's ink centred on its face by its glyphs alone: the old - 1px (it centred ink + the 1px text shadow) is dropped */
-html.retro .cmx .lbc.csub label:not(#_){text-indent:calc(var(--ix,0em) + var(--it,.05em) + var(--iw,0px))}
+/* (FR-3) key shadow and the key's ink centred on its face by its glyphs alone: the old - 1px (it centred ink + the 1px text shadow) is
+   dropped. FR-4: these two rules are the shared key recipe, block "Raised keys (FR-4)" at the end. */
 /* FR-3b (M2): beside a Last meeting tile with its foot band, the Next tile's lines stay at the top (label / figure / caption on the Last
    tile's baselines; the spare room falls at the bottom). Replaces FR-2f's centred content. */
 html.retro .cmx .mtgs:has(.mtf)>.mtg:not(:has(>.mtf)):not(#_){justify-content:flex-start}
+/* ---- Raised keys (FR-4, 2026-12-17): FR-3's Compare key recipe on every key row of the .lbc kind: Compare views, Leaderboards stats,
+   the Stats section strip, Players positions, Team Hub › Trends weeks, ONE selector list (a new key row joins it, never a copy). Each
+   keeps the recipe's unselected fill (--blue-3; the week keys too since FR-4b) and its selected look (the badge; Players: the position
+   fill); all cast the hard shadow (2px 2px black); ink centred on the face by its glyphs (--ix, theme.js item 4) + the trailing tracking
+   (--it: Compare .05em, the others -.05em; week keys ink + text shadow). Gaps leave each shadow 6px+ of clear ground: Leaderboards /
+   Stats 8px as they were, Players 6 -> 8px; the week strip's grid is in th_build.py (values below). */
+html.retro :is(.cmx .lbc.csub,.pane-lb .lbc,.pane-sx .lbc.sxnav,.plx .lbc.plc,.thx2 .tqwk) label:not(#_){box-shadow:var(--sh-hard)!important}
+html.retro :is(.cmx .lbc.csub,.plx .lbc.plc,.thx2 .tqwk) label:not(#_){text-indent:calc(var(--ix,0em) + var(--it,.05em) + var(--iw,0px))}
+html.retro :is(.pane-lb .lbc,.pane-sx .lbc.sxnav,.plx .lbc.plc,.thx2 .tqwk) label{--it:-.05em}
+/* scrolling rows (Leaderboards, Stats): the key is as wide as its text, so the ink moves by its padding (the same total), not an indent */
+html.retro :is(.pane-lb .lbc,.pane-sx .lbc.sxnav) label:not(#_){--ik:calc((var(--ix,0em) + var(--it) + var(--iw,0px)) / 2);padding-left:calc(12px + var(--ik));padding-right:calc(12px - var(--ik))}
+html.retro .plx .lbc.plc:not(#_){gap:8px}
+/* weeks (FR-4b): --wkk = the narrowest key that keeps a two-digit week's ink + its 1px text shadow 1.75px inside the selected badge's
+   2px white ring: widest ink ("1x") 14.12px at 15px + 1px shadow + 2 x 1.75px + 2 x 2px ring + 2 x 1px frame = 24.62 -> 25px; ink +
+   shadow centred (rule 11: --it - 1px); unselected fill = the recipe's --blue-3 (was --blue) */
+html.retro .thx2 .tqwk{--wkk:25px;--wkgx:8px;--wkh:32px;--wkpt:8px;--wkpr:0px;--wkpb:8px;--wkpl:0px;--wkli:22px;--wkly:0px;--wkph:.1}
+/* FR-4c: below 760px two rows of 7 (th_build.py): keys 36px tall (the other raised keys' height), 9px both ways (7px of clear ground
+   beyond the 2px shadow, as Compare); --wkph = keySnap's measured phase for the week keys (FR-4d: digit ink centred between the
+   device-pixel edges of the key) */
+@media(max-width:759.98px){html.retro .thx2 .tqwk{--wkgx:9px;--wkrg:9px;--wkh:36px;--wkph:.2}}
+html.retro .thx2 .tqwk label:not(#_){--it:calc(-.05em - 1px)}
