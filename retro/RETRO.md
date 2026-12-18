@@ -2182,3 +2182,11 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
 - **Players** gap 6 -> 8px. **Week keys** fill `--blue` -> `--blue-3` (the recipe's; yellow 12.52:1); below 760px two rows of 7,
   36px keys, 9px both ways, WEEK beside (11px); from 760px one row, 32px keys, gaps 8px; values `--wkk:25px --wkgx --wkrg --wkh
   --wkli:22px --wkph` on `html.retro .thx2 .tqwk` (grid in th_build.py, `keySnap` in new_tail.js).
+
+## Decisions (2026-12-17, Bets cards; briefs BT-3 .. BT-3e; Nicklaus approved the BT-3d mock, "approved, go with recs")
+
+- **Where:** retro/theme.css block "Bets" (rewritten); structure, Classic and the fitter in pipeline/bets_build.py (DESIGN.md §6 "Bets"). No theme.js change: the cards are game cards, so theme.js item 8 gives the stat list's `--fx`, `--gcsn`, `--gcrs` and `--eml`; item 4's `.btx .pz` / `.btx .btw` entries stay.
+- **Kept:** the section plate (`.ptx` recipe), the chips (Paper Trail move-type tile: 17px, Martian 700 11px, tracking 0, 2px corner, black ink; OPEN `--label`, VOID `--loss`, SETTLED / WON `--win`, TRIGGERED `--faab`), the pill (`.pts .pz`), the division table's record / head right margins and row grain.
+- **Removed:** the panel frame on `.btp` (now `background:none; border:0; box-shadow:none`), the row grain and strip rules (the card's own), the coverage-in-strip rule, the BT-2 padding constants and the figure side-bearing table.
+- **Added:** stake tile `.bstk` 3px corner (the retro FAAB corner), no text shadow, tracking 0, `--bwph:0`; quiet tile `.bstq` inherits it (fill `--peri-lt`, black ink, no shadow: 12.35:1, fill v strip 7.81:1); coverage `.btcv` tracking -.05em, `margin-right:.44px` (glyph ink on the 16px inset, the 1px shadow outside); caption row `.bdh::before` grain.
+- **Constants** (`html.retro .btx`, measured from pixels, Chromium 3x, 360P / 402P / 440P): `--btpt 17.33px --btpb 17.7px --bost 9.22px --bosb 11.2px --bpkt 12px --bpkb 10.16px --bpkbt 15.66px --brlb 4.33px --brlbp 5.33px --brlbn 4.33px --brlbt 10.33px --bzy .5px --brrg .67px --bsky 0px --bskx -.25px --bwy .333px`. Results: strip -> title ink 16.67px, last baseline -> rule 17.69px on every card; tile ink L / R 6.23 / 6.40, T / B 2.67 / 2.67; WON chip centre on the PICK cap centre ±0.33px; figures on the insets (right figure's 1px shadow past it, as the game card).

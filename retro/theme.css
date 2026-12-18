@@ -1514,38 +1514,32 @@ html.retro .pane-po :is(.bkx,.ppx,.ppn) :is(.lus-a,.lus-o,.lsv){--slm:0px}
    lower black line = 11.5px; that line -> the next tile = 8px grid gap + this 3.5px (Classic 4.5px: its lower edge is the strip's own) */
 html.retro .pane-mu .mpk>.msh.lbh.mpg{margin-bottom:3.5px}
 
-/* ================= Bets (briefs BT-1 / BT-1b, 2026-12-15; structure + Classic in pipeline/bets_build.py). Scoped html.retro .btx.
-   Section = the Paper Trail plate (.ptx recipe: --blue-2, 12px of plate, 2px black frame, 2px hard offset, the glow), so the header
-   (title, subtitle on its own line) sits on a raised framed plate as Playoffs' and Paper Trail's do; the bets panel .btp lies on it
-   (black 2px frame, as Paper Trail's round panels). Rows = the Standings rows (--blue / --blue-2 + --grain at 96px, 1px --blue-3
-   divider); strip = a head strip (--blue-3 + grain, label --yellow). WON chip = the Paper Trail sheet's move-type tile (.pts .ptkr:
-   17px, Martian 700 11px caps, cap-trimmed, ink-centred by --ix) on --win with black ink. Pill = .pts .pz (black ink, 2px corner, --ix). */
+/* ================= Bets (briefs BT-1 .. BT-2c, 2026-12-15; BT-3 cards, 2026-12-17; structure + Classic in pipeline/bets_build.py). Scoped
+   html.retro .btx. Section = the Paper Trail plate (.ptx recipe: --blue-2, 12px of plate, 2px black frame, 2px hard offset, the glow).
+   BT-3: every bet is a game card (.mcard; the block "Game card framing" below gives its frame, corner, hard shadow, strip, stat list,
+   rail and foot): card ground --blue (Compare's team tile on this plate); the pane .btp has no frame or fill of its own behind the cards.
+   Chips (status, WON) = the Paper Trail sheet's move-type tile (17px, Martian 700 11px, cap-trimmed, ink-centred by --ix) with black
+   ink; the stake tile = the FAAB tile (--faab white, --faab-ink black, 3px corner, --sh-hard). Pill = .pts .pz. */
 html.retro .btx:not(#_){position:relative;background:var(--blue-2)!important;box-shadow:0 0 0 12px var(--blue-2),0 0 0 14px var(--black),2px 2px 0 14px var(--black)}
 html.retro .btx::after{content:"";position:absolute;inset:-12px;z-index:1;pointer-events:none;box-shadow:inset 0 0 8px 3px var(--glow)}
-html.retro .btx .btp{border-color:var(--black)!important}
-html.retro .btx .btr{background-image:var(--grain);background-size:96px 96px}
-html.retro .btx .bth{background:var(--blue-3) var(--grain) 0 0/96px 96px repeat}
-html.retro .btx .bth>b{color:var(--white)}
+html.retro .btx .btp{background:none;border:0!important;box-shadow:none;position:relative;z-index:2}
 html.retro .btx .btw{height:17px;padding:.667px 5px 0;border-radius:2px;font:700 11px/1 var(--display);letter-spacing:0!important;text-shadow:none;
   background:var(--win);color:var(--black);text-indent:calc(var(--ix,0em) + var(--iw,0px))}
-/* BT-2 status chips (the WON chip component, strip and rider): Open --label (yellow), Void --loss (--loss-lt), Settled --win, Triggered --faab (white); black ink. BT-2b: strip kind label white */
 html.retro .btx .bsc-open{background:var(--label)}html.retro .btx .bsc-void{background:var(--loss)}html.retro .btx .bsc-settled{background:var(--win)}html.retro .btx .bsc-triggered{background:var(--faab);color:var(--faab-ink)}
 html.retro .btx .btw{--bwph:0}html.retro .btx .btw[data-k]{--bwx:0px}html.retro .btx .btw[data-k=won]{--bwx:-.333px}   /* BT-2b label ink centring (--ix does the rest) */
 html.retro .btx .pz{color:var(--black)!important;border-radius:2px;letter-spacing:0!important;text-shadow:none;text-indent:calc(var(--ix,0em) + var(--iw,0px))}
-/* figures meet the centre line by glyph ink: Martian Mono 700 side bearings (em, right incl. -.05em tracking), the Slate figures' table;
-   --bsx = the T1 shadow's 1px to the right of the left figure (its visible ink keeps 12px to the line) */
-html.retro .btx .bfg>b{--bsx:1px}html.retro .btx .bc0.bfg>b{--bfx:.25px}
-/* body padding by ink (measured from pixels, 402P): title cap + ascender overshoot, last line by its lowest glyph */
-html.retro .btx .btr{--btpt:16.9px;--btpb:14.24px;--btpd:15.03px;--btpr:19.8px;--btprd:16.5px;--brxp:12.8px;--bzy:.5px;--brrg:.67px;--bful:2.66px;--bfur:1px;
-  --btgt:14.84px;--btgtd:17.17px;--brlt:10px;--brlb:3px;--brlbp:4px;--brlbn:4.8px;--bfgt:14px;--bfgp:9.66px;--bskt:14.33px;--bsktf:15.5px;--bskp:13.66px;--brxt:16.33px;--bthy:0px}
-/* BT-2: coverage words -> status chip 8px of ink (Martian tracking + the 1px shadow) */
-html.retro .btx .bth .bst{margin-right:1.13px}
-/* right-hand status words (strip, rider): Martian's running tracking + the 1px shadow; ink incl. shadow on the 16px inset */
+/* BT-3 stake tile: the FAAB ticket (white, black ink, 3px corner, 2px 2px black), no text shadow; Martian tracking 0 */
+html.retro .btx .bstk{border-radius:3px;text-shadow:none;--bwph:0}
+html.retro .btx .bstk>*{letter-spacing:0!important;text-shadow:none}
+/* BT-3b coverage words on the state line: Martian tracking; ink incl. the 1px shadow on the 16px inset (right form) */
+html.retro .btx .btcv{letter-spacing:-.05em;margin-right:.44px}html.retro .btx .btcm .btcv{margin-right:0}
+/* right-hand words in the foot and the table head: ink incl. the 1px shadow on the 16px inset */
 html.retro .btx :is(.brxh span,.bdh>span:last-child){margin-right:1.1px}
-/* division tables (BT-1g): records' ink incl. the 1px shadow on the 16px inset; 16px of ink from the picks' lowest ink to the head line */
-html.retro .btx .bdw{margin-right:1px}html.retro .btx .bdv{--bdvt:13.67px}
-html.retro .btx .bdr::before{background-image:var(--grain);background-size:96px 96px}   /* BT-1h zebra: the Standings rows' grain */
-html.retro .btx .bfg>b[data-l="0"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="0"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="1"]{--bl:0.0547}html.retro .btx .bfg>b[data-r="1"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="2"]{--bl:0.041}html.retro .btx .bfg>b[data-r="2"]{--br:-0.0035}html.retro .btx .bfg>b[data-l="3"]{--bl:0.041}html.retro .btx .bfg>b[data-r="3"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="4"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="4"]{--br:-0.0445}html.retro .btx .bfg>b[data-l="5"]{--bl:0.041}html.retro .btx .bfg>b[data-r="5"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="6"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="6"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="7"]{--bl:0.0547}html.retro .btx .bfg>b[data-r="7"]{--br:0.0102}html.retro .btx .bfg>b[data-l="8"]{--bl:0.041}html.retro .btx .bfg>b[data-r="8"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="9"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="9"]{--br:-0.0172}html.retro .btx .bfg>b[data-l="-"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="-"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="–"]{--bl:0.0273}html.retro .btx .bfg>b[data-r="–"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="+"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="+"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="−"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="−"]{--br:-0.0309}html.retro .btx .bfg>b[data-l="±"]{--bl:0.0137}html.retro .btx .bfg>b[data-r="±"]{--br:-0.0309}
+/* division tables: records' ink incl. the 1px shadow on the 16px inset; zebra + caption row with the Standings rows' grain */
+html.retro .btx .bdw{margin-right:1px}
+html.retro .btx :is(.bdr,.bdh)::before{background-image:var(--grain);background-size:96px 96px}
+/* padding by ink (measured from pixels, 402P) */
+html.retro .btx{--btpt:17.33px;--btpb:17.7px;--bost:9.22px;--bosb:11.2px;--bpkt:12px;--bpkb:10.16px;--bpkbt:15.66px;--brlb:4.33px;--bzy:.5px;--brrg:.67px;--bsky:0px;--bskx:-.25px;--brlbp:5.33px;--brlbn:4.33px;--brlbt:10.33px;--bwy:.333px}
 
 /* Player sheet (PS-4 mock, 2026-12-16): game-log figures, last glyph's ink on the cell edge: Martian Mono wdth 75 at wght 600 (stats) / 700 (Pts),
    right side bearings x .875 (size-adjust), em, from site/fonts with fontTools. */
