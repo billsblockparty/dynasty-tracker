@@ -2202,3 +2202,15 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
 - **Label shadow:** `html.retro .wrx .wpf>.wpb:not(.on){text-shadow:inherit}`: a `<button>` resets text-shadow in the UA sheet; the keys take
   body's T1 shadow as Players' labels do (selected position keys keep `none`).
 - **Values:** gap 8px, frame 1px black, `--blue-3` fill, 4px corner, key height 32.89px (Players'), equal whole-px keys (wire_build.py `kfit()`).
+
+## Decisions (2026-12-18, injury tiles; briefs IJ-1 .. IJ-1d; Nicklaus approved the IJ-1c mock, "approved, go with recs")
+
+- **Sized by the shared fitter, not the theme.** `injFit` (new_tail.js; DESIGN.md §6 "Injury tags beside a lineup name") writes the
+  tag's height, width, padding, font size, corner, `top` and `text-indent` inline (`!important`) on every lineup tag with a host line, so
+  for those tags theme.css l.483 (`height:1.435em; padding:.277em .3em 0`) and theme.js item 4's `['.cnm b .inj',700,0]` (`--ix`) are
+  overridden. Not removed: the rules still apply where the fitter finds no host line, and the ship build was not proven pixel-identical
+  without them. Colours (`--yellow` / `--loss` fill, black letter) and the 2px corner (≤ 25% of H at every size) are the theme's.
+- **Checks** (retro): H 14.09-15.66px beside 15.75 / 11px names (C 11.03 / 7.70, L 21), letter 11.25-12.6px; overhang above − below
+  ≤ 0.57 device px in layout, ±1 device px in WebKitGTK pixels (±2 on C / G / J capitals), ±3 in headless Chromium (text baseline snapped
+  to whole CSS px); Q tail 0.66-0.90px on phones, 1.07px at 1440.
+
