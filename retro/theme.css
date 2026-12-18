@@ -542,10 +542,12 @@ html.retro #pl-qb:checked~.plc label[for="pl-qb"],html.retro #pl-rb:checked~.plc
 html.retro #pl-te:checked~.plc label[for="pl-te"],html.retro #pl-k:checked~.plc label[for="pl-k"],html.retro #pl-def:checked~.plc label[for="pl-def"]{
   background:var(--pc);color:var(--black)!important;text-shadow:none}
 html.retro .wpb{background:var(--blue-3);border-radius:4px}
-html.retro .wpb:not([style]){color:var(--yellow)}
+html.retro .wpb:not([style*="--pc"]){color:var(--yellow)}
 html.retro .wpb.wflx{color:var(--white)}
 html.retro .wpb.on{background:var(--pc);color:var(--black);text-shadow:none}
-html.retro .wpb.on:not([style]){background:var(--badge);color:var(--white);text-shadow:1px 1px 0 var(--black);box-shadow:inset 0 0 0 2px var(--white),var(--sh-hard)!important}
+html.retro .wpb.on:not([style*="--pc"]){background:var(--badge);color:var(--white);text-shadow:1px 1px 0 var(--black)}
+html.retro .wrx .wpf>.wpb:not(.on){text-shadow:inherit}   /* WF-1b: a <button> resets text-shadow (UA sheet); the keys take body's T1 shadow as Players' labels do */
+html.retro .wrx .wpf>.wpb.on:not([style*="--pc"]):not(#_):not(#_){box-shadow:inset 0 0 0 2px var(--white),var(--sh-hard)!important}   /* WF-1: the ring over the Raised keys shadow rule; [style*="--pc"] = a position key (theme.js item 4 now writes --ix inline on every key) */
 html.retro .wq{background:var(--blue-3);border-radius:4px}
 
 /* --- The Wire: table = a --blue panel on the plate, head strip --blue-3, rows alternate --blue / --blue-2 over the 1px --blue-3
@@ -1714,12 +1716,12 @@ html.retro .cmx .mtgs:has(.mtf)>.mtg:not(:has(>.mtf)):not(#_){justify-content:fl
    fill); all cast the hard shadow (2px 2px black); ink centred on the face by its glyphs (--ix, theme.js item 4) + the trailing tracking
    (--it: Compare .05em, the others -.05em; week keys ink + text shadow). Gaps leave each shadow 6px+ of clear ground: Leaderboards /
    Stats 8px as they were, Players 6 -> 8px; the week strip's grid is in th_build.py (values below). */
-html.retro :is(.cmx .lbc.csub,.pane-lb .lbc,.pane-sx .lbc.sxnav,.plx .lbc.plc,.thx2 .tqwk) label:not(#_){box-shadow:var(--sh-hard)!important}
-html.retro :is(.cmx .lbc.csub,.plx .lbc.plc,.thx2 .tqwk) label:not(#_){text-indent:calc(var(--ix,0em) + var(--it,.05em) + var(--iw,0px))}
-html.retro :is(.pane-lb .lbc,.pane-sx .lbc.sxnav,.plx .lbc.plc,.thx2 .tqwk) label{--it:-.05em}
+html.retro :is(.cmx .lbc.csub,.pane-lb .lbc,.pane-sx .lbc.sxnav,.plx .lbc.plc,.thx2 .tqwk) label:not(#_),html.retro .wrx .wpf>.wpb:not(#_){box-shadow:var(--sh-hard)!important}
+html.retro :is(.cmx .lbc.csub,.plx .lbc.plc,.thx2 .tqwk) label:not(#_),html.retro .wrx .wpf>.wpb:not(#_){text-indent:calc(var(--ix,0em) + var(--it,.05em) + var(--iw,0px))}
+html.retro :is(.pane-lb .lbc,.pane-sx .lbc.sxnav,.plx .lbc.plc,.thx2 .tqwk) label,html.retro .wrx .wpf>.wpb{--it:-.05em}
 /* scrolling rows (Leaderboards, Stats): the key is as wide as its text, so the ink moves by its padding (the same total), not an indent */
 html.retro :is(.pane-lb .lbc,.pane-sx .lbc.sxnav) label:not(#_){--ik:calc((var(--ix,0em) + var(--it) + var(--iw,0px)) / 2);padding-left:calc(12px + var(--ik));padding-right:calc(12px - var(--ik))}
-html.retro .plx .lbc.plc:not(#_){gap:8px}
+html.retro .plx .lbc.plc:not(#_),html.retro .wrx .wpf:not(#_){gap:8px}
 /* weeks (FR-4b): --wkk = the narrowest key that keeps a two-digit week's ink + its 1px text shadow 1.75px inside the selected badge's
    2px white ring: widest ink ("1x") 14.12px at 15px + 1px shadow + 2 x 1.75px + 2 x 2px ring + 2 x 1px frame = 24.62 -> 25px; ink +
    shadow centred (rule 11: --it - 1px); unselected fill = the recipe's --blue-3 (was --blue) */

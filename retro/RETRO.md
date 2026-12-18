@@ -2190,3 +2190,15 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
 - **Removed:** the panel frame on `.btp` (now `background:none; border:0; box-shadow:none`), the row grain and strip rules (the card's own), the coverage-in-strip rule, the BT-2 padding constants and the figure side-bearing table.
 - **Added:** stake tile `.bstk` 3px corner (the retro FAAB corner), no text shadow, tracking 0, `--bwph:0`; quiet tile `.bstq` inherits it (fill `--peri-lt`, black ink, no shadow: 12.35:1, fill v strip 7.81:1); coverage `.btcv` tracking -.05em, `margin-right:.44px` (glyph ink on the 16px inset, the 1px shadow outside); caption row `.bdh::before` grain.
 - **Constants** (`html.retro .btx`, measured from pixels, Chromium 3x, 360P / 402P / 440P): `--btpt 17.33px --btpb 17.7px --bost 9.22px --bosb 11.2px --bpkt 12px --bpkb 10.16px --bpkbt 15.66px --brlb 4.33px --brlbp 5.33px --brlbn 4.33px --brlbt 10.33px --bzy .5px --brrg .67px --bsky 0px --bskx -.25px --bwy .333px`. Results: strip -> title ink 16.67px, last baseline -> rule 17.69px on every card; tile ink L / R 6.23 / 6.40, T / B 2.67 / 2.67; WON chip centre on the PICK cap centre ±0.33px; figures on the insets (right figure's 1px shadow past it, as the game card).
+
+## Decisions (2026-12-18, The Wire filter; briefs WF-1 .. WF-1d; Nicklaus approved the WF-1c mock, "go recs")
+
+- **Where:** retro/theme.css: `.wrx .wpf>.wpb` joins the "Raised keys (FR-4)" lists (shadow, text-indent, `--it:-.05em`), `.wrx .wpf` the 8px gap
+  rule; theme.js item 4's `.lbc` entry gains `.wrx .wpf>.wpb`. A new key row joins the lists, never a copy.
+- **Hook:** item 4 writes `--ix` inline on every key, so "not a position key" is `:not([style*="--pc"])` (was `:not([style])`, which then matched
+  nothing and lost the ALL / FLX badge); same specificity, three rules (unselected yellow, selected badge, ring).
+- **ALL / FLX ring:** `html.retro .wrx .wpf>.wpb.on:not([style*="--pc"]):not(#_):not(#_)` sets `inset 0 0 0 2px var(--white), var(--sh-hard)`
+  over the shared shadow rule.
+- **Label shadow:** `html.retro .wrx .wpf>.wpb:not(.on){text-shadow:inherit}`: a `<button>` resets text-shadow in the UA sheet; the keys take
+  body's T1 shadow as Players' labels do (selected position keys keep `none`).
+- **Values:** gap 8px, frame 1px black, `--blue-3` fill, 4px corner, key height 32.89px (Players'), equal whole-px keys (wire_build.py `kfit()`).
