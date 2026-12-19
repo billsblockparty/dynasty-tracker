@@ -2214,3 +2214,11 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
   ≤ 0.57 device px in layout, ±1 device px in WebKitGTK pixels (±2 on C / G / J capitals), ±3 in headless Chromium (text baseline snapped
   to whole CSS px); Q tail 0.66-0.90px on phones, 1.07px at 1440.
 
+## Decisions (2026-12-18, The Wire search box; briefs WQ-1 .. WQ-1c; Nicklaus chose A2 without the focus highlight)
+
+- **Where:** shared readability.css (`.wq` out of the 2px list, `.ptq` in it; `.wrx .wq{padding:0 13px 3px;align-self:stretch}`);
+  theme.css after `html.retro .wq{…}`: `html.retro .wrx .wq:not(#_){padding-bottom:2px}` (Martian Mono ink centred in WebKitGTK).
+- **Values:** 1px black frame (the keys'), 4px corner, `--blue-3` fill, `--sh-hard` (2px 2px black) kept; outer edges = the RANK switch
+  track's (34.375px, 0.00 device px); no focus indicator (a focused box = an unfocused one).
+- **Not chosen:** variant C (the switch's well, no shadow), a `--peri` 2px focus ring, variant B (`--blue-2` fill = the panel, 1.00:1).
+- **Known:** typed text −1.47 device px off centre at 440 / 1440 in WebKitGTK (placeholder −0.87); the text moves in whole device px.
