@@ -16,6 +16,7 @@ html.retro:root{
   --blue-2:#2a3e6a;      /* --blue 80% + black: darker row, 1.29:1 under --blue */
   --blue-3:#202f4f;      /* --blue 60% + black: row divider, 1.17:1 under the grained --blue-2 (1.37:1 under the plain colour) */
   --peri-lt:#b9c4fb;     /* --peri 60% + white: dim text on the blue rows (4.80:1 on --blue; --peri itself is 3.21:1) */
+  --fpj-up:#c8d1fc;      /* --peri-lt lightened for .fpj on the green .fs.up tint (4.71:1 exact / 4.69:1 ceil; LV-3) */
   --loss-lt:#ffb1b1;     /* template --loss 70% + white: 4.73:1 on --blue (--loss itself is 3.72:1) */
   --badge:linear-gradient(to bottom,#4d5ff5,#2040fa);  /* steps 5 and 7 of --card: white text >= 4.92:1 at every point */
   /* result tints (2026-11-19, brief FS-1: renamed from --well-up / --well-dn / --well-lv, same values; the wells are gone): laid over
@@ -223,7 +224,8 @@ html.retro #upd button{background:var(--badge);color:var(--white);border-radius:
 html.retro .cr.lu .cv .fs{font-size:14.5px!important;text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxd,0px))}
 html.retro .fs5 .cr.lu .cv .fs{font-size:11.5px!important;--fxd:var(--fxe,0px)}
 html.retro .cr.lu .cv .fs .fdf{text-indent:calc(var(--fy,.0125em) - .05em - 1px + var(--fxf,0px))}
-html.retro .cr.lu .cv .fs small{letter-spacing:0!important;text-indent:calc(var(--fz,0) * 13px - 1px + var(--fxj,0px))}
+html.retro .cr.lu .cv .fs small{letter-spacing:0!important;text-indent:calc(var(--fz,0) * 12px - 1px + var(--fxj,0px))}
+html.retro .cr.lu .cv .fs small .fpj{letter-spacing:0!important}
 /* --fxd / --fxe / --fxf / --fxg / --fxj (theme.js, on <html>): how far this engine's glyph advance is from the font's .525em at 14.5 / 11.5 /
    10 / 11 / 13px (600). 0 in Safari and Chromium; WebKitGTK rounds advances to whole px (14.5px: 7.61 -> 8), which moves the last glyph's ink. */
 

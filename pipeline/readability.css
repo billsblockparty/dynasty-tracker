@@ -1512,7 +1512,9 @@ html:root{--faab:#D9D0BC;--faab-ink:#101B1F}  /* FAAB tile (standings + Trades) 
    projection (data-j) in every state: Barlow Condensed 600 13px tabular (the .fm2 second-line value size), --chalk in every state
    (--text-dim measured 4.07-4.22:1 on the live / final-up tints). line-height 0 on the figure: the bottom line keeps the 11px
    word's line box, so nothing in the cell moves between states. */
-.cr.lu .cv .fs small .fpj{font-weight:600;font-size:13px;line-height:0;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--chalk)}
+:root{--fpj-up:#afb6c3}
+.cr.lu .cv .fs small .fpj{font-weight:400;font-size:12px;line-height:0;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--text-dim)}
+.cr.lu .cv .fs.up small .fpj,html:not(.retro) .cr.lu .cv .fs.lv small .fpj{color:var(--fpj-up,var(--text-dim))}
 .cr.lu .cv .fs:is(.up,.dn) small{opacity:1}
 /* 2026-11-21 EMPTY LINEUP SLOT (briefs ES-1 / ES-1b): a starter slot with nobody in it (mu_build.ecell; .cn.emp / .cv.emp), Matchups
    and Playoffs lineups, current, past and future weeks. Tile: the grey no-position tile, the slot's own position alone (no rank
