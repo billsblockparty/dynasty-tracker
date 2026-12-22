@@ -1568,8 +1568,6 @@ html.retro .plgx td>b[data-e="0"]{left:0.0333em}html.retro .plgx td>b[data-e="1"
 /* vs / at words on the figures' baseline, logo on their cap centre (PS-4b; measured from pixels at 402P / 440P / 360P with no offset:
    logo 2.33-2.50px high, "vs" 1.72px, "at" 0.88px high (means)) */
 html.retro .plgx .plgo .gp{top:2.4px}html.retro .plgx .plgo .gha.ht{position:relative}html.retro .plgx .plgo .gha.ht.h{top:-.68px}html.retro .plgx .plgo .gha.ht.r{top:-1.52px}
-/* kickoff time in a not-yet-played week: the lineup game line's time colour */
-html.retro .plgx .plgt{color:var(--label)}
 /* Player sheet framing (PS-4c): panels and strips in the Bets look (black frame via --frame; strip --blue-3 + grain, white label), rows with
    the Standings / Bets grain, the right-hand strip words' ink incl. the 1px shadow on the 16px inset (the Bets value) */
 html.retro .plh{background:var(--blue-3) var(--grain) 0 0/96px 96px repeat;--plhy:0px}html.retro .plh>b{color:var(--white)}html.retro .plq{--plqr:1.1px}
@@ -1577,6 +1575,7 @@ html.retro .plgx tbody tr{background-image:var(--grain);background-size:96px 96p
 html.retro .plgx{--plbt:9.667px;--plbb:10.333px}
 /* Player sheet ship pass (PS-4d): the head band is one grained surface, as the strip (its one box = the first head cell's ::after, sized by stFit) */
 html.retro .plgx thead tr:first-child>th:first-child::after{background:var(--row-divider) var(--grain) 0 0/96px 96px repeat}
+html.retro .plgx .plgg th>span{box-shadow:inset 0 -1px 0 var(--blue)}
 
 
 
