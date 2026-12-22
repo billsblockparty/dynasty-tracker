@@ -244,7 +244,7 @@ h1{overflow:visible}
 <script>
 /*__RETRO_DATA__*/
 const $=s=>document.querySelector(s);
-const f2=n=>Number(n).toFixed(2), f1=n=>Number(n).toFixed(1);
+const f2=n=>Number(n).toFixed(2);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const icon=t=>`<img class="ic" src="${D.av[t]}" alt="">`;
 const sh=t=>D.sh[t];
@@ -258,7 +258,7 @@ const mkScreens=()=>[
  {t:['League','Standings'], h(){
    const rows=D.stand.map((s,i)=>`<div class="row rowt ${i===1?'bye':''} ${i===5?'cut':''}">
      <span class="y">${i+1}</span>${icon(s.t)}${nm(s.t)}
-     <span class="r">${s.w}-${s.l}</span><span class="r">${f1(s.pf)}</span></div>`).join('');
+     <span class="r">${s.w}-${s.l}</span><span class="r">${f2(s.pf)}</span></div>`).join('');
    return `<div class="panel st"><div class="row hd"><span>#</span><span></span><span>Team · Week ${D.G}</span><span class="r">W-L</span><span class="r">PF</span></div>
      <div class="rows">${rows}</div>
      <div class="legend"><span><i style="border-top:.14em solid var(--peri)"></i><b>Bye line</b></span><span><i style="border-top:.14em dashed var(--yellow)"></i><b>Playoff line</b></span></div></div>`}},
@@ -282,8 +282,8 @@ const mkScreens=()=>[
    return `<div class="panel al"><div class="rows">
      ${it('Record high · Wk '+A.hi.w,f2(A.hi.v),A.hi.t)}
      ${it('Record low · Wk '+A.lo.w,f2(A.lo.v),A.lo.t)}
-     ${it('Hottest offense · PF',f1(A.pf[0]),A.pf[1])}
-     ${it('Heaviest rainfall · PA',f1(A.pa[0]),A.pa[1])}
+     ${it('Hottest offense · PF',f2(A.pf[0]),A.pf[1])}
+     ${it('Heaviest rainfall · PA',f2(A.pa[0]),A.pa[1])}
      ${it('Best all-play',A.apb[2],A.apb[1])}
      ${it('Luck index · high',sg(A.lk[0]),A.lk[1])}
      ${it('Luck index · low',sg(A.ul[0]),A.ul[1])}
