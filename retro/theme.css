@@ -553,6 +553,7 @@ html.retro .wrx .wpf>.wpb.on:not([style*="--pc"]):not(#_):not(#_){box-shadow:ins
 html.retro .wq{background:var(--blue-3);border-radius:4px}
 html.retro .wrx .wq:not(#_){padding-bottom:2px}   /* WQ-1: The Wire search box, Martian Mono ink centred in the RANK-switch-height box (WebKit; Classic 3px in readability.css) */
 html.retro .ptq:not(#_){padding-bottom:1.25px}   /* PTQ-1: Paper Trail search box, Martian Mono ink centred in the 34px box (WebKit; Classic 3px in readability.css) */
+html.retro .wqx path{stroke-linecap:square}
 
 /* --- The Wire: table = a --blue panel on the plate, head strip --blue-3, rows alternate --blue / --blue-2 over the 1px --blue-3
    divider (rule 1; counted over the rows the filter leaves visible), position tile = the --pos-* fill with black ink --- */
