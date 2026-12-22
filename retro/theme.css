@@ -215,17 +215,20 @@ html.retro #upd button{background:var(--badge);color:var(--white);border-radius:
    The cell is Classic's: 38px wide with a 1px frame line each side = 36px inside. Martian Mono is monospaced (.525em a glyph, the
    decimal point too), so Classic's 18.375px figure is 34.9px of advance for "21.7": 1.6px to the frame, less the 1px shadow.
    One size for every score cell, 14.5px: the widest four-character figure is 27.7px of ink + 1px shadow = 3.6px each side.
-   A lineup that holds a five-character figure ("100.0", "-10.4") gets .fs5 from theme.js and every cell in it drops to 11.5px
-   (28.4px of ink + shadow, 3.8px each side). Centring: flex centres the advance box, not the ink; text-indent moves the line by half
+   A lineup that holds a six-character figure ("100.00", "-10.40") gets .fs6 from theme.js and every cell in it drops to 11.5px
+   (34.4px of ink + shadow). Centring: flex centres the advance box, not the ink; text-indent moves the line by half
    its value. Figure and delta: --fx / --fy (theme.js, from the first and last glyph's bearings) - .05em (the trailing letter-spacing)
-   - 1px (the shadow lies to the right). Bottom line (2026-11-20, brief LV-2: the pre-game projection, 13px Barlow -> Martian Mono 600,
-   no word): --fz (theme.js, bearings at wght 600, unitless, x 13px) - 1px, one rule for every state.
+   - 1px (the shadow lies to the right). Bottom line (2026-11-20, brief LV-2 / LV-3: the pre-game projection, 12px Martian Mono 400,
+   no word): --fz (theme.js, bearings at wght 400, unitless, x 12px) - 1px, one rule for every state.
    Bearings from the font's outlines, wdth 75 (x .875 for size-adjust). The label's tracking is 0 (Classic: .06em), as in tiles. */
-html.retro .cr.lu .cv .fs{font-size:14.5px!important;text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxd,0px))}
-html.retro .fs5 .cr.lu .cv .fs{font-size:11.5px!important;--fxd:var(--fxe,0px)}
+html.retro .cr.lu .cv .fs{font-size:14.5px!important}
+html.retro .cr.lu .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxd,0px))}
+html.retro .fs6 .cr.lu .cv .fs{font-size:11.5px!important;--fxd:var(--fxe,0px)}
 html.retro .cr.lu .cv .fs .fdf{text-indent:calc(var(--fy,.0125em) - .05em - 1px + var(--fxf,0px))}
 html.retro .cr.lu .cv .fs small{letter-spacing:0!important;text-indent:calc(var(--fz,0) * 12px - 1px + var(--fxj,0px))}
 html.retro .cr.lu .cv .fs small .fpj{letter-spacing:0!important}
+html.retro .fs6 .cr.lu .cv .fs small .fpj{font-size:11px}
+html.retro .fs6 .cr.lu .cv .fs small{text-indent:calc(var(--fz,0) * 11px - 1px + var(--fxk,0px))}
 /* --fxd / --fxe / --fxf / --fxg / --fxj (theme.js, on <html>): how far this engine's glyph advance is from the font's .525em at 14.5 / 11.5 /
    10 / 11 / 13px (600). 0 in Safari and Chromium; WebKitGTK rounds advances to whole px (14.5px: 7.61 -> 8), which moves the last glyph's ink. */
 
@@ -450,16 +453,16 @@ html.retro .ss:not(#_){background:rgba(0,0,0,.45);color:var(--peri-lt);border-ra
 html.retro .ss.final:not(#_){color:var(--win)} html.retro .ss.live:not(#_){color:var(--yellow)}
 html.retro .cn.swp .cnm b::after{color:var(--peri-lt);border-color:var(--peri)!important;border-radius:2px;text-shadow:none}
 
-/* --- Game Day score cells: 44px columns (Classic 38px), figure 18px (Classic 18.375px) ---
-   Decision 2026-11-10 (RETRO.md rule 11): in Classic's 38px cell the largest figure that keeps 3px to the frame is 14.5px. Widening the
-   two centre columns by 6px each (taken from the name columns; names and logos keep their outer edges) holds an 18px figure:
-   "88.8" = 34.4px of ink + 1px shadow in 42px between the frame lines = 3.3px each side. A lineup with a five-character figure shows
-   every figure at 14px (.fs5; "100.0" 33.4px + 1px = 3.8px each side; 14.5px left 3.2px, and 2.4px where an engine rounds glyph
-   advances up to whole pixels, WebKitGTK). The delta is 11px (Classic 10px).
-   Matchups and Playoffs lineups only; other tabs' .cr.lu rows keep Classic's 38px cell and the 14.5 / 11.5px figures above. */
+/* --- Game Day score cells: 44px columns (Classic 44px), figure 14px for 2-decimal points (SC-1, 2026-12-22) ---
+   In the 44px cell (42px between frame lines), a five-character 2-decimal figure ("21.70") at 14px (--fxi) is 33.4px of ink + 1px shadow
+   = 3.8px each side (RETRO.md rule 11: >= 3px). A lineup with a rare six-character figure ("100.00", "-10.40") gets .fs6 from theme.js
+   and drops to 11.5px (--fxe). The delta is 11px (Classic 11px).
+   Matchups and Playoffs lineups only; other tabs' .cr.lu rows keep the 14.5 / 11.5px figures above. */
 html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr){grid-template-columns:minmax(0,1fr) 44px 44px minmax(0,1fr)!important}
-html.retro :is(.pane-mu,.pane-po) .cr.lu .cv .fs{font-size:18px!important;text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxh,0px))}
-html.retro :is(.pane-mu,.pane-po) .fs5 .cr.lu .cv .fs{font-size:14px!important;text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxi,0px))}
+html.retro :is(.pane-mu,.pane-po) .cr.lu .cv .fs{font-size:14px!important}
+html.retro :is(.pane-mu,.pane-po) .cr.lu .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxi,0px))}
+html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu .cv .fs{font-size:11.5px!important}
+html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxe,0px))}
 html.retro :is(.pane-mu,.pane-po) .cr.lu .cv .fs .fdf{font-size:11px;height:11px;text-indent:calc(var(--fy,.0125em) - .05em - 1px + var(--fxg,0px))}
 
 /* --- chips (rule 11): T0 (no shadow, tracking 0); ink centred across by --ix from theme.js (item 4: CSS cannot see the glyphs);
@@ -1504,6 +1507,17 @@ html.retro .lsv>.slx>.mcr:is(.slh,.slc){--sl-gap:28.83px;--sl-gap-min:11.53px}
 @media (max-width:440px){html.retro .lsv>.slx>.mcr:is(.slh,.slc){--sl-gap:20.92px}
   html.retro .lsv>.slx[data-sw]>.mcr:is(.slh,.slc)>:is(span:first-of-type,b.slw) .dlt{margin-right:5px}html.retro .lsv>.slx[data-sw]>.mcr:is(.slh,.slc)>span:last-of-type .dlt{margin-left:5px}}
 html.retro .lsv>.slx>.mcr:is(.slh,.slc)>em{padding:0 .05em 0 0}
+html.retro .mcr.ltot.lsb>em{padding:0 calc(8px + .05em) 0 8px}
+@container (max-width:460px){
+  html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.mcr:is(.slh,.slc){--sl-gap:16px;padding-inline:12px!important}
+  html.retro .lsv>.slx[data-sw]>.mcr:is(.slh,.slc)>:is(span:first-of-type,b.slw) .dlt{margin-right:4px}
+  html.retro .lsv>.slx[data-sw]>.mcr:is(.slh,.slc)>span:last-of-type .dlt{margin-left:4px}
+}
+@container (max-width:410px){
+  html.retro :is(.pane-mu,.pane-po) .lsv>.slx>.mcr:is(.slh,.slc){--sl-gap:12px;--sl-gap-min:12.5px;padding-inline:9px!important}
+  html.retro .lsv>.slx[data-sw]>.mcr:is(.slh,.slc)>:is(span:first-of-type,b.slw) .dlt{margin-right:3px}
+  html.retro .lsv>.slx[data-sw]>.mcr:is(.slh,.slc)>span:last-of-type .dlt{margin-left:3px}
+}
 /* the hidden slot copies inherit the parent's letter-spacing in px: restate it in em, so a copy in the other row's font is that row's width */
 html.retro .lsv>.slx>.mcr .sq::before{letter-spacing:-.05em!important}
 /* Martian Mono side bearings (em; right incl. -.05em letter-spacing) of the figures' edge characters, wght 700 (Slate points, change),

@@ -106,7 +106,8 @@ h1 span{display:block;word-spacing:normal;white-space:nowrap}
 .rows{display:flex;flex-direction:column;gap:var(--g);min-height:0}
 .row{display:grid;align-items:center;column-gap:.55em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rowt{font-weight:500}
-.hd{color:var(--yellow);font-weight:500;font-size:.78em;text-transform:uppercase;margin-bottom:var(--g)}
+.hd{color:var(--yellow);font-weight:500;text-transform:uppercase;margin-bottom:var(--g)}
+.hd>span{font-size:.78em}
 .ic{width:1.45em;height:1.45em;image-rendering:pixelated;border:.1em solid #fff;box-shadow:.12em .12em 0 #000;display:block}
 .dim{color:var(--peri)}
 .y{color:var(--yellow)}
@@ -126,7 +127,7 @@ h1 span{display:block;word-spacing:normal;white-space:nowrap}
 .legend i{display:inline-block;width:1.6em;height:0;vertical-align:middle;margin-inline-end:.4em}
 
 /* matchups, current conditions */
-.mu .row{grid-template-columns:1.45em 1fr 3.5em 3.6em}
+.mu .row{grid-template-columns:1.45em 1fr 3.8em 3.6em}
 .mu .grp,.rs .grp{display:flex;flex-direction:column;padding-bottom:var(--g);border-bottom:.1em solid rgba(255,255,255,.35)}
 .mu .grp:last-child,.rs .grp:last-child{border-bottom:0;padding-bottom:0}
 .pct{font-size:.8em}
@@ -157,7 +158,7 @@ h1 span{display:block;word-spacing:normal;white-space:nowrap}
   .panel .row{line-height:1.15}
   .panel .ic{width:1.1em;height:1.1em}
   .st .row{grid-template-columns:1.6em 1.1em 1fr 3.1em 4.6em}
-  .mu .row{grid-template-columns:1.1em 1fr 3.5em 3.6em}
+  .mu .row{grid-template-columns:1.1em 1fr 3.8em 3.6em}
   .st{--g:0px}
   .mu{--g:4px}
   .al .row>span:first-child{display:flex;align-items:center;gap:1em}
@@ -263,13 +264,13 @@ const mkScreens=()=>[
      <div class="legend"><span><i style="border-top:.14em solid var(--peri)"></i><b>Bye line</b></span><span><i style="border-top:.14em dashed var(--yellow)"></i><b>Playoff line</b></span></div></div>`}},
  {mu:1,t:['Current','Scoreboard'], h(){
    const g=D.mus.map(m=>`<div class="grp">
-     <div class="row rowt">${icon(m.a)}${nm(m.a)}<span class="r">${f1(m.ap)}</span><span class="r dim pct">${m.wa}%</span></div>
-     <div class="row rowt">${icon(m.b)}${nm(m.b)}<span class="r">${f1(m.bp)}</span><span class="r dim pct">${m.wb}%</span></div></div>`).join('');
+     <div class="row rowt">${icon(m.a)}${nm(m.a)}<span class="r">${f2(m.ap)}</span><span class="r dim pct">${m.wa}%</span></div>
+     <div class="row rowt">${icon(m.b)}${nm(m.b)}<span class="r">${f2(m.bp)}</span><span class="r dim pct">${m.wb}%</span></div></div>`).join('');
    return `<div class="panel mu"><div class="row hd"><span></span><span>Week ${D.G+1} · ${WKST[D.wk]||'Live'}</span><span class="r">Pts</span><span class="r">Win</span></div><div class="rows">${g}</div></div>`}},
  {mu:1,t:['Week '+(D.G+1),'Forecast'], h(){
    const g=D.mus.map(m=>`<div class="grp">
-     <div class="row rowt">${icon(m.a)}${nm(m.a)}<span class="r">${f1(m.aj)}</span><span class="r dim pct">${m.wa}%</span></div>
-     <div class="row rowt">${icon(m.b)}${nm(m.b)}<span class="r">${f1(m.bj)}</span><span class="r dim pct">${m.wb}%</span></div></div>`).join('');
+     <div class="row rowt">${icon(m.a)}${nm(m.a)}<span class="r">${f2(m.aj)}</span><span class="r dim pct">${m.wa}%</span></div>
+     <div class="row rowt">${icon(m.b)}${nm(m.b)}<span class="r">${f2(m.bj)}</span><span class="r dim pct">${m.wb}%</span></div></div>`).join('');
    return `<div class="panel mu"><div class="row hd"><span></span><span>Projected</span><span class="r">Proj</span><span class="r">Win</span></div><div class="rows">${g}</div></div>`}},
  {t:['Week '+D.G,'Results'], h(){
    const g=D.res.map(r=>`<div class="grp">
@@ -297,7 +298,7 @@ let SCREENS=mkScreens();
 const both=f=>({f:f(x=>x),s:f(sh)});
 const mkLdl=()=>[
  both(()=>D.mus?`Official Dynasty League · Week ${D.G+1}`:`Official Dynasty League · Week ${D.G}`),
- ...(D.mus||[]).map(m=>both(n=>`${n(m.a)} ${f1(m.ap)} · ${n(m.b)} ${f1(m.bp)}`)),
+ ...(D.mus||[]).map(m=>both(n=>`${n(m.a)} ${f2(m.ap)} · ${n(m.b)} ${f2(m.bp)}`)),
  both(n=>`${n(D.stand[0].t)} ${D.stand[0].w}-${D.stand[0].l} · Top seed`),
  both(()=>`Top 6 make playoffs · Weeks 15-17`)
 ];
