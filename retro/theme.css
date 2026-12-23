@@ -427,19 +427,7 @@ html.retro .pane-po section.pox:has(>#pv-b:checked)>.bkx{position:relative;margi
 html.retro .pane-po section.pox:has(>#pv-b:checked)>.bkx>.bkp>.mcard:first-child{margin-top:0}
 html.retro .pane-po section.pox:has(>#pv-b:checked)>.bkx::after{content:"";position:absolute;inset:-12px;z-index:1;pointer-events:none;box-shadow:inset 0 0 8px 3px var(--glow)}
 html.retro .ddk{border-radius:2px;color:var(--black)}
-/* schedule grid: Classic fades the other week's column to 28% (1.9:1 here); full strength, told apart by the darker cell and dim figures */
-html.retro .psg.psy>*{opacity:1}
-html.retro .psg.psy .psa{color:var(--peri-lt)}
-html.retro .psg{box-shadow:inset 2px 0 0 var(--blue-3)}
-html.retro .psg .psv .psk2:not(#_),html.retro .pskey .ch:not(#_){background:rgba(0,0,0,.45);box-shadow:none;border-radius:2px!important;text-shadow:none}
-html.retro .psg .psv .psk2:not(.g):not(.b){color:var(--peri-lt)}
-/* schedule: the three week columns (1fr each in Classic: 105.11px at 440P) and the chips and vs / @ tiles in them (sized in cqw:
-   24.86 x 21.19px) are whole pixels, so every tile meets the pixel grid the same way; the player column takes the remainder */
-@supports (width:round(1.5px,1px)){html.retro .pane-po .cr.lu.psr{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 12px)/4.3),1px))!important}
-  html.retro .cr.lu .psg.cnm .gp .gha.ht,html.retro .psg .psv .psk2{width:round(clamp(20px,27cqw,30px),1px)!important;height:round(clamp(17px,23cqw,25px),1px)!important}
-  html.retro .cr.lu .psg.cnm .gp .gha.ht{--gh:round(clamp(17px,23cqw,25px),1px)}}
-html.retro .psg .psv .psk2.g,html.retro .pskey .ch.g{color:var(--win)}
-html.retro .psg .psv .psk2.b,html.retro .pskey .ch.b{color:var(--loss)}
+/* Playoffs > Schedule styles live in the PO-S1 block at the end of theme.css */
 /* Glossary switch: free-standing on the ground at the foot of the page, where the ground is orange (yellow label 3.2:1): its own plate,
    drawn with spread shadows so nothing moves */
 html.retro :is(.pane-mu,.pane-po) :is(.glw,.key){background:var(--blue-2);box-shadow:0 0 0 8px var(--blue-2),0 0 0 10px var(--black),2px 2px 0 10px var(--black)}
@@ -483,7 +471,6 @@ html.retro .cr .cn.b>.pq{padding-left:1px}
   html.retro .cnm .gp .gha.ht{display:inline-block;text-align:center;line-height:1;text-box:trim-both cap alphabetic;--gh:17px;height:var(--gh);
     padding:calc((var(--gh) - .7em)/2 - var(--gv,.06em)) 0 0!important}
   html.retro .cnm .gp .gha.ht.r{--gv:.125em}
-  html.retro .cr.lu .psg.cnm .gp .gha.ht{--gh:clamp(17px,23cqw,25px)}
   /* injury tags: one baseline for Q / O / D / IR, placed so that "Q" (tail .19em under the baseline) is centred: 2.3px to the ring */
   html.retro .cr.lu .cnm b .inj{display:inline-block;line-height:1;text-box:trim-both cap alphabetic;height:1.435em;padding:.277em .3em 0!important}
   /* FK / FL: 11px (Classic 10.5 / 10px), 3px to the ring each side */
@@ -1202,13 +1189,6 @@ html.retro .cnm:not(.psg) .gp .gsep{margin:0 calc(5px - .175em) 0 calc(4px - .19
 @supports (text-box:trim-both cap alphabetic){
   html.retro .cnm .gp .gha.ht.h,html.retro .cnm .gp .gha.ht.r{padding:calc((var(--gh) - var(--gf)*.7)/2 - var(--gf)*var(--gk)) 0 0!important}
   html.retro .cnm .gp .gha.ht.r::after{text-box:trim-both cap alphabetic}}
-html.retro .cr.lu .psg.cnm{--pg:7px}
-@media(max-width:380px){html.retro .cr.lu .psg.cnm{--pg:5px}}
-html.retro .cr.lu .psg.cnm .gp .gha.ht.h,html.retro .cr.lu .psg.cnm .gp .gha.ht.r{--gf:clamp(11.5px,14.5cqw,16px);width:auto!important;justify-self:start}
-html.retro .cr.lu .psg.cnm .gp .gha.ht.h{margin-left:calc(var(--gf)*-.033)!important}
-html.retro .cr.lu .psg.cnm .gp .gha.ht.r{font-size:0!important;margin-left:calc(var(--gf)*-.0365)!important}
-@supports (width:round(1.5px,1px)){
-  html.retro .cr.lu .psg.cnm .gp .nfl.opp{margin-left:calc(round(clamp(11.5px,14.5cqw,16px)*.9704 + 5px,1px) - round(clamp(20px,27cqw,30px),1px) - var(--pg))!important}}
 /* --- GL-1 (2026-11-18, Nicklaus 12:00 ET): the lineup game line ("vs [logo] · TNF", schedule grid excluded) has one centre: the ink centre of
    the word, the centre of the logo box and the ink centre of the kickoff (capitals / digits) are one point. One reference: word, logo, dot
    and kickoff are all boxes with vertical-align:middle, Classic's top:-1.4px x --rh, and odd heights (word, dot, kickoff 17px; logo 21px),
@@ -1748,3 +1728,173 @@ html.retro .thx2 .tqwk{--wkk:25px;--wkgx:8px;--wkh:32px;--wkpt:8px;--wkpr:0px;--
 /* FR-4c: below 760px two rows of 7 (th_build.py): keys 36px tall (the other raised keys' height), 9px both ways (7px of clear ground
    beyond the 2px shadow, as Compare) */
 @media(max-width:759.98px){html.retro .thx2 .tqwk{--wkgx:9px;--wkrg:9px;--wkh:36px}}
+
+/* ================= Playoffs > Schedule (PO-S1: Raised Scoreboard Tiles, Soft --peri-lt Optimal Outline) =================
+   Framed Starters & Bench cards (.psblk) on a dark --blue-3 recessed tray, unboxed legend (.pskey) with miniature tile swatch,
+   cool GAME LOG-style headers (.psr.psh with Rk | Player split, 0.00px aligned over inner tile ink), 3-state separation (optimal
+   --peri-lt inner frame vs active non-optimal raised zebra tile vs flat recessed --blue-3 WK 15 BYE with muted logos and solid
+   BYE pill), and compact 560px (700-1099px) / 1040px side-by-side STARTERS | BENCH (>= 1100px) with cohesive toolbar & legend.
+   Zero edits to .cr.lu:not(.psr) (Matchups / Playoffs lineups / Compare). */
+html.retro .pane-po .psk .dd-s summary .ddk:empty{display:none}
+html.retro .pane-po .psk .dd-s summary{padding-left:12px}
+/* Unboxed legend bar on --blue .pox plate (all text pairs >= 4.80:1) */
+html.retro .pane-po .pskey{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;
+  margin:8px 0 10px!important;padding:2px!important;background:none!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;font-size:11px;line-height:1.25;color:var(--peri-lt)}
+html.retro .pane-po .pskey .pskg{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+html.retro .pane-po .pskey .pskr{display:inline-flex;align-items:center;gap:10px}
+html.retro .pane-po .pskey .pski,
+html.retro .pane-po .pskey .psko{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+html.retro .pane-po .pskey .ch:not(#_){width:20px!important;min-width:0!important;height:17px!important;padding:0!important;margin:0!important;
+  font-size:11px!important;font-weight:700;background:rgba(0,0,0,.45)!important;box-shadow:none!important;border-radius:2px!important;text-shadow:none!important}
+html.retro .pane-po .pskey .ch.g:not(#_){color:var(--win)!important}
+html.retro .pane-po .pskey .ch.b:not(#_){color:var(--loss)!important}
+/* Miniature optimal-tile legend swatch (16x12px): --peri-lt inner ring matching optimal tiles */
+html.retro .pane-po .pskey .pssw{display:inline-block;width:16px;height:12px;box-sizing:border-box;flex:none;
+  background:var(--blue);border:1px solid var(--black);border-radius:2px;box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1);margin:0 1px 1px 0}
+html.retro .pane-po .pskey .pskw{color:var(--peri-lt);white-space:nowrap}
+html.retro .pane-po .pskey .pskw b{color:var(--white);font-family:var(--display);font-weight:700;margin-right:4px}
+/* Framed Starters & Bench cards (.psblk) on dark --blue-3 recessed tray */
+html.retro .pane-po .psblk{border:2px solid var(--black)!important;border-radius:var(--r-panel)!important;box-shadow:var(--sh-hard)!important;
+  overflow:clip;position:relative;z-index:2;background:var(--blue-3)!important}
+html.retro .pane-po .psblk+.psblk{margin-top:16px}
+html.retro .pane-po .psst{display:flex;align-items:center;justify-content:space-between;gap:8px;height:34px;box-sizing:border-box;
+  padding:0 12px 2px;background:var(--blue-3) var(--gcg);box-shadow:inset 0 -2px 0 0 var(--black)}
+html.retro .pane-po .psst b{font:700 16px/1 var(--display)!important;text-transform:uppercase;color:var(--white);white-space:nowrap}
+html.retro .pane-po .psst small{font:600 11px/1 var(--display)!important;text-transform:uppercase;color:var(--peri-lt);white-space:nowrap}
+html.retro .pane-po .psblk>.cr.lu.psr{margin:0!important;padding:0 2px 0 0!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;column-gap:0!important;row-gap:0!important;min-height:70px;align-items:stretch;position:relative;
+  background:transparent!important;grid-template-columns:minmax(98px,1.08fr) repeat(3,minmax(0,1fr))!important}
+@supports (width:round(1.5px,1px)){
+  html.retro .pane-po .psblk>.cr.lu.psr{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 34px)/4.05),1px))!important}}
+/* Cool GAME LOG-style column headers (.psr.psh): --peri-lt on --blue-3 (7.81:1), 0.00px aligned over inner cell text */
+html.retro .pane-po .psblk>.cr.lu.psr.psh{min-height:26px!important;height:26px!important;box-sizing:border-box;
+  background:var(--blue-3) var(--gcg)!important;box-shadow:inset 0 -2px 0 0 var(--black)!important;
+  font:700 11px/1 var(--display)!important;text-transform:uppercase;color:var(--peri-lt)!important}
+html.retro .pane-po .psblk>.cr.lu.psr.psh>span{display:flex;align-items:center;justify-content:flex-start;gap:4px;white-space:nowrap;
+  padding:0 3px 0 9px;height:100%;box-sizing:border-box;text-align:left}
+html.retro .pane-po .psblk>.cr.lu.psr.psh>span.pshp{padding:0!important;gap:0}
+html.retro .pane-po .psblk>.cr.lu.psr.psh .pshrk{width:34px;flex:none;height:100%;padding-right:1px;display:inline-flex;align-items:center;
+  justify-content:center;font-style:normal;box-sizing:border-box;box-shadow:inset -1px 0 0 0 rgba(0,0,0,.45)}
+html.retro .pane-po .psblk>.cr.lu.psr.psh .pshp b{font-weight:700;padding-left:7px}
+html.retro .pane-po .psblk>.cr.lu.psr.psh>span:nth-child(2){box-shadow:inset 1px 0 0 0 var(--black)!important}
+html.retro .pane-po .psblk>.cr.lu.psr.psh>span:nth-child(3),
+html.retro .pane-po .psblk>.cr.lu.psr.psh>span:nth-child(4){box-shadow:inset 1px 0 0 0 var(--blue-2)!important}
+/* Crisp solid Retro BYE pill matching OPEN/WR badges (black on --peri-lt = 12.46:1) */
+html.retro .pane-po .psblk>.cr.lu.psr.psh .psby-tag{font-style:normal;font-size:11px!important;font-weight:700;line-height:1;
+  letter-spacing:0!important;text-transform:uppercase;color:var(--black)!important;background:var(--peri-lt)!important;
+  border-radius:2px;padding:1px 4px;text-shadow:none!important;display:inline-flex;align-items:center}
+/* Player cell: zebra --blue / --blue-2 + grain, 1px black right rail, 1px --blue-3 inter-row divider, Q-tail clearance on .pq */
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.cn{--lnf:14px;position:relative;padding:8px 6px 8px 41px!important;align-items:center;
+  min-width:0;box-sizing:border-box;background:var(--blue-2) var(--gcg)!important;box-shadow:inset -1px 0 0 0 var(--black)!important}
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh):nth-child(odd)>.cn{background:var(--blue) var(--gcg)!important}
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)+.cr.lu.psr:not(.psh)>.cn::before{content:"";position:absolute;left:0;right:1px;top:0;
+  height:1px;background:var(--blue-3);z-index:3;pointer-events:none}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn.a>.pq{left:0!important;top:0!important;bottom:0!important}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn>.pq .pqi{gap:5px!important}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm{gap:4px;justify-content:center;min-width:0}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm>b{top:0!important;gap:4px!important;max-width:100%;min-width:0}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm>b>span{overflow:hidden;text-overflow:clip!important;white-space:nowrap;padding-right:1px}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm small.psag{margin:0!important;height:18px;display:flex;align-items:center;gap:0!important}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm small.psag:empty{display:none}
+html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm small.psag .nfl.opp{width:22px!important;height:18px!important;margin:0!important;top:0!important;transform:none!important}
+/* Week cells: All-Raised Zebra Scoreboard Tiles (--sh-1, symmetric 3px clear --blue-3 tray channels) */
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:3.5px;align-self:stretch;min-width:0;box-sizing:border-box;border-radius:2px!important;margin:2px!important}
+html.retro .pane-po .psblk>.cr.lu.psr:nth-child(3)>.psg{margin-top:3px!important}
+html.retro .pane-po .psblk>.cr.lu.psr:last-child>.psg{margin-bottom:4px!important}
+html.retro .pane-po .psblk>.cr.lu.psr>.psg.psg-bye{align-items:center!important}
+/* Active playable tiles (both optimal & non-optimal): raised zebra --blue / --blue-2 + grain, 1px black + --sh-1 */
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg:not(.psy){background:var(--blue-2) var(--gcg)!important;
+  border:1px solid var(--black)!important;box-shadow:var(--sh-1)!important;padding:6px 6px!important}
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh):nth-child(odd)>.psg:not(.psy){background:var(--blue) var(--gcg)!important}
+/* Optimal Starter highlight: calm 1px --peri-lt inner frame (4.80:1 on --blue, 6.19:1 on --blue-2) */
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psopt:not(.psy){box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1)!important}
+/* Row 1: matchup (optically centered vs / at + wider opponent logo) */
+html.retro .pane-po .psg .psm{display:flex;align-items:center;justify-content:flex-start;gap:4px;width:100%;min-width:0}
+html.retro .pane-po .psg .psm>small{margin:0!important;padding:0!important;display:flex;align-items:center;line-height:1;font-size:12px!important}
+html.retro .pane-po .psg .gp.psl{display:inline-flex;align-items:center;gap:4px;margin:0!important;padding:0!important;white-space:nowrap}
+html.retro .pane-po .psg.cnm .gp .gha.ht.h,
+html.retro .pane-po .psg.cnm .gp .gha.ht.r{--gf:12px;width:auto!important;height:auto!important;padding:0!important;margin:0!important;
+  translate:none!important;text-indent:0!important;letter-spacing:0!important;line-height:1!important;
+  text-box:trim-both cap alphabetic;position:relative}
+html.retro .pane-po .psg.cnm .gp .gha.ht.h{display:inline-block;font-size:var(--gf)!important;color:var(--win);top:calc(var(--gf)*-.07)!important}
+html.retro .pane-po .psg.cnm .gp .gha.ht.r{display:inline-flex;align-items:center;font-size:0!important;color:var(--peri-lt);top:0!important}
+html.retro .pane-po .psg.cnm .gp .nfl.opp{width:23px!important;height:18px!important;margin:0!important;top:0!important;transform:none!important;flex:none}
+/* Row 2: DVP rank chip + toned delta */
+html.retro .pane-po .psg .psv{display:flex!important;align-items:center;gap:4px;line-height:1;min-width:0}
+html.retro .pane-po .psg .psv .psk2:not(#_){width:22px!important;min-width:0!important;height:17px!important;padding:0!important;margin:0!important;
+  font-size:11px!important;font-weight:700;background:rgba(0,0,0,.45)!important;box-shadow:none!important;border-radius:2px!important;
+  text-shadow:none!important;flex:none}
+html.retro .pane-po .psg .psv .psk2.g:not(#_){color:var(--win)!important}
+html.retro .pane-po .psg .psv .psk2.b:not(#_){color:var(--loss)!important}
+html.retro .pane-po .psg .psv .psk2:not(.g):not(.b):not(#_){color:var(--peri-lt)!important}
+html.retro .pane-po .psg b.psa{font-family:var(--display);font-weight:700;font-size:12.5px!important;height:auto!important;line-height:1!important;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+html.retro .pane-po .psg b.psa.pos{color:var(--win)}
+html.retro .pane-po .psg b.psa.neg{color:var(--loss)}
+html.retro .pane-po .psg b.psa.neu{color:var(--peri-lt)}
+/* Row 3: kickoff (11px floor, beats readability.css .cr.lu .psg.cnm .pst) & NFL bye */
+html.retro .pane-po .psblk>.cr.lu.psr>.psg.cnm .pst{font-size:11px!important;font-weight:500;line-height:1!important;color:var(--peri-lt);
+  white-space:nowrap;font-variant-numeric:tabular-nums;margin:0!important}
+html.retro .pane-po .psg .psb{font:700 11px/1 var(--display);text-transform:uppercase;color:var(--peri-lt)}
+/* Tier 3: Top-2 seed Week 15 BYE (.psg.psy) — flat recessed deep --blue-3 tray, full-contrast --peri-lt text (7.81:1), muted logo only */
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psy{background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:7px 7px!important}
+html.retro .pane-po .psblk>.cr.lu.psr>.psg.psy,
+html.retro .pane-po .psblk>.cr.lu.psr>.psg.psy>*{opacity:1!important}
+html.retro .pane-po .psblk>.cr.lu.psr>.psg.psy .nfl.opp{opacity:.42!important}
+html.retro .pane-po .psblk>.cr.lu.psr>.psg.psy :is(.gp .gha.ht.h,.gp .gha.ht.r,.psv .psk2,.psv .psk2.g,.psv .psk2.b,b.psa,.pst):not(#_){
+  color:var(--peri-lt)!important}
+/* Tight phones (360P = 423px CSS layout) */
+@media(max-width:440px){
+  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.cn{--lnf:13.5px;padding:8px 4px 8px 39px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr.psh .pshp b{padding-left:5px}
+  html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm>b{gap:3px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm small.psag .nfl.opp{width:20px!important;height:17px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr.psh>span:not(:first-child){padding:0 2px 0 7px}
+  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg:not(.psy){padding:5px 4px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psy{padding:6px 5px!important}
+  html.retro .pane-po .psg.cnm .gp .gha.ht.h,
+  html.retro .pane-po .psg.cnm .gp .gha.ht.r{--gf:11.5px}
+  html.retro .pane-po .psg.cnm .gp .nfl.opp{width:21px!important;height:17px!important}
+  html.retro .pane-po .psg .psv .psk2:not(#_){width:20px!important;height:17px!important}
+  html.retro .pane-po .psg b.psa{font-size:11.5px!important}
+}
+/* Intermediate widths (700px - 1099px): cap at 560px centered so tiles stay compact */
+@media(min-width:700px) and (max-width:1099.98px){
+  html.retro .pane-po .psk,
+  html.retro .pane-po .pskey,
+  html.retro .pane-po .psx{max-width:560px;margin-left:auto!important;margin-right:auto!important}
+  html.retro .pane-po .psblk>.cr.lu.psr{grid-template-columns:150px repeat(3,minmax(0,1fr))!important}
+  @supports (width:round(1.5px,1px)){
+    html.retro .pane-po .psblk>.cr.lu.psr{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 150px)/3),1px))!important}}
+}
+/* Wide desktop (>= 1100px): compact 1040px side-by-side STARTERS | BENCH (511px cards, ~113px crisp 3-line tiles), cohesive toolbar & legend */
+@media(min-width:1100px){
+  html.retro .pane-po .psk,
+  html.retro .pane-po .pskey,
+  html.retro .pane-po .psx{max-width:1040px;margin-left:auto!important;margin-right:auto!important}
+  html.retro .pane-po .psk{grid-template-columns:minmax(260px,320px) max-content!important;justify-content:flex-start;column-gap:20px}
+  html.retro .pane-po .pskey{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:18px}
+  html.retro .pane-po .pskey .pskg{width:auto;flex:none;justify-content:flex-start;gap:18px}
+  html.retro .pane-po .pskey .pskr{gap:14px}
+  html.retro .pane-po .psblk+.psblk{margin-top:0!important}
+  html.retro .pane-po .psblk>.cr.lu.psr{padding-right:2px!important;min-height:72px;
+    grid-template-columns:152px repeat(3,minmax(0,1fr))!important}
+  @supports (width:round(1.5px,1px)){
+    html.retro .pane-po .psblk>.cr.lu.psr{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 152px)/3),1px))!important}}
+  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.cn{--lnf:14px;padding:8px 8px 8px 41px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm small.psag .nfl.opp{width:23px!important;height:19px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr.psh>span:not(:first-child){padding:0 4px 0 10px}
+  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg:not(.psy){padding:6px 7px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psy{padding:7px 8px!important}
+  html.retro .pane-po .psg.cnm .gp .gha.ht.h,
+  html.retro .pane-po .psg.cnm .gp .gha.ht.r{--gf:12px}
+  html.retro .pane-po .psg .gp.psl{gap:4px}
+  html.retro .pane-po .psg.cnm .gp .nfl.opp{width:24px!important;height:19px!important}
+  html.retro .pane-po .psg .psv{gap:4px}
+  html.retro .pane-po .psg .psv .psk2:not(#_){width:22px!important;height:17px!important;font-size:11px!important}
+  html.retro .pane-po .psg b.psa{font-size:12.5px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr>.psg.cnm .pst{font-size:11.5px!important}
+}
