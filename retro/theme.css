@@ -65,6 +65,7 @@ html.retro:root{
   --chart-nfl-bye:var(--peri);
   --proj-fill:rgba(255,255,255,.06);
   --sched-cell:rgba(255,255,255,.06);
+  --opt-bg:#155161;--opt-bd:#72e6ec;
 }
 
 /* ================= PART 2: type ================= */
@@ -1737,6 +1738,8 @@ html.retro .thx2 .tqwk{--wkk:25px;--wkgx:8px;--wkh:32px;--wkpt:8px;--wkpr:0px;--
    Zero edits to .cr.lu:not(.psr) (Matchups / Playoffs lineups / Compare). */
 html.retro .pane-po .psk .dd-s summary .ddk:empty{display:none}
 html.retro .pane-po .psk .dd-s summary{padding-left:12px}
+/* Override Classic's .pskey,.psblk token scope so Retro uses Deep Broadcast Teal (#155161 / #72e6ec) */
+html.retro .pane-po :is(.pskey,.psblk){--opt-bg:#155161;--opt-bd:#72e6ec}
 /* Unboxed legend bar on --blue .pox plate (all text pairs >= 4.80:1) */
 html.retro .pane-po .pskey{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;
   margin:8px 0 10px!important;padding:2px!important;background:none!important;border:0!important;
@@ -1749,9 +1752,9 @@ html.retro .pane-po .pskey .ch:not(#_){width:20px!important;min-width:0!importan
   font-size:11px!important;font-weight:700;background:rgba(0,0,0,.45)!important;box-shadow:none!important;border-radius:2px!important;text-shadow:none!important}
 html.retro .pane-po .pskey .ch.g:not(#_){color:var(--win)!important}
 html.retro .pane-po .pskey .ch.b:not(#_){color:var(--loss)!important}
-/* Miniature optimal-tile legend swatch (16x12px): --peri-lt inner ring matching optimal tiles */
-html.retro .pane-po .pskey .pssw{display:inline-block;width:16px;height:12px;box-sizing:border-box;flex:none;
-  background:var(--blue);border:1px solid var(--black);border-radius:2px;box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1);margin:0 1px 1px 0}
+/* Miniature optimal-tile legend swatch (18x13px): Deep Broadcast Teal matching optimal tiles */
+html.retro .pane-po .pskey .pssw{display:inline-block;width:18px;height:13px;box-sizing:border-box;flex:none;
+  background:var(--opt-bg)!important;border:1px solid var(--black)!important;border-radius:2px;box-shadow:inset 0 0 0 1px var(--opt-bd),var(--sh-1)!important;margin:0 1px 1px 0}
 html.retro .pane-po .pskey .pskw{color:var(--peri-lt);white-space:nowrap}
 html.retro .pane-po .pskey .pskw b{color:var(--white);font-family:var(--display);font-weight:700;margin-right:4px}
 /* Framed Starters & Bench cards (.psblk) on dark --blue-3 recessed tray */
@@ -1812,8 +1815,8 @@ html.retro .pane-po .psblk>.cr.lu.psr>.psg.psg-bye{align-items:center!important}
 html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg:not(.psy){background:var(--blue-2) var(--gcg)!important;
   border:1px solid var(--black)!important;box-shadow:var(--sh-1)!important;padding:6px 6px!important}
 html.retro .pane-po .psblk>.cr.lu.psr:not(.psh):nth-child(odd)>.psg:not(.psy){background:var(--blue) var(--gcg)!important}
-/* Optimal Starter highlight: calm 1px --peri-lt inner frame (4.80:1 on --blue, 6.19:1 on --blue-2) */
-html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psopt:not(.psy){box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1)!important}
+/* Optimal Starter highlight: Deep Broadcast Teal (--opt-bg + grain) with 1px --opt-bd inner rim */
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psopt:not(.psy){background:var(--opt-bg) var(--gcg)!important;box-shadow:inset 0 0 0 1px var(--opt-bd),var(--sh-1)!important}
 /* Row 1: matchup (optically centered vs / at + wider opponent logo) */
 html.retro .pane-po .psg .psm{display:flex;align-items:center;justify-content:flex-start;gap:4px;width:100%;min-width:0}
 html.retro .pane-po .psg .psm>small{margin:0!important;padding:0!important;display:flex;align-items:center;line-height:1;font-size:12px!important}
@@ -1833,6 +1836,7 @@ html.retro .pane-po .psg .psv .psk2:not(#_){width:22px!important;min-width:0!imp
 html.retro .pane-po .psg .psv .psk2.g:not(#_){color:var(--win)!important}
 html.retro .pane-po .psg .psv .psk2.b:not(#_){color:var(--loss)!important}
 html.retro .pane-po .psg .psv .psk2:not(.g):not(.b):not(#_){color:var(--peri-lt)!important}
+html.retro .pane-po .psg.psopt:not(.psy) .psv .psk2:not(#_){background:var(--blue-3)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55)!important}
 html.retro .pane-po .psg b.psa{font-family:var(--display);font-weight:700;font-size:12.5px!important;height:auto!important;line-height:1!important;
   font-variant-numeric:tabular-nums;white-space:nowrap}
 html.retro .pane-po .psg b.psa.pos{color:var(--win)}
