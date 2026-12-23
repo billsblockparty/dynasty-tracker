@@ -1757,10 +1757,14 @@ html.retro .pane-po .pskey .pskw b{color:var(--white);font-family:var(--display)
 /* Framed Starters & Bench cards (.psblk) on dark --blue-3 recessed tray */
 html.retro .pane-po .psblk{border:2px solid var(--black)!important;border-radius:var(--r-panel)!important;box-shadow:var(--sh-hard)!important;
   overflow:clip;position:relative;z-index:2;background:var(--blue-3)!important}
-html.retro .pane-po .psblk+.psblk{margin-top:16px}
+html.retro .pane-po .psblk+.psblk,html.retro .pane-po .psblk+.pscol{margin-top:16px}
+html.retro .pane-po .pscol{display:flex;flex-direction:column;gap:16px;min-width:0}
+html.retro .pane-po .pscol>.psblk+.psblk{margin-top:0!important}
+html.retro .pane-po .pscol>.psblk:not(.psheld)+.psblk.psheld{margin-top:8px!important}
 html.retro .pane-po .psst{display:flex;align-items:center;justify-content:space-between;gap:8px;height:34px;box-sizing:border-box;
   padding:0 12px 2px;background:var(--blue-3) var(--gcg);box-shadow:inset 0 -2px 0 0 var(--black)}
 html.retro .pane-po .psst b{font:700 16px/1 var(--display)!important;text-transform:uppercase;color:var(--white);white-space:nowrap}
+html.retro .pane-po .psblk.psheld .psst b{color:var(--peri-lt)!important}
 html.retro .pane-po .psst small{font:600 11px/1 var(--display)!important;text-transform:uppercase;color:var(--peri-lt);white-space:nowrap}
 html.retro .pane-po .psblk>.cr.lu.psr{margin:0!important;padding:0 2px 0 0!important;border:0!important;border-radius:0!important;
   box-shadow:none!important;column-gap:0!important;row-gap:0!important;min-height:70px;align-items:stretch;position:relative;
@@ -1848,7 +1852,7 @@ html.retro .pane-po .psblk>.cr.lu.psr>.psg.psy :is(.gp .gha.ht.h,.gp .gha.ht.r,.
   color:var(--peri-lt)!important}
 /* Tight phones (360P = 423px CSS layout) */
 @media(max-width:440px){
-  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.cn{--lnf:13.5px;padding:8px 4px 8px 39px!important}
+  html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.cn{--lnf:13.5px;padding:8px 6px 8px 39px!important}
   html.retro .pane-po .psblk>.cr.lu.psr.psh .pshp b{padding-left:5px}
   html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm>b{gap:3px!important}
   html.retro .pane-po .psblk>.cr.lu.psr>.cn .cnm small.psag .nfl.opp{width:20px!important;height:17px!important}
@@ -1879,7 +1883,8 @@ html.retro .pane-po .psblk>.cr.lu.psr>.psg.psy :is(.gp .gha.ht.h,.gp .gha.ht.r,.
   html.retro .pane-po .pskey{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:18px}
   html.retro .pane-po .pskey .pskg{width:auto;flex:none;justify-content:flex-start;gap:18px}
   html.retro .pane-po .pskey .pskr{gap:14px}
-  html.retro .pane-po .psblk+.psblk{margin-top:0!important}
+  html.retro .pane-po .psblk+.psblk,html.retro .pane-po .psblk+.pscol{margin-top:0!important}
+  html.retro .pane-po .pscol{gap:18px}
   html.retro .pane-po .psblk>.cr.lu.psr{padding-right:2px!important;min-height:72px;
     grid-template-columns:152px repeat(3,minmax(0,1fr))!important}
   @supports (width:round(1.5px,1px)){
