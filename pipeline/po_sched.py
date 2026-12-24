@@ -45,6 +45,40 @@ def _surname(name,pos):
     if nm in('Jr.','Sr.','II','III','IV'):nm=sp[-2]
     if pos!='DEF' and len(sp)>2 and sp[-2]=='St.':nm='St. '+nm
     return nm
+_FLEXES={'FLEX':('RB','WR','TE'),'SUPER_FLEX':('QB','RB','WR','TE'),'WRRB_FLEX':('RB','WR'),'REC_FLEX':('WR','TE')}
+def _legal(pos,sl):
+    return pos in _FLEXES[sl] if sl in _FLEXES else pos==sl
+def _assign_rem(rem,open_idx,slots):
+    order=sorted(open_idx,key=lambda idx:(1 if slots[idx] in _FLEXES else 0,len(_FLEXES.get(slots[idx],())),idx))
+    taken=set();out={}
+    def bt(j):
+        if j==len(rem):return True
+        q=rem[j]
+        for si in order:
+            if si not in taken and _legal(q['pos'],slots[si]):
+                taken.add(si);out[si]=q
+                if bt(j+1):return True
+                taken.remove(si);out.pop(si,None)
+        return False
+    return out if bt(0) else None
+def _stabilize(prev,cur,slots):
+    res=[None]*len(slots)
+    cur_by_id={q['pid']:q for q in cur if q}
+    kept=set()
+    for si,sl in enumerate(slots):
+        pq=prev[si] if si<len(prev) else None
+        if pq and pq['pid'] in cur_by_id:
+            cq=cur_by_id[pq['pid']]
+            if _legal(cq['pos'],sl):
+                res[si]=cq;kept.add(cq['pid'])
+    rem=sorted([q for q in cur if q and q['pid'] not in kept],key=lambda q:-q['pj'])
+    open_idx=[si for si in range(len(slots)) if res[si] is None]
+    placed=_assign_rem(rem,open_idx,slots)
+    if placed is None:return list(cur)
+    for si,q in placed.items():res[si]=q
+    assert {q['pid'] for q in cur if q}=={q['pid'] for q in res if q}
+    assert round(sum(q['pj'] for q in cur if q),2)==round(sum(q['pj'] for q in res if q),2)
+    return res
 def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=lambda t,w,tag:[],slots=None,best=None):
     """returns (radios, picker html, panels html, css); dd(k,lab) is the team drop-down used by Matchup"""
     n=len(H);w0=WEEKS[0];has_opt=bool(slots) and best is not None
@@ -57,13 +91,14 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         +'<div class="pseg psrz" aria-hidden="true"><label>Actual</label><label>Optimal</label></div></div></div>')
     VW=('<div class="lctl lgrid psvw"><i class="lt">View</i><div class="pseg psmw" role="group" aria-label="Schedule view">'
         '<label for="psmd-r">Roster</label><label for="psmd-o">Optimal</label></div></div>') if has_opt else ''
-    def _opt_cell(q,w,sl,bye=False):
+    def _opt_cell(q,w,sl,bye=False,chg=False):
         if q is None:return f'<span class="psot psot-emp{" psy" if bye else ""}"><span class="psb">Empty</span></span>'
         p=MB._xg(mp(q,w))
         nm=_surname(q['name'],p[1]);full=e(q['name'])
         ps_attr=f' data-ps="{e(p[0])}"' if MB._PS[0] and p[0] else ''
+        mk=MB._badge(p[3]).replace('<em class="nfl','<em class="nfl tm',1) if p[3] else ''
         ik=MB.INJ.get(p[7]);ij=f'<i class="inj i-{ik}">{ik}</i>' if ik else ''
-        r1=f'<span class="pson"><b><span title="{full}" aria-label="{full}"{ps_attr}>{e(nm)}</span>{ij}</b></span>'
+        r1=f'<span class="pson"><b><span title="{full}" aria-label="{full}"{ps_attr}>{e(nm)}</span>{mk}{ij}</b></span>'
         fp=f'<i class="pspos p-{p[1].lower()}">{e(p[1])}</i>' if sl in _FLX else ''
         if not p[6]:
             r2=f'<span class="psom"><span class="psb">Bye</span>{fp}</span>'
@@ -75,9 +110,10 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
             else:dv='<span class="psv"></span>'
             r2=f'<span class="psom"><span class="psol"><span class="psm"><small><span class="gp psl">{MB._gline(p[9],p[6])}</span></small></span>{dv}</span>{fp}</span>'
         pj=q['pj'];kk=f'<span class="pst">{_kick(p[10],p[3])}</span>' if p[6] else ''
-        r3=f'<span class="psof"><b class="psop{" psop0" if pj<=0 else ""}">{pj:.2f}</b>{kk}</span>'
-        cl='psot cnm'+(' psy' if bye else '')
-        tt=f' title="{full} · Wk {w} bye"' if bye else ''
+        op_h=f'<b class="psop psop0" title="{pj:.2f} projected" aria-label="{pj:.2f} projected">–</b>' if pj<=0 else f'<b class="psop">{pj:.2f}</b>'
+        r3=f'<span class="psof">{op_h}{kk}</span>'
+        cl='psot cnm'+(' psy' if bye else '')+(' pschg' if chg and not bye else '')
+        tt=f' title="{full} · Wk {w} bye"' if bye else (' title="New starter vs prior week"' if chg else '')
         return f'<span class="{cl}"{tt}>{r1}{r2}{r3}</span>'
     pan=[]
     for i,t in enumerate(H):
@@ -112,7 +148,11 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
             if xs:res.append(card(lab,xs,src=lambda tt,ww,_tag=tag:held(tt,ww,_tag),allow_opt=False,xg=True,held_cls=True))
         if res:body+='<div class="pscol">'+''.join(res)+'</div>'
         if has_opt:
-            bs={w:best(t,w) for w in WEEKS}
+            bs_raw={w:best(t,w) for w in WEEKS}
+            bs={w0:list(bs_raw[w0])}
+            for wi in range(1,len(WEEKS)):
+                bs[WEEKS[wi]]=_stabilize(bs[WEEKS[wi-1]],bs_raw[WEEKS[wi]],slots)
+            prev_pids={w:({q['pid'] for q in bs[WEEKS[wi-1]] if q} if wi>0 else set()) for wi,w in enumerate(WEEKS)}
             tots={w:round(sum(q['pj'] for q in bs[w] if q),2) for w in WEEKS}
             ometa=f'{len(slots)} slots · Wk {w0} bye' if by else f'{len(slots)} slots · Best projected'
             ohd='<div class="psor psh"><span class="psohs">Slot</span>'+''.join(wkhd(w) for w in WEEKS)+'</div>'
@@ -124,29 +164,30 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
                 sl_c='p-flx' if flx else f'p-{sl_d.lower()}'
                 grp=' psgrp' if si>0 and slots[si]!=slots[si-1] else ''
                 ze='odd' if si%2==0 else 'evn'
-                cells=''.join(_opt_cell(bs[w][si] if si<len(bs[w]) else None,w,sl,by and w==w0) for w in WEEKS)
+                cells=''.join(_opt_cell(bs[w][si] if si<len(bs[w]) else None,w,sl,by and w==w0,wi>0 and not(by and w==w0) and si<len(bs[w]) and bs[w][si] is not None and bs[w][si]['pid'] not in prev_pids[w]) for wi,w in enumerate(WEEKS))
                 orows.append(f'<div class="psor psod {ze}{grp}"><span class="pssl {sl_c}"><span>{e(sl_d)}</span></span>{cells}</div>')
             obody=f'<div class="psblk psoptv"><div class="psst"><b>Optimal lineup</b><small>{ometa}</small></div>{ohd}{otot}'+''.join(orows)+'</div>'
             pan.append(f'<div class="psp psp-{i}"><div class="psvr">{body}</div><div class="psvo">{obody}</div></div>')
         else:
             pan.append(f'<div class="psp psp-{i}">{body}</div>')
     _ctl=f'<div class="psctl">{VW}{RK}</div>' if has_opt else RK
-    _okw=f'<span class="pskw-o"><b>Proj pts</b> · Wks 1–{DVPG}</span>' if has_opt else ''
+    _okc='<span class="pskc"><i class="pssw-c" aria-hidden="true"></i>New vs prior wk</span>' if has_opt else ''
+    _okw=f'<span class="pskw-o"><b>DVP rank</b> pts allowed · Wks 1–{DVPG}</span>' if has_opt else ''
     pick=(f'<div class="cpk psk">{dd("s","")}{_ctl}</div>'+(
           f'<div class="pskey">'
           f'<span class="pskg">'
           f'<span class="pskr"><span class="pski"><i class="ch g"><span class="ct">1</span></i>Easiest</span>'
           f'<span class="pski"><i class="ch b"><span class="ct">32</span></i>Toughest</span></span>'
           f'<span class="psko"><i class="pssw" aria-hidden="true"></i>Optimal starter</span>'
-          f'{_okw}'
+          f'{_okc}'
           f'</span>'
-          f'<span class="pskw"><b>±pts/gm</b> vs pos avg · Wks 1–{DVPG}</span></div>' if DVP else ''))
+          f'<span class="pskw"><b>±pts/gm</b> vs pos avg · Wks 1–{DVPG}</span>{_okw}</div>' if DVP else ''))
     _psgrid=('@media(min-width:1100px){.psvr{display:grid;grid-template-columns:repeat(2,minmax(0,511px));gap:18px;align-items:start}}'
              if has_opt else '@media(min-width:1100px){'+','.join(f'#ps-{i}:checked~.psx .psp-{i}' for i in range(n))+'{display:grid;grid-template-columns:repeat(2,minmax(0,511px));gap:18px;align-items:start}}')
     _mdcss=('#psmd-r:checked~.psk .psmw label[for="psmd-r"],#psmd-o:checked~.psk .psmw label[for="psmd-o"]{background:var(--chalk);color:var(--ink)}'
             '#psmd-r:checked~.psx .psvo{display:none!important}#psmd-o:checked~.psx .psvr{display:none!important}'
             '#psmd-o:checked~.psk .psrk{display:none!important}'
-            '#psmd-r:checked~.pskey .pskw-o{display:none}'
+            '#psmd-r:checked~.pskey .pskc,#psmd-r:checked~.pskey .pskw-o{display:none}'
             '#psmd-o:checked~.pskey .psko,#psmd-o:checked~.pskey .pskw{display:none}'
             '.psctl{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}'
             '.psk .psvw{grid-template-columns:max-content max-content!important;margin:0!important;flex:none;column-gap:7px!important}'
@@ -171,16 +212,18 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.psor.psod{min-height:70px;background:transparent}'
         '.pssl{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:var(--pc);color:#0f1218;font:700 12px/1 var(--display);letter-spacing:0;text-shadow:none;box-shadow:inset -1px 0 0 0 var(--frame)}'
         '.pssl>span{display:block;line-height:1;text-box:trim-both cap alphabetic}'
-        '.pssl.p-flx{background:var(--row-divider);color:var(--chalk);font-size:11px}'
+        '.pssl.p-flx{background:var(--steel);color:var(--ink);font-size:11px}'
         '.psod+.psod>.pssl::before{content:"";position:absolute;left:0;right:1px;top:0;height:1px;background:rgba(0,0,0,.35);pointer-events:none}'
         '.psod.psgrp>.pssl::before{background:var(--frame)}'
         '.psot{align-self:stretch;margin:2px;padding:6px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;line-height:1;box-sizing:border-box;border-radius:4px;background:var(--deck);border:1px solid var(--frame);box-shadow:1px 1px 0 0 var(--frame)}'
         '.psod.odd>.psot:not(.psy){background:var(--row-lt)}'
-        '.psor.pstot+.psor.psod>.psot{margin-top:3px}.psor.psod:last-child>.psot{margin-bottom:4px}'
+        '.psot.pschg:not(.psy){box-shadow:inset 0 0 0 1px var(--label),1px 1px 0 0 var(--frame)}'
+        '.psor.pstot+.psor.psod>.psot{margin-top:3px}.psor.psod.psgrp>.psot{margin-top:4px}.psor.psod:last-child>.psot{margin-bottom:4px}'
         '.psot-emp{align-items:center}'
         '.psot.cnm .pson{display:flex;align-items:center;min-width:0;width:100%}'
         '.psot.cnm .pson>b{display:flex;align-items:center;gap:3px;min-width:0;max-width:100%;font-size:12.5px!important;font-weight:600;line-height:1;color:var(--chalk);position:static;top:0}'
         '.psot.cnm .pson>b>span{min-width:0;overflow:hidden;text-overflow:clip!important;white-space:nowrap}'
+        '.psot.cnm .pson>b .nfl.tm{width:18px!important;height:15px!important;margin:0!important;top:0!important;transform:none!important;flex:none}'
         '.psot.cnm .pson>b .inj{display:inline-block;text-align:center;font:700 11px/1 var(--display)!important;letter-spacing:0!important;padding:2px 3px 0!important;height:15.5px;min-width:16px;margin:0!important;top:0!important;transform:none!important;border-radius:2px!important;box-sizing:border-box;text-box:trim-both cap alphabetic;flex:none;text-shadow:none!important}'
         '.psot.cnm .psom{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0}'
         '.psot.cnm .psol{display:inline-flex;align-items:center;gap:4px;min-width:0}'
@@ -189,7 +232,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.psot.cnm .gp.psl{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;margin:0;padding:0;overflow:visible!important;text-overflow:clip!important}'
         '.psot.cnm .gp .gha.ht{margin:0!important;top:0!important;flex:none}'
         '.psot.cnm .gp .nfl.opp{width:23px!important;height:18px!important;margin:0!important;top:0!important;transform:none!important;flex:none}'
-        '.pspos{display:inline-flex;align-items:center;justify-content:center;height:17px;min-width:22px;padding:0 3px;box-sizing:border-box;border-radius:2px;background:var(--pc);color:#0f1218;font:700 11px/1 var(--display);letter-spacing:0;text-shadow:none;flex:none}'
+        '.pspos{display:inline-flex;align-items:center;justify-content:center;height:17px;min-width:22px;padding:0 3px;box-sizing:border-box;border-radius:2px;background:var(--frame);color:var(--pc,var(--chalk));box-shadow:inset 0 0 0 1px var(--pc,var(--line-strong));font:700 11px/1 var(--display);letter-spacing:0;text-shadow:none;flex:none}'
         '.pspos>span,.pspos{line-height:1}'
         '.psot.cnm .psof{display:flex;align-items:baseline;justify-content:space-between;gap:4px;width:100%;min-width:0}'
         '.psop{font-family:var(--display);font-weight:700;font-size:13px;line-height:1;font-variant-numeric:tabular-nums;color:var(--chalk);white-space:nowrap}'
@@ -197,7 +240,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.psot.cnm .pst{font-size:11px!important;font-weight:500;line-height:1;color:var(--text-dim);white-space:nowrap;font-variant-numeric:tabular-nums;margin:0}'
         '.psot.psy{background:transparent!important;border:0!important;box-shadow:none!important;padding:7px!important}'
         '.psot.psy .pson>b>span,.psot.psy .pst,.psot.psy .psop,.psot.psy .psk2{color:var(--text-dim)!important}'
-        '.psot.psy .nfl.opp{opacity:.55}'
+        '.psot.psy .nfl.opp,.psot.psy .nfl.tm{opacity:.55}'
         '.psot.psy .inj,.psot.psy .pspos{background:var(--frame)!important;color:var(--text-dim)!important;box-shadow:none!important}'
         'html:not(.retro) .pane-po .psot.cnm .psv .psk2{background:var(--frame)!important;box-shadow:none!important;border-radius:4px}'
         'html:not(.retro) .pane-po .psot.cnm:not(.psy) .psv .psk2.g{color:var(--win)!important}'
@@ -213,6 +256,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.pssl{font-size:11px}'
         '.psot:not(.psy){padding:5px 4px}.psot.psy{padding:6px 5px!important}'
         '.psot.cnm .pson>b{font-size:11.5px!important}'
+        '.psot.cnm .pson>b .nfl.tm{width:16px!important;height:14px!important}'
         '.psot.cnm .gp .nfl.opp{width:21px!important;height:17px!important}'
         '.psop{font-size:12px}'
         'html:not(.retro) .pane-po .psot.cnm .gp .gha.ht{width:20px}'
@@ -222,14 +266,18 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '@supports (width:round(1.5px,1px)){.psor{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 44px)/3),1px))}}'
     ) if has_opt else ''
     _opt_desk=(
-        '#psmd-o:checked~.psk,#psmd-o:checked~.pskey,#psmd-o:checked~.psx{max-width:620px;margin-left:auto!important;margin-right:auto!important}'
+        '#psmd-o:checked~.psk,#psmd-o:checked~.pskey,#psmd-o:checked~.psx{max-width:560px;margin-left:auto!important;margin-right:auto!important}'
+        '#psmd-o:checked~.psk{grid-template-columns:minmax(0,1fr) max-content!important;column-gap:12px!important;width:100%!important;box-sizing:border-box}'
+        '#psmd-o:checked~.pskey{flex-direction:column!important;align-items:stretch!important;gap:5px!important;width:100%!important;box-sizing:border-box}'
+        '#psmd-o:checked~.pskey .pskg{width:100%!important;justify-content:space-between!important}'
         '.psctl{gap:20px}'
-        '.psor{grid-template-columns:minmax(44px,1fr) repeat(3,minmax(0,1fr))}'
-        '@supports (width:round(1.5px,1px)){.psor{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 46px)/3),1px))}}'
+        '.psor{grid-template-columns:minmax(42px,1fr) repeat(3,minmax(0,1fr))}'
+        '@supports (width:round(1.5px,1px)){.psor{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 44px)/3),1px))}}'
         '.psor.psod{min-height:72px}'
         '.psor.psh>span:not(:first-child),.pstotv{padding:0 4px 0 10px}'
         '.psot:not(.psy){padding:6px 7px}.psot.psy{padding:7px 8px!important}'
         '.psot.cnm .pson>b{font-size:13px!important}'
+        '.psot.cnm .pson>b .nfl.tm{width:19px!important;height:16px!important}'
         '.psot.cnm .gp .nfl.opp{width:24px!important;height:19px!important}'
         '.psop{font-size:13.5px}'
         '.psot.cnm .pst{font-size:11.5px!important}'
@@ -242,11 +290,12 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
          '.pskey{display:flex;flex-direction:column;gap:5px;margin:8px 0 10px;padding:2px;font-size:11px;line-height:1.25;color:var(--text-dim)}'
          '.pskey .pskg{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}'
          '.pskey .pskr{display:inline-flex;align-items:center;gap:10px}'
-         '.pskey .pski,.pskey .psko,.pskey .pskw-o{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}'
+         '.pskey .pski,.pskey .psko,.pskey .pskc{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}'
          '.pskey .ch{margin:0;width:20px;min-width:0;height:17px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;font-weight:700}'
          '.pskey .ch .ct,.psv .psk2 .ct{display:block;font:inherit;color:inherit;line-height:1;text-box:trim-both cap alphabetic}'
          '.pskey,.psblk{--opt-bg:#0e4d4f;--opt-bd:#62dedc}.pskey .pssw{display:inline-block;width:18px;height:13px;box-sizing:border-box;background:var(--opt-bg);border:1px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 1px var(--opt-bd),1px 1px 0 0 var(--frame);flex:none}'
-         '.pskey .pskw,.pskey .pskw-o{white-space:nowrap}.pskey .pskw b,.pskey .pskw-o b{font-family:var(--display);font-weight:700;color:var(--chalk);margin-right:4px}.pskey .pskw-o b{margin-right:0}'
+         '.pskey .pssw-c{display:inline-block;width:18px;height:13px;box-sizing:border-box;background:var(--deck);border:1px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 1px var(--label),1px 1px 0 0 var(--frame);flex:none}'
+         '.pskey .pskw,.pskey .pskw-o{white-space:nowrap}.pskey .pskw b,.pskey .pskw-o b{font-family:var(--display);font-weight:700;color:var(--chalk);margin-right:4px}'
          '.psblk{border:2px solid var(--frame);border-radius:var(--r-panel);box-shadow:var(--sh-hard);overflow:clip;background:var(--row-divider);position:relative}'
          '.psblk+.psblk,.psblk+.pscol{margin-top:16px}.pscol{display:flex;flex-direction:column;gap:16px;min-width:0}.pscol>.psblk+.psblk{margin-top:0!important}.pscol>.psblk:not(.psheld)+.psblk.psheld{margin-top:8px!important}'
          '.psst{display:flex;align-items:center;justify-content:space-between;gap:8px;height:34px;box-sizing:border-box;padding:0 12px 2px;background:var(--row-divider);box-shadow:inset 0 -2px 0 0 var(--frame)}'

@@ -1911,8 +1911,11 @@ html.retro .pane-po .psblk>.cr.lu.psr>.psg.psy :is(.gp .gha.ht.h,.gp .gha.ht.r,.
 /* --- PO-S4: Playoffs > Schedule Roster | Optimal view toggle & Optimal slot grid card --- */
 html.retro .pane-po .psk .psctl{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 html.retro .pane-po .psk .lctl .lt{font-size:11px!important;color:var(--peri-lt)!important}
+html.retro .pane-po .pskey .pskc{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:var(--peri-lt)}
+html.retro .pane-po .pskey .pssw-c{display:inline-block;width:18px;height:13px;box-sizing:border-box;flex:none;
+  background:var(--blue-2)!important;border:1px solid var(--black)!important;border-radius:2px;box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1)!important;margin:0 1px 1px 0}
 html.retro .pane-po .pskey .pskw-o{color:var(--peri-lt);white-space:nowrap}
-html.retro .pane-po .pskey .pskw-o b{color:var(--white);font-family:var(--display);font-weight:700;margin-right:0}
+html.retro .pane-po .pskey .pskw-o b{color:var(--white);font-family:var(--display);font-weight:700;margin-right:4px}
 /* 4-column Optimal grid (.psor): slot rail + 3 equal week columns + 2px right tray gutter */
 html.retro .pane-po .psoptv .psor{display:grid;grid-template-columns:minmax(38px,1fr) repeat(3,minmax(0,1fr));column-gap:0;row-gap:0;align-items:stretch;
   margin:0!important;padding:0 2px 0 0!important;position:relative;background:transparent}
@@ -1944,7 +1947,7 @@ html.retro .pane-po .psoptv .pssl{position:relative;display:flex;align-items:cen
   background:var(--pc);color:var(--black)!important;text-shadow:none!important;font:700 12px/1 var(--display)!important;
   letter-spacing:0!important;box-shadow:inset -1px 0 0 0 var(--black)!important}
 html.retro .pane-po .psoptv .pssl>span{display:block;line-height:1;letter-spacing:0!important;text-box:trim-both cap alphabetic;text-shadow:none!important}
-html.retro .pane-po .psoptv .pssl.p-flx{background:var(--blue-3) var(--gcg)!important;color:var(--white)!important;font-size:11px!important}
+html.retro .pane-po .psoptv .pssl.p-flx{background:var(--peri)!important;color:var(--black)!important;text-shadow:none!important;font-size:11px!important}
 html.retro .pane-po .psoptv .psod+.psod>.pssl::before{content:"";position:absolute;left:0;right:1px;top:0;height:1px;background:rgba(0,0,0,.35);pointer-events:none;z-index:2}
 html.retro .pane-po .psoptv .psod.psgrp>.pssl::before{background:var(--black)}
 /* Raised zebra player tiles (.psot.cnm) */
@@ -1952,14 +1955,17 @@ html.retro .pane-po .psoptv .psot{display:flex!important;flex-direction:column;j
   min-width:0;box-sizing:border-box;margin:2px!important;border-radius:2px!important;padding:6px 6px!important;
   background:var(--blue-2) var(--gcg)!important;border:1px solid var(--black)!important;box-shadow:var(--sh-1)!important}
 html.retro .pane-po .psoptv .psod.odd>.psot:not(.psy){background:var(--blue) var(--gcg)!important}
+html.retro .pane-po .psoptv .psot.pschg:not(.psy){box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1)!important}
 html.retro .pane-po .psoptv .psor.pstot+.psor.psod>.psot{margin-top:3px!important}
+html.retro .pane-po .psoptv .psod.psgrp>.psot{margin-top:4px!important}
 html.retro .pane-po .psoptv .psor.psod:last-child>.psot{margin-bottom:4px!important}
 html.retro .pane-po .psoptv .psot.psot-emp{align-items:center!important}
-/* Inner Row 1: surname + injury pill */
+/* Inner Row 1: surname + own NFL logo + injury pill */
 html.retro .pane-po .psoptv .psot.cnm .pson{display:flex;align-items:center;min-width:0;width:100%}
 html.retro .pane-po .psoptv .psot.cnm .pson>b{display:flex;align-items:center;gap:3px!important;min-width:0;max-width:100%;
   font-family:var(--body);font-size:12.5px!important;font-weight:600;line-height:1!important;color:var(--white);position:static!important;top:0!important}
 html.retro .pane-po .psoptv .psot.cnm .pson>b>span{min-width:0;overflow:hidden;text-overflow:clip!important;white-space:nowrap;cursor:pointer}
+html.retro .pane-po .psoptv .psot.cnm .pson>b .nfl.tm{width:18px!important;height:15px!important;margin:0!important;top:0!important;transform:none!important;flex:none}
 html.retro .pane-po .psoptv .psot.cnm .pson>b .inj{display:inline-block!important;text-align:center;font:700 11px/1 var(--display)!important;
   letter-spacing:0!important;height:1.435em;min-width:16px;padding:.277em .3em 0!important;margin:0!important;top:0!important;
   transform:none!important;border-radius:2px!important;box-sizing:border-box;text-box:trim-both cap alphabetic;flex:none;text-shadow:none!important}
@@ -1982,11 +1988,11 @@ html.retro .pane-po .psoptv .psot.cnm .psv .psk2.g:not(#_){color:var(--win)!impo
 html.retro .pane-po .psoptv .psot.cnm .psv .psk2.b:not(#_){color:var(--loss)!important}
 html.retro .pane-po .psoptv .psot.cnm .psv .psk2:not(.g):not(.b):not(#_){color:var(--peri-lt)!important}
 html.retro .pane-po .psoptv .pspos{display:block;align-content:center;text-align:center;height:17px;min-width:22px;padding:0 3px;box-sizing:border-box;
-  border-radius:2px!important;background:var(--pc);color:var(--black)!important;text-shadow:none!important;font:700 11px/1 var(--display)!important;
+  border-radius:2px!important;background:rgba(0,0,0,.45)!important;color:var(--pc)!important;box-shadow:inset 0 0 0 1px var(--pc)!important;text-shadow:none!important;font:700 11px/1 var(--display)!important;
   letter-spacing:0!important;text-box:trim-both cap alphabetic;flex:none}
-/* Inner Row 3: projected points (--yellow / --peri-lt) + kickoff (--peri-lt) */
+/* Inner Row 3: projected points (--white / --peri-lt) + kickoff (--peri-lt) */
 html.retro .pane-po .psoptv .psot.cnm .psof{display:flex;align-items:baseline;justify-content:space-between;gap:4px;width:100%;min-width:0}
-html.retro .pane-po .psoptv .psop{font:700 13px/1 var(--display)!important;font-variant-numeric:tabular-nums;color:var(--yellow)!important;white-space:nowrap}
+html.retro .pane-po .psoptv .psop{font:700 13px/1 var(--display)!important;font-variant-numeric:tabular-nums;color:var(--white)!important;white-space:nowrap}
 html.retro .pane-po .psoptv .psop.psop0{color:var(--peri-lt)!important}
 html.retro .pane-po .psoptv .psot.cnm .pst{font-size:11px!important;font-weight:500;line-height:1!important;color:var(--peri-lt);
   white-space:nowrap;font-variant-numeric:tabular-nums;margin:0!important}
@@ -1995,7 +2001,7 @@ html.retro .pane-po .psoptv .psot .psb{font:700 11px/1 var(--display);text-trans
 html.retro .pane-po .psoptv .psot.psy{background:transparent!important;border:0!important;box-shadow:none!important;padding:7px 7px!important}
 html.retro .pane-po .psoptv .psot.psy,
 html.retro .pane-po .psoptv .psot.psy>*{opacity:1!important}
-html.retro .pane-po .psoptv .psot.psy .nfl.opp{opacity:.42!important}
+html.retro .pane-po .psoptv .psot.psy :is(.nfl.opp,.nfl.tm){opacity:.42!important}
 html.retro .pane-po .psoptv .psot.psy :is(.pson>b>span,.gp .gha.ht.h,.gp .gha.ht.r,.psv .psk2,.psv .psk2.g,.psv .psk2.b,.psop,.pst):not(#_){
   color:var(--peri-lt)!important}
 html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
@@ -2010,6 +2016,7 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
   html.retro .pane-po .psoptv .psot:not(.psy){padding:5px 4px!important}
   html.retro .pane-po .psoptv .psot.psy{padding:6px 5px!important}
   html.retro .pane-po .psoptv .psot.cnm .pson>b{font-size:11.5px!important}
+  html.retro .pane-po .psoptv .psot.cnm .pson>b .nfl.tm{width:16px!important;height:14px!important}
   html.retro .pane-po .psoptv .psot.cnm .gp .gha.ht.h,
   html.retro .pane-po .psoptv .psot.cnm .gp .gha.ht.r{--gf:11.5px}
   html.retro .pane-po .psoptv .psot.cnm .gp .nfl.opp{width:21px!important;height:17px!important}
@@ -2024,17 +2031,21 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
 @media(min-width:1100px){
   html.retro .pane-po #psmd-o:checked~.psk,
   html.retro .pane-po #psmd-o:checked~.pskey,
-  html.retro .pane-po #psmd-o:checked~.psx{max-width:620px;margin-left:auto!important;margin-right:auto!important}
+  html.retro .pane-po #psmd-o:checked~.psx{max-width:560px;margin-left:auto!important;margin-right:auto!important}
+  html.retro .pane-po #psmd-o:checked~.psk{grid-template-columns:minmax(0,1fr) max-content!important;column-gap:12px!important;width:100%!important;box-sizing:border-box}
+  html.retro .pane-po #psmd-o:checked~.pskey{flex-direction:column!important;align-items:stretch!important;gap:5px!important;width:100%!important;box-sizing:border-box}
+  html.retro .pane-po #psmd-o:checked~.pskey .pskg{width:100%!important;justify-content:space-between!important}
   html.retro .pane-po .psk .psctl{gap:20px}
-  html.retro .pane-po .psoptv .psor{grid-template-columns:minmax(44px,1fr) repeat(3,minmax(0,1fr))}
+  html.retro .pane-po .psoptv .psor{grid-template-columns:minmax(42px,1fr) repeat(3,minmax(0,1fr))}
   @supports (width:round(1.5px,1px)){
-    html.retro .pane-po .psoptv .psor{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 46px)/3),1px))}}
+    html.retro .pane-po .psoptv .psor{grid-template-columns:minmax(0,1fr) repeat(3,round(down,calc((100% - 44px)/3),1px))}}
   html.retro .pane-po .psoptv .psor.psod{min-height:72px}
   html.retro .pane-po .psoptv .psor.psh>span:not(:first-child),
   html.retro .pane-po .psoptv .pstotv{padding:0 4px 0 10px}
   html.retro .pane-po .psoptv .psot:not(.psy){padding:6px 7px!important}
   html.retro .pane-po .psoptv .psot.psy{padding:7px 8px!important}
   html.retro .pane-po .psoptv .psot.cnm .pson>b{font-size:13px!important}
+  html.retro .pane-po .psoptv .psot.cnm .pson>b .nfl.tm{width:19px!important;height:16px!important}
   html.retro .pane-po .psoptv .psot.cnm .gp .gha.ht.h,
   html.retro .pane-po .psoptv .psot.cnm .gp .gha.ht.r{--gf:12px}
   html.retro .pane-po .psoptv .psot.cnm .gp .nfl.opp{width:24px!important;height:19px!important}
