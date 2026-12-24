@@ -1305,23 +1305,23 @@ html.retro .tqfv .tqfp{background:var(--blue);border-radius:4px}
    round's number and dash centred by ink (--tqfny / --tqfzy; Classic's are Barlow / Plex). */
 html.retro .tqfv .tqfp.tqfrk{background:none;border-radius:0}
 html.retro .tqfv .tqfrk>.tqfb{border-radius:4px}
-@media(max-width:1365.98px){
+@media(max-width:1099.98px){
   html.retro .tqfv .tqfrk>.tqfb{background-color:var(--blue)}
   html.retro .tqfv .tqfrk .tqfy{padding-top:8px}   /* stands on the slate's frame, as the startup strip */
   html.retro .tqfv{--tqfqm:6.33px;--tqfny:.67px;--tqfzy:-.5px}
 }
-@media(min-width:1366px){
+@media(min-width:1100px){
   html.retro .tqfv{--tqfhm:6px}
 }
 html.retro .tqfv .tqfr,html.retro .tqfv .tqfrk .tqfb,html.retro .tqfv .tqfh{background-image:var(--grain);background-size:96px 96px}
 /* Round bars (TD-7d, 2026-11-25; structure in th_build.py "Round bars + big year"): a light band, --peri + grain between the 2px
    black lines, black ink, no shadow. Rule broken on purpose (RETRO.md "Decisions (2026-11-25, Draft round bars)"): --peri gets one
-   more job and the bar is lighter than its slate; any dark bar is <= 2.57:1 against the round ramp. Below 1366px the pick tile loses
+   more job and the bar is lighter than its slate; any dark bar is <= 2.57:1 against the round ramp. Below 1100px the pick tile loses
    its left 1px edge where it stands on the slate frame (the frame is the edge). */
 html.retro .tqfv{--tqfly:.33px;--tqfll:16.33px;--tqfb:var(--peri);--tqfi:var(--black)}
 html.retro .tqfv .tqfl,html.retro .tqfv .tqfl *{text-shadow:none!important}
 html.retro .tqfv .tqfl{background-image:var(--grain);background-size:96px 96px}
-@media(max-width:1365.98px){html.retro .tqfv .tqfk .dfn{box-shadow:inset -1px 0 0 var(--black);padding:1px 1.59px 0 .41px}}   /* left frame gone: digits re-centred in the 45px fill */
+@media(max-width:1099.98px){html.retro .tqfv .tqfk .dfn{box-shadow:inset -1px 0 0 var(--black);padding:1px 1.59px 0 .41px}}   /* left frame gone: digits re-centred in the 45px fill */
 html.retro .tqfv .tqfy{background-color:var(--tqf-strip);background-image:var(--grain);background-size:96px 96px}
 /* the startup strip stands on the panel's 2px black frame: no top line, 3px less above the text (27px between its lines elsewhere) */
 html.retro .tqfv .tqfsu .tqfy{padding-top:8px;box-shadow:inset 0 -3px 0 var(--black)}
@@ -1359,7 +1359,7 @@ html.retro .tqfv .tqfs .tqfg>.tqfr:nth-child(12){background-color:color-mix(in s
 html.retro .tqfv .tqfs .tqfg>.tqfr:nth-child(13){background-color:color-mix(in srgb,var(--blue) 50.44%,var(--black))}
 html.retro .tqfv .tqfs .tqfg>.tqfr:nth-child(14){background-color:color-mix(in srgb,var(--blue) 47.64%,var(--black))}
 html.retro .tqfv .tqfs .tqfg>.tqfr:nth-child(15){background-color:color-mix(in srgb,var(--blue) 45.00%,var(--black))}
-@media(min-width:1366px){
+@media(min-width:1100px){
   html.retro .tqfv .tqfrk .tqfy{background:none}   /* the year cell is part of its year row (grain from .tqfb) */
 }
 /* ================= Score columns (FR-2, 2026-11-24; FR-2b second pass). Team Hub's game lists: Could have won / lost, Close games,
@@ -2099,4 +2099,78 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
 @media(min-width:1100px) and (max-width:1199.98px){
   html.retro .mup .lus>.msh.lsh+.lctl{padding-inline:10px;column-gap:5px!important}
   html.retro .mup .lus>.msh.lsh+.lctl .pseg label{padding-inline:5px!important;font-size:11.5px!important}
+}
+
+/* ================= Wave 2: Desktop Companion Pairings — Rosters + Team Hub (>= 1100px, Retro only) =================
+   Strictly @media (min-width:1100px) — zero changes below 1100px. Zero new colour tokens. */
+@media(min-width:1100px){
+  /* --- Rosters --- */
+  html.retro .pane-ro{max-width:1140px;margin-left:auto;margin-right:auto}
+  html.retro .rox .rctl{display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:flex-start;column-gap:8px;row-gap:0;margin:12px 0 10px}
+  html.retro .rox .rctl>:nth-child(2){order:1;text-align:left;margin:0;white-space:nowrap}
+  html.retro .rox .rctl>:nth-child(1){order:2;flex:none;margin-right:16px!important}
+  html.retro .rox .rctl>:nth-child(3){order:3;text-align:left;margin:0;white-space:nowrap}
+  html.retro .rox .rctl>:nth-child(4){order:4;flex:none;margin-right:16px!important}
+  html.retro .rox .rctl>:nth-child(7){order:5;text-align:left;margin:0;white-space:nowrap}
+  html.retro .rox .rctl>:nth-child(8){order:6;flex:none;margin-right:16px!important}
+  html.retro .rox .rctl>:nth-child(6){order:7;text-align:left;margin:0;white-space:nowrap}
+  html.retro .rox .rctl>:nth-child(5){order:8;flex:none}
+  html.retro .rox :is(#ro-0:checked~.rop-0,#ro-1:checked~.rop-1,#ro-2:checked~.rop-2,#ro-3:checked~.rop-3,
+    #ro-4:checked~.rop-4,#ro-5:checked~.rop-5,#ro-6:checked~.rop-6,#ro-7:checked~.rop-7,
+    #ro-8:checked~.rop-8,#ro-9:checked~.rop-9,#ro-10:checked~.rop-10,#ro-11:checked~.rop-11){
+    display:grid!important;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;align-items:start
+  }
+  html.retro .rox .rop>.rtop{grid-column:1;grid-row:1;min-width:0}
+  html.retro .rox .rop>.rcol{grid-column:1;grid-row:2;min-width:0}
+  html.retro .rox .rop>:is(.rbpos,.rbl){grid-column:1;grid-row:3;min-width:0}
+  html.retro .rox .rop>.ras{grid-column:2;grid-row:1 / 4;margin-top:6px;min-width:0;align-self:start}
+  @media(min-height:840px){html.retro .rox .rop>.ras{position:sticky;top:calc(var(--tnh,102.58px) + 16px)}}
+  html.retro .pane-ro .glw{width:fit-content;margin-left:auto;margin-right:auto;margin-top:38px;box-sizing:border-box}
+  html.retro .pane-ro .key{width:calc(100% + 8px);margin-left:-4px;margin-right:-4px;margin-top:34px;box-sizing:border-box}
+
+  /* --- Team Hub > Data --- */
+  html.retro .thx2 .tqdv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  html.retro .thx2 .tqhero{grid-column:1 / -1;order:1;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;margin:0;padding:12px 16px}
+  html.retro .thx2 .tqhero .tqod{flex:none;min-width:340px}
+  html.retro .thx2 .tqhero .tqod:not(.tqo2){min-width:420px}
+  html.retro .thx2 .tqkg.tq-kpi{grid-column:1 / -1;order:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+  html.retro .thx2 .tqsec{display:flex;flex-direction:column;min-width:0;background:var(--blue-2) var(--gcg);border:2px solid var(--black);border-radius:4px;box-shadow:var(--sh-hard);padding:0 16px 14px;overflow:clip}
+  html.retro .thx2 .tqsec>.sxh.tqh{margin:0 -16px 12px;padding:10px 16px;background:var(--blue-3) var(--gcg);border-bottom:2px solid var(--black);gap:3px}
+  html.retro .thx2 .tqsec>.sxh.tqh b{font-size:16px;color:var(--white)}
+  html.retro .thx2 .tqsec>.sxh.tqh span{font-size:11.5px;color:var(--peri-lt)}
+  html.retro .thx2 .tqsec.tqsec-full{grid-column:1 / -1}
+  html.retro .thx2 .tqsec-form{order:10}
+  html.retro .thx2 .tqsec-pos{order:11}
+  html.retro .thx2 .tqsec-wk{order:20}
+  html.retro .thx2 .tqsec-ew{order:30}
+  html.retro .thx2 .tqsec-sw{order:31}
+  html.retro .thx2 .tqsec-star{order:40}
+  html.retro .thx2 .tqsec-age{order:41}
+  html.retro .thx2 .tqsec-td{order:50}
+  html.retro .thx2 .tqsec-dp{order:60}
+  html.retro .thx2 .tqsec-hr{order:61}
+  html.retro .thx2 .tqsec-pf{order:70}
+  html.retro .thx2 .tqsec-ms{order:71}
+  html.retro .thx2 .tqsec-mg{order:80}
+  html.retro .thx2 .tqsec-pt{order:81}
+  html.retro .thx2 .tqsec-rem{order:90}
+  html.retro .thx2 .tqsec-bye{order:95}
+  html.retro .thx2 .tqsec-hg{order:100}
+  html.retro .thx2 .tqsec-rec{order:101}
+  html.retro .thx2 .tqdp:not(:has(>div:nth-child(5))){grid-template-columns:repeat(4,round(down,calc((100% - 18px)/4),1px))}
+  html.retro .thx2 .tqsec .tqpr:last-child,html.retro .thx2 .tqsec .sxt .sxr:last-child{border-bottom:0}
+  html.retro .thx2 .tqsec .tqkg:last-child{margin-bottom:0}
+  html.retro .thx2 .tqsec .tqnone{padding:6px 0 2px}
+  html.retro .thx2 .tqsec-pf .sxt.tqcg+.sxt.tqcg,html.retro .thx2 .tqsec-pf .tqnone+.sxt.tqcg{margin-top:10px}
+
+  /* --- Team Hub > Trends --- */
+  html.retro .thx2 .tqsk{display:grid;grid-template-columns:minmax(0,1fr) 436px;column-gap:16px;align-items:center;top:var(--tnh,102.58px);padding:8px 0 10px;margin-bottom:6px}
+  html.retro .thx2 .tqwk{margin:0!important;--wkpt:0px;--wkpb:0px}
+  html.retro .thx2 .trd{min-width:0;width:100%;box-sizing:border-box}
+  html.retro .thx2 .trc{width:100%;box-sizing:border-box}
+  html.retro .thx2 .tcs{gap:16px}
+
+  /* --- Team Hub Glossary & .key --- */
+  html.retro .pane-th .glw{width:fit-content;margin-left:auto;margin-right:auto;margin-top:38px;box-sizing:border-box}
+  html.retro .pane-th .key{width:calc(100% + 8px);margin-left:-4px;margin-right:-4px;margin-top:34px;box-sizing:border-box}
 }
