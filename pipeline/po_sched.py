@@ -45,7 +45,7 @@ def _surname(name,pos):
     if nm in('Jr.','Sr.','II','III','IV'):nm=sp[-2]
     if pos!='DEF' and len(sp)>2 and sp[-2]=='St.':nm='St. '+nm
     return nm
-_FLEXES={'FLEX':('RB','WR','TE'),'SUPER_FLEX':('QB','RB','WR','TE'),'WRRB_FLEX':('RB','WR'),'REC_FLEX':('WR','TE')}
+_FLEXES={'FLEX':('RB','WR','TE'),'FLX':('RB','WR','TE'),'SUPER_FLEX':('QB','RB','WR','TE'),'SFLX':('QB','RB','WR','TE'),'WRRB_FLEX':('RB','WR'),'W/R':('RB','WR'),'REC_FLEX':('WR','TE'),'W/T':('WR','TE')}
 def _legal(pos,sl):
     return pos in _FLEXES[sl] if sl in _FLEXES else pos==sl
 def _assign_rem(rem,open_idx,slots):
@@ -62,20 +62,25 @@ def _assign_rem(rem,open_idx,slots):
         return False
     return out if bt(0) else None
 def _stabilize(prev,cur,slots):
-    res=[None]*len(slots)
     cur_by_id={q['pid']:q for q in cur if q}
-    kept=set()
-    for si,sl in enumerate(slots):
-        pq=prev[si] if si<len(prev) else None
-        if pq and pq['pid'] in cur_by_id:
-            cq=cur_by_id[pq['pid']]
-            if _legal(cq['pos'],sl):
-                res[si]=cq;kept.add(cq['pid'])
-    rem=sorted([q for q in cur if q and q['pid'] not in kept],key=lambda q:-q['pj'])
-    open_idx=[si for si in range(len(slots)) if res[si] is None]
-    placed=_assign_rem(rem,open_idx,slots)
-    if placed is None:return list(cur)
-    for si,q in placed.items():res[si]=q
+    def _try(lock_flex):
+        res=[None]*len(slots);kept=set()
+        for si,sl in enumerate(slots):
+            if not lock_flex and sl in _FLEXES:continue
+            pq=prev[si] if si<len(prev) else None
+            if pq and pq['pid'] in cur_by_id:
+                cq=cur_by_id[pq['pid']]
+                if _legal(cq['pos'],sl):
+                    res[si]=cq;kept.add(cq['pid'])
+        rem=sorted([q for q in cur if q and q['pid'] not in kept],key=lambda q:-q['pj'])
+        open_idx=[si for si in range(len(slots)) if res[si] is None]
+        placed=_assign_rem(rem,open_idx,slots)
+        if placed is None:return None
+        for si,q in placed.items():res[si]=q
+        return res
+    res=_try(True)
+    if res is None:res=_try(False)
+    if res is None:res=list(cur)
     assert {q['pid'] for q in cur if q}=={q['pid'] for q in res if q}
     assert round(sum(q['pj'] for q in cur if q),2)==round(sum(q['pj'] for q in res if q),2)
     return res
@@ -161,7 +166,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
             orows=[]
             for si,sl in enumerate(slots):
                 sl_d=_SLAB.get(sl,sl);flx=sl in _FLX
-                sl_c='p-flx' if flx else f'p-{sl_d.lower()}'
+                sl_c='p-sflx' if sl in ('SUPER_FLEX','SFLX') else ('p-flx' if flx else f'p-{sl_d.lower()}')
                 grp=' psgrp' if si>0 and slots[si]!=slots[si-1] else ''
                 ze='odd' if si%2==0 else 'evn'
                 cells=''.join(_opt_cell(bs[w][si] if si<len(bs[w]) else None,w,sl,by and w==w0,wi>0 and not(by and w==w0) and si<len(bs[w]) and bs[w][si] is not None and bs[w][si]['pid'] not in prev_pids[w]) for wi,w in enumerate(WEEKS))
@@ -213,18 +218,19 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.pssl{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:var(--pc);color:#0f1218;font:700 12px/1 var(--display);letter-spacing:0;text-shadow:none;box-shadow:inset -1px 0 0 0 var(--frame)}'
         '.pssl>span{display:block;line-height:1;text-box:trim-both cap alphabetic}'
         '.pssl.p-flx{background:var(--steel);color:var(--ink);font-size:11px}'
+        '.pssl.p-sflx{background:var(--line-strong);color:var(--chalk);font-size:11px}'
         '.psod+.psod>.pssl::before{content:"";position:absolute;left:0;right:1px;top:0;height:1px;background:rgba(0,0,0,.35);pointer-events:none}'
         '.psod.psgrp>.pssl::before{background:var(--frame)}'
         '.psot{align-self:stretch;margin:2px;padding:6px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;line-height:1;box-sizing:border-box;border-radius:4px;background:var(--deck);border:1px solid var(--frame);box-shadow:1px 1px 0 0 var(--frame)}'
         '.psod.odd>.psot:not(.psy){background:var(--row-lt)}'
-        '.psot.pschg:not(.psy){box-shadow:inset 0 0 0 1px var(--label),1px 1px 0 0 var(--frame)}'
+        '.psot.pschg:not(.psy){box-shadow:inset 0 0 0 1px var(--steel),1px 1px 0 0 var(--frame)}'
         '.psor.pstot+.psor.psod>.psot{margin-top:3px}.psor.psod.psgrp>.psot{margin-top:4px}.psor.psod:last-child>.psot{margin-bottom:4px}'
         '.psot-emp{align-items:center}'
         '.psot.cnm .pson{display:flex;align-items:center;min-width:0;width:100%}'
         '.psot.cnm .pson>b{display:flex;align-items:center;gap:3px;min-width:0;max-width:100%;font-size:12.5px!important;font-weight:600;line-height:1;color:var(--chalk);position:static;top:0}'
         '.psot.cnm .pson>b>span{min-width:0;overflow:hidden;text-overflow:clip!important;white-space:nowrap}'
         '.psot.cnm .pson>b .nfl.tm{width:18px!important;height:15px!important;margin:0!important;top:0!important;transform:none!important;flex:none}'
-        '.psot.cnm .pson>b .inj{display:inline-block;text-align:center;font:700 11px/1 var(--display)!important;letter-spacing:0!important;padding:2px 3px 0!important;height:15.5px;min-width:16px;margin:0!important;top:0!important;transform:none!important;border-radius:2px!important;box-sizing:border-box;text-box:trim-both cap alphabetic;flex:none;text-shadow:none!important}'
+        '.psot.cnm .pson>b .inj{display:inline-block;text-align:center;font:700 11px/1 var(--display)!important;letter-spacing:0!important;padding:2px 3px 0!important;height:15.5px;min-width:16px;margin:0!important;top:0!important;transform:none!important;border-radius:4px!important;box-sizing:border-box;text-box:trim-both cap alphabetic;flex:none;text-shadow:none!important}'
         '.psot.cnm .psom{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0}'
         '.psot.cnm .psol{display:inline-flex;align-items:center;gap:4px;min-width:0}'
         '.psot.cnm .psm{display:flex;align-items:center;gap:4px;min-width:0}'
@@ -232,7 +238,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.psot.cnm .gp.psl{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;margin:0;padding:0;overflow:visible!important;text-overflow:clip!important}'
         '.psot.cnm .gp .gha.ht{margin:0!important;top:0!important;flex:none}'
         '.psot.cnm .gp .nfl.opp{width:23px!important;height:18px!important;margin:0!important;top:0!important;transform:none!important;flex:none}'
-        '.pspos{display:inline-flex;align-items:center;justify-content:center;height:17px;min-width:22px;padding:0 3px;box-sizing:border-box;border-radius:2px;background:var(--frame);color:var(--pc,var(--chalk));box-shadow:inset 0 0 0 1px var(--pc,var(--line-strong));font:700 11px/1 var(--display);letter-spacing:0;text-shadow:none;flex:none}'
+        '.pspos{display:inline-flex;align-items:center;justify-content:center;height:17px;min-width:22px;padding:0 3px;box-sizing:border-box;border-radius:4px;background:var(--frame);color:var(--pc,var(--chalk));box-shadow:inset 0 0 0 1px var(--pc,var(--line-strong));font:700 11px/1 var(--display);letter-spacing:0;text-shadow:none;flex:none}'
         '.pspos>span,.pspos{line-height:1}'
         '.psot.cnm .psof{display:flex;align-items:baseline;justify-content:space-between;gap:4px;width:100%;min-width:0}'
         '.psop{font-family:var(--display);font-weight:700;font-size:13px;line-height:1;font-variant-numeric:tabular-nums;color:var(--chalk);white-space:nowrap}'
@@ -248,6 +254,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         'html:not(.retro) .pane-po .psot.cnm:not(.psy) .psv .psk2:not(.g):not(.b){color:var(--label)!important}'
         'html:not(.retro) .pane-po .psot.cnm .gp .gha.ht{width:22px;height:17px;border-radius:4px;font:700 11px/1 var(--display);display:inline-flex;align-items:center;justify-content:center;padding:0 0 1px}'
         'html:not(.retro) .pane-po .psot.cnm.psy .gp .gha.ht{background:var(--frame)!important;color:var(--text-dim)!important;box-shadow:none!important}'
+        'html:not(.retro) .pane-po .psot .psop{font-size:14px}'
     ) if has_opt else ''
     _opt_440=(
         '.psor{grid-template-columns:minmax(36px,1fr) repeat(3,minmax(0,1fr))}'
@@ -259,6 +266,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.psot.cnm .pson>b .nfl.tm{width:16px!important;height:14px!important}'
         '.psot.cnm .gp .nfl.opp{width:21px!important;height:17px!important}'
         '.psop{font-size:12px}'
+        'html:not(.retro) .pane-po .psot .psop{font-size:13px}'
         'html:not(.retro) .pane-po .psot.cnm .gp .gha.ht{width:20px}'
     ) if has_opt else ''
     _opt_mid=(
@@ -280,6 +288,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
         '.psot.cnm .pson>b .nfl.tm{width:19px!important;height:16px!important}'
         '.psot.cnm .gp .nfl.opp{width:24px!important;height:19px!important}'
         '.psop{font-size:13.5px}'
+        'html:not(.retro) .pane-po .psot .psop{font-size:14.5px}'
         '.psot.cnm .pst{font-size:11.5px!important}'
     ) if has_opt else ''
     css=('#srk-t:checked~.psk .lrw label[for="srk-t"],#srk-g:checked~.psk .lrw label[for="srk-g"]{background:var(--chalk);color:var(--ink)}'
@@ -294,7 +303,7 @@ def build(H,SHORT,e,WEEKS,mp,setlineup,pool,dd,byes=2,opt=lambda t,w:set(),held=
          '.pskey .ch{margin:0;width:20px;min-width:0;height:17px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-style:normal;font-weight:700}'
          '.pskey .ch .ct,.psv .psk2 .ct{display:block;font:inherit;color:inherit;line-height:1;text-box:trim-both cap alphabetic}'
          '.pskey,.psblk{--opt-bg:#0e4d4f;--opt-bd:#62dedc}.pskey .pssw{display:inline-block;width:18px;height:13px;box-sizing:border-box;background:var(--opt-bg);border:1px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 1px var(--opt-bd),1px 1px 0 0 var(--frame);flex:none}'
-         '.pskey .pssw-c{display:inline-block;width:18px;height:13px;box-sizing:border-box;background:var(--deck);border:1px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 1px var(--label),1px 1px 0 0 var(--frame);flex:none}'
+         '.pskey .pssw-c{display:inline-block;width:18px;height:13px;box-sizing:border-box;background:var(--deck);border:1px solid var(--frame);border-radius:3px;box-shadow:inset 0 0 0 1px var(--steel),1px 1px 0 0 var(--frame);flex:none}'
          '.pskey .pskw,.pskey .pskw-o{white-space:nowrap}.pskey .pskw b,.pskey .pskw-o b{font-family:var(--display);font-weight:700;color:var(--chalk);margin-right:4px}'
          '.psblk{border:2px solid var(--frame);border-radius:var(--r-panel);box-shadow:var(--sh-hard);overflow:clip;background:var(--row-divider);position:relative}'
          '.psblk+.psblk,.psblk+.pscol{margin-top:16px}.pscol{display:flex;flex-direction:column;gap:16px;min-width:0}.pscol>.psblk+.psblk{margin-top:0!important}.pscol>.psblk:not(.psheld)+.psblk.psheld{margin-top:8px!important}'

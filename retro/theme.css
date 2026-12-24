@@ -1948,6 +1948,7 @@ html.retro .pane-po .psoptv .pssl{position:relative;display:flex;align-items:cen
   letter-spacing:0!important;box-shadow:inset -1px 0 0 0 var(--black)!important}
 html.retro .pane-po .psoptv .pssl>span{display:block;line-height:1;letter-spacing:0!important;text-box:trim-both cap alphabetic;text-shadow:none!important}
 html.retro .pane-po .psoptv .pssl.p-flx{background:var(--peri)!important;color:var(--black)!important;text-shadow:none!important;font-size:11px!important}
+html.retro .pane-po .psoptv .pssl.p-sflx{background:var(--peri-lt)!important;color:var(--black)!important;text-shadow:none!important;font-size:11px!important}
 html.retro .pane-po .psoptv .psod+.psod>.pssl::before{content:"";position:absolute;left:0;right:1px;top:0;height:1px;background:rgba(0,0,0,.35);pointer-events:none;z-index:2}
 html.retro .pane-po .psoptv .psod.psgrp>.pssl::before{background:var(--black)}
 /* Raised zebra player tiles (.psot.cnm) */
