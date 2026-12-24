@@ -776,8 +776,13 @@ if DFD:
       '.tqfv .tqfrk .tqfh>span:nth-child(n+2){padding-left:12px}'
       '}'
       '@media(min-width:1100px) and (max-width:1239.98px){'
-      '.tqfv .tqfrk .tqfh,.tqfv .tqfrk .tqfb{grid-template-columns:100px repeat(var(--tqfn),minmax(0,1fr))}'
-      '.tqfv .tqfrk .tqfr{--fr:8px}.tqfv .tqfrk .tqfr:last-child{--fr:12px}'
+      '.tqfv .tqfrk .tqfh,.tqfv .tqfrk .tqfb{grid-template-columns:90px repeat(var(--tqfn),minmax(0,1fr))}'
+      '.tqfv .tqfrk .tqfy{padding-left:10px;padding-right:8px}'
+      '.tqfv .tqfrk .tqfr{--fl:9px;--fr:6px}.tqfv .tqfrk .tqfr:last-child{--fr:8px}'
+      '.tqfv .tqfrk .tqfr::before{width:4px}'
+      '.tqfv .tqfrk .tqfh>span:nth-child(n+2){padding-left:9px}'
+      '.tqfv .tqfrk .tqfk{column-gap:6px}'
+      '.tqfv .tqfrk .tqfn{margin-right:0}'
       '}')
 open(P+'th_css.css','w',encoding='utf-8').write(css)
 if __name__=='__main__':
