@@ -2067,7 +2067,7 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
   /* Players: 688px panel (716px visible outer frame) = 6 x 108px + 5 x 8px equal keys */
   html.retro .pane-pl{max-width:688px;margin-left:auto;margin-right:auto}
   /* Pass 2: expand .own clip box without shifting layout so owner descenders (e.g. Murphy's Law) never clip */
-  html.retro .plx .own{padding-block:.22em;margin-block:-.22em}
+  html.retro .plx .own{padding:.22em .22em .22em 0;margin:-.22em -.22em -.22em 0}
 
   /* The Wire: 872px panel (900px visible outer frame) = 8 x 102px + 7 x 8px equal keys */
   html.retro .pane-wr{max-width:872px;margin-left:auto;margin-right:auto}
