@@ -2190,3 +2190,110 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
   html.retro .pane-th .glw{width:fit-content;margin-left:auto;margin-right:auto;margin-top:38px;box-sizing:border-box}
   html.retro .pane-th .key{width:calc(100% + 8px);margin-left:-4px;margin-right:-4px;margin-top:34px;box-sizing:border-box}
 }
+
+/* ================= Wave 3: Desktop Stats Subviews (>= 1100px, Retro only) =================
+   Strictly @media (min-width:1100px) — zero changes below 1100px. Zero new colour tokens. */
+@media(min-width:1100px){
+  /* Nav keys: centered wrapping row(s) with Wave 1 key height (33px + 9px row-gap = 42.000px exact whole px) */
+  html.retro .pane-sx .lbc.sxnav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:9px;column-gap:8px;width:fit-content;max-width:720px;margin:0 auto 4px;padding:2px 0 8px;overflow-x:visible;mask-image:none;-webkit-mask-image:none}
+  html.retro .pane-sx .lbc.sxnav label{height:33px;box-sizing:border-box}
+
+  /* Compact centered Glossary toggle plate & .key (12px clear purple ground above and below .glw) */
+  html.retro .pane-sx .glw{width:fit-content;margin:24px auto 0;box-sizing:border-box}
+  html.retro .pane-sx .key{width:min(960px,calc(100% - 20px));margin:34px auto 0;box-sizing:border-box}
+
+  /* Single-panel centered width caps (rk & cs stay full 1320px) */
+  html.retro .pane-sx .sxp-pos .posx{max-width:1040px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+  html.retro .pane-sx .sxp-pos .pr{grid-template-columns:minmax(240px,268px) repeat(var(--np,6),minmax(0,1fr));column-gap:16px}
+  html.retro .pane-sx .sxp-frm .sxc{max-width:680px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 16px 12px}
+  html.retro .pane-sx .sxp-frm .sxt.nsf{--cols:minmax(0,1fr) 60px 42px 42px 40px!important}
+  html.retro .pane-sx .sxp-frm .sxt>.sxr{margin-inline:-16px;padding-inline:16px;column-gap:12px}
+  html.retro .pane-sx .sxp-yo .sxc{max-width:680px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 16px 12px}
+  html.retro .pane-sx .sxp-yo .stb:last-child{border-bottom:0;padding-bottom:0}
+  html.retro .pane-sx .sxp-odds .sxc{max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 16px 12px}
+  html.retro .pane-sx .sxp-drf .sxc{max-width:640px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 16px 12px}
+  html.retro .pane-sx .sxp-drf .sxt>.sxr{margin-inline:-16px;padding-inline:16px}
+
+  /* Multi-section frameless 2-column grid + Wave 2 framed .sxb cards */
+  html.retro .pane-sx :is(.sxp-sch,.sxp-ew,.sxp-lu,.sxp-prj,.sxp-mg,.sxp-pt,.sxp-st,.sxp-by,.sxp-hr,.sxp-rec,.sxp-trd)>.sxc{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  html.retro .pane-sx :is(.sxp-sch,.sxp-ew,.sxp-lu,.sxp-prj,.sxp-mg,.sxp-pt,.sxp-st,.sxp-by,.sxp-hr,.sxp-rec,.sxp-trd)>.sxc::after{display:none!important}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc){background:var(--blue-2) var(--gcg);border:2px solid var(--black);border-radius:4px;box-shadow:var(--sh-hard);padding:0 16px 12px;overflow:clip;display:flex;flex-direction:column;min-width:0;box-sizing:border-box}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc)>.sxh{margin:0 -16px 10px!important;padding:10px 16px;background:var(--blue-3) var(--gcg);border-bottom:2px solid var(--black);gap:3px}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc)>.sxh b{font-size:16px!important;letter-spacing:.05em;color:var(--white)}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc)>.sxh span{font-size:11.5px;color:var(--peri-lt)}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc) .sxt>.sxr{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;column-gap:10px}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc) :is(.sxr,.gml,.ppl,.stb,.dcl2,.bnl):last-child{border-bottom:0;margin-bottom:0}
+  html.retro .pane-sx .sxb .dcl2{border:1px solid var(--black)!important;box-shadow:none!important}
+  html.retro .pane-sx .sxb .wl,html.retro .pane-sx .trgrid .txr em,html.retro .pane-sx .trgrid .txf small,html.retro .pane-sx .sxb .sxv small{font-size:11px!important}
+
+  /* Full-width header-only banners (Trades, Home / Road, Records) */
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd){grid-column:1 / -1;padding:10px 16px;background:var(--blue-3) var(--gcg);border:2px solid var(--black);border-radius:4px;box-shadow:var(--sh-hard);box-sizing:border-box}
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd)>.sxh{margin:0!important;padding:0;background:none;border:0;gap:3px}
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd)>.sxh b{font-size:20px!important;letter-spacing:.05em;color:var(--white)}
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd)>.sxh span{font-size:11.5px;color:var(--peri-lt)}
+  html.retro .pane-sx .sxb-hrhd{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:16px}
+  html.retro .pane-sx .sxb-hrhd>.sxh{flex:1;min-width:0}
+  html.retro .pane-sx .sxb-hrhd .hx-lg{margin:0;flex:none}
+
+  /* Per-subview grid placements */
+  /* Schedules */
+  html.retro .pane-sx .sxb-swp{grid-column:1 / -1}
+  html.retro .pane-sx .sxb-swp .sxm{width:fit-content;max-width:100%;margin-inline:auto}
+  html.retro .pane-sx .sxb-slk{grid-column:1 / -1;justify-self:center;width:min(680px,100%)}
+  html.retro .pane-sx :is(.sxb-shf,.sxb-shg,.sxb-msp,.sxb-msg){align-self:stretch}
+  html.retro .pane-sx .sxb-sos{grid-column:1 / -1}
+  html.retro .pane-sx .sxb-sos .sxm{width:fit-content;max-width:100%;margin-inline:auto}
+
+  /* Every week */
+  html.retro .pane-sx .sxb-ewm{grid-column:1 / -1}
+  html.retro .pane-sx .sxb-ewm .ewb{max-width:960px;width:100%;margin-inline:auto;box-sizing:border-box}
+  html.retro .pane-sx .sxb-ewm .sxm.ewm{width:fit-content;max-width:100%;margin-inline:auto}
+  html.retro .pane-sx .sxb-ewl{grid-column:1 / -1;justify-self:center;width:min(640px,100%)}
+
+  /* Trades */
+  html.retro .pane-sx .trgrid{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+  html.retro .pane-sx .trgrid>.trx:not(#z){margin:0!important;background:var(--blue-2) var(--gcg)!important;border:2px solid var(--black)!important;border-radius:4px!important;box-shadow:var(--sh-hard)!important;overflow:clip;display:flex;flex-direction:column}
+  html.retro .pane-sx .trgrid>.trx .txh{background:var(--blue-3) var(--gcg);border-bottom:2px solid var(--black)}
+  html.retro .pane-sx .trgrid>.trx .txg:not(.txfo){flex:1}
+  html.retro .pane-sx .trgrid>.trx:has(.txn3){grid-column:1 / -1;justify-self:center;width:min(900px,100%)}
+
+  /* Lineups */
+  html.retro .pane-sx .sxb-pf{order:1;align-self:stretch}
+  html.retro .pane-sx .sxb-wl{order:2;align-self:stretch}
+  html.retro .pane-sx .sxb-dcl{order:3;align-self:start}
+  html.retro .pane-sx .sxb-chg{order:4;align-self:start}
+
+  /* Projections */
+  html.retro .pane-sx .sxb-vsp{grid-column:1 / -1;justify-self:center;width:min(680px,100%)}
+  html.retro .pane-sx :is(.sxb-ov,.sxb-un){align-self:stretch}
+
+  /* Margins */
+  html.retro .pane-sx .sxp-mg>.sxc{grid-template-rows:auto 1fr}
+  html.retro .pane-sx .sxb-mgt{grid-column:1;grid-row:1}
+  html.retro .pane-sx .sxb-blo{grid-column:1;grid-row:2}
+  html.retro .pane-sx .sxb-clg{grid-column:2;grid-row:1 / 3}
+
+  /* Stars & TD reliance */
+  html.retro .pane-sx :is(.sxb-std,.sxb-tdr){align-self:stretch}
+
+  /* Byes (in-season) */
+  html.retro .pane-sx .sxb-bym{grid-column:1 / -1}
+  html.retro .pane-sx .sxb-bym .sxm.bym{width:fit-content;max-width:100%;margin-inline:auto}
+  html.retro .pane-sx .sxb-bnl{grid-column:1 / -1;justify-self:center;width:min(760px,100%)}
+
+  /* Home / Road */
+  html.retro .pane-sx :is(.sxb-hr1,.sxb-hr2,.sxb-hr3,.sxb-hr4){align-self:stretch}
+  html.retro .pane-sx .sxb-hr4 .hx-grp{grid-template-columns:minmax(0,1fr) 106px 106px;column-gap:10px;font-size:11px!important}
+  html.retro .pane-sx .sxb-hr4 .hx-pj .sxhd>span:not(:first-child){justify-self:stretch}
+  html.retro .pane-sx .sxb-hr5{grid-column:1 / -1;justify-self:center;width:min(680px,100%)}
+
+  /* Records */
+  html.retro .pane-sx .sxp-rec .rc2{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+}
+@media(min-width:1100px) and (max-width:1239.98px){
+  html.retro .pane-sx .sxp-trd>.sxc{max-width:760px;margin-left:auto;margin-right:auto;grid-template-columns:1fr}
+  html.retro .pane-sx .trgrid{grid-template-columns:1fr}
+}
+@media(min-width:1320px){
+  html.retro .pane-sx .lbc.sxnav:not(:has(>label:nth-child(16))){max-width:1320px}
+}
