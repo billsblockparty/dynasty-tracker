@@ -102,19 +102,22 @@
   function run(root){
     var list=root.matches&&root.matches('.cv .fs')?[root]:(root.querySelectorAll?root.querySelectorAll('.cr.lu .cv .fs'):[]);if(!list.length)return;
     var ups=[],i,j;
-    for(i=0;i<list.length;i++){var fs=list[i],df=fs.firstElementChild;put(fs,'--fx',off(fig(fs)));put(fs,'--fy',df&&df.className==='fdf'?off(df.textContent.trim()):'');var pj=fs.querySelector('small .fpj');put(fs,'--fz',pj?off4(pj.textContent.trim()):'');
+    for(i=0;i<list.length;i++){var fs=list[i],df=fs.firstElementChild,v=fs.querySelector('.fsv');
+      if(v&&!v.querySelector('.fdot')&&fs.closest(':is(.pane-mu,.pane-po) .cr.lu:not(.psr)')){var vt=v.textContent,di=vt.indexOf('.');
+        if(di>=0){v.textContent='';if(di>0)v.appendChild(document.createTextNode(vt.slice(0,di)));var dt=document.createElement('i');dt.className='fdot';dt.textContent='.';v.appendChild(dt);if(di+1<vt.length)v.appendChild(document.createTextNode(vt.slice(di+1)))}}
+      put(fs,'--fx',off(fig(fs)));put(fs,'--fy',df&&df.className==='fdf'?off(df.textContent.trim()):'');var pj=fs.querySelector('small .fpj');put(fs,'--fz',pj?off4(pj.textContent.trim()):'');
       var row=fs.closest('.cr.lu'),p=row&&(row.closest('.lus')||row.parentNode);if(p&&ups.indexOf(p)<0)ups.push(p)}
     for(i=0;i<ups.length;i++){var c=ups[i].querySelectorAll('.cr.lu .cv .fs'),six=false;for(j=0;j<c.length&&!six;j++)six=fig(c[j]).length>5;
       if(ups[i].classList.contains('fs6')!==six)ups[i].classList.toggle('fs6',six)}}
   // one layout read, once: the advance this engine gives a glyph at the sizes used in the cells (see theme.css, --fxd ...)
-  function probe(){var S=[['--fxd','700 14.5px'],['--fxe','700 11.5px'],['--fxf','700 10px'],['--fxg','600 11px'],['--fxh','700 18px'],['--fxi','700 14px'],['--fxj','400 12px'],['--fxk','400 11px']],d=document.createElement('div'),sp=[],w,i;
+  function probe(){var S=[['--fxd','700 14.5px'],['--fxe','700 11.5px'],['--fxf','700 10px'],['--fxg','600 11px'],['--fxh','700 18px'],['--fxi','700 14px'],['--fx125','700 12.5px'],['--fx13','700 13px'],['--fx135','700 13.5px'],['--fx14','700 14px'],['--fx155','700 15.5px'],['--fx16','700 16px'],['--fx17','700 17px'],['--fxj','400 12px'],['--fxk','400 11px']],d=document.createElement('div'),sp=[],w,i;
     d.style.cssText='position:absolute;left:-999px;top:0;visibility:hidden;white-space:nowrap';
     for(i=0;i<S.length;i++){var e=document.createElement('span');e.style.cssText='display:block;width:max-content;font:'+S[i][1]+'/1 "Martian Mono"';e.style.setProperty('letter-spacing','0','important');e.textContent='0000000000';d.appendChild(e);sp.push(e)}
     document.body.appendChild(d);w=sp.map(function(e){return e.getBoundingClientRect().width/10});d.remove();
     for(i=0;i<S.length;i++){var dl=w[i]-.525*parseFloat(S[i][1].split(' ')[1]);if(Math.abs(dl)>=.02&&Math.abs(dl)<1)document.documentElement.style.setProperty(S[i][0],dl.toFixed(3)+'px')}}
-  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 14.5px "Martian Mono"'),document.fonts.load('600 11px "Martian Mono"'),document.fonts.load('400 12px "Martian Mono"')]).then(probe,function(){});
+  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 14.5px "Martian Mono"'),document.fonts.load('700 15.5px "Martian Mono"'),document.fonts.load('700 17px "Martian Mono"'),document.fonts.load('700 14px "Martian Mono"'),document.fonts.load('700 12.5px "Martian Mono"'),document.fonts.load('600 11px "Martian Mono"'),document.fonts.load('400 12px "Martian Mono"'),document.fonts.load('400 11px "Martian Mono"')]).then(probe,function(){});
   run(document);
-  if(window.MutationObserver)new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++)if(a[j].nodeType===1&&(a[j].firstChild||0))run(a[j])}}).observe(document.body,{childList:true,subtree:true});
+  if(window.MutationObserver)new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i],a=m.addedNodes;for(var j=0;j<a.length;j++){if(a[j].nodeType===1&&(a[j].firstChild||0))run(a[j]);else if(a[j].nodeType===3&&m.target.matches&&m.target.matches('.fsv')&&!m.target.querySelector('.fdot')){var p=m.target.closest('.fs');if(p)run(p)}}}}).observe(document.body,{childList:true,subtree:true});
 })();
 /* 5. Compare > Schedule > Week by week: the right-hand seed chip (pass 2, 2026-11-11). Classic bug, present in Classic too: its tile
       fitter (ref() in new_tail.js) finds no text before that chip, so it takes the cell before it, "Wk 10", as the figure the chip

@@ -442,17 +442,24 @@ html.retro .ss:not(#_){background:rgba(0,0,0,.45);color:var(--peri-lt);border-ra
 html.retro .ss.final:not(#_){color:var(--win)} html.retro .ss.live:not(#_){color:var(--yellow)}
 html.retro .cn.swp .cnm b::after{color:var(--peri-lt);border-color:var(--peri)!important;border-radius:2px;text-shadow:none}
 
-/* --- Game Day score cells: 44px columns (Classic 44px), figure 14px for 2-decimal points (SC-1, 2026-12-22) ---
-   In the 44px cell (42px between frame lines), a five-character 2-decimal figure ("21.70") at 14px (--fxi) is 33.4px of ink + 1px shadow
-   = 3.8px each side (RETRO.md rule 11: >= 3px). A lineup with a rare six-character figure ("100.00", "-10.40") gets .fs6 from theme.js
-   and drops to 11.5px (--fxe). The delta is 11px (Classic 11px).
-   Matchups and Playoffs lineups only; other tabs' .cr.lu rows keep the 14.5 / 11.5px figures above. */
+/* --- Game Day score cells (SC-3): 44px cols (< 450px: 15.5px / 12.5px .fs6) -> 48px cols (>= 450px: 17px / 14px .fs6),
+   tightened .fdot (-.05em) and uniform 11px .fdf & .fpj across all cell states --- */
 html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr){grid-template-columns:minmax(0,1fr) 44px 44px minmax(0,1fr)!important}
-html.retro :is(.pane-mu,.pane-po) .cr.lu .cv .fs{font-size:14px!important}
-html.retro :is(.pane-mu,.pane-po) .cr.lu .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxi,0px))}
-html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu .cv .fs{font-size:11.5px!important}
-html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fxe,0px))}
-html.retro :is(.pane-mu,.pane-po) .cr.lu .cv .fs .fdf{font-size:11px;height:11px;text-indent:calc(var(--fy,.0125em) - .05em - 1px + var(--fxg,0px))}
+html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs{font-size:15.5px!important}
+html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fx155,0px))}
+html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs .fsv .fdot{font-style:normal;margin-inline:-.05em}
+html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu:not(.psr) .cv .fs{font-size:12.5px!important}
+html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu:not(.psr) .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fx125,0px))}
+html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs .fdf{font-size:11px;height:11px;text-indent:calc(var(--fy,.0125em) - .05em - 1px + var(--fxg,0px))}
+html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs small{text-indent:calc(var(--fz,0) * 11px - 1px + var(--fxk,0px))}
+html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs small .fpj{font-size:11px!important;font-weight:400}
+@media(min-width:450px){
+  html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr){grid-template-columns:minmax(0,1fr) 48px 48px minmax(0,1fr)!important}
+  html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs{font-size:17px!important}
+  html.retro :is(.pane-mu,.pane-po) .cr.lu:not(.psr) .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fx17,0px))}
+  html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu:not(.psr) .cv .fs{font-size:14px!important}
+  html.retro :is(.pane-mu,.pane-po) .fs6 .cr.lu:not(.psr) .cv .fs .fsv{text-indent:calc(var(--fx,-.004em) - .05em - 1px + var(--fx14,0px))}
+}
 
 /* --- chips (rule 11): T0 (no shadow, tracking 0); ink centred across by --ix from theme.js (item 4: CSS cannot see the glyphs);
    down by a cap-trimmed line and a padding worked out from the glyphs' own heights (Martian Mono, em x .875):
