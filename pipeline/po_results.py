@@ -7,7 +7,7 @@
 #                      nothing written, any existing file left alone. Never fatal: any error = one `WARNING po results`
 #                      line on stderr, exit 0, the previous file kept. Deterministic (no timestamp): an unchanged state
 #                      writes identical bytes; temp file + rename.
-# Format: {bracket, losers, w: {week: {rid: [mid, pts, starters, bench]}}, m: {pid: [pos, name]}}, player entry
+# Format: {bracket, losers, w: {week: {rid: [mid, pts, starters, bench]}}, m: {pid: [pos, name]}} (mid may be None for bye/non-matchup rosters), player entry
 # `pid|team|proj|pts|opp` (opp `@X` on the road). Readers: po_build.py (ACT, FINAL), finals.py (FINP).
 import json,os,subprocess,sys
 P=os.path.dirname(os.path.abspath(__file__))+'/'
@@ -16,15 +16,14 @@ def build(bracket,losers,mus,weeks,PO,HM,A8,M8,PL,strict=True,warn=None):
     M8 = pull8.json META, PL = players map (pid -> {full_name, position}). Weeks in the order given."""
     POA={'bracket':bracket,'losers':losers,'w':{},'m':{}}
     for w in weeks:
-        home=set(PO['HOME'][str(w)]);pw=PO['PO'][str(w)];POA['w'][str(w)]={}
+        home=set(PO['HOME'][str(w)]);sch={t:o for h,a,*_ in (PO.get('SCH') or {}).get(str(w),[]) for t,o in ((h,a),(a,h))};pw=PO['PO'][str(w)];POA['w'][str(w)]={}
         def ent(pid,pp):
             if not pid or pid=='0':return '0||0|0|'
             pj,opp,tm=(pw.get(pid) or [0,None,None])
-            tm=tm or (M8.get(pid) or [None,None,None])[2] or (A8.get(pid) or [None,''])[1] or ''
+            tm=tm or (M8.get(pid) or [None,None,None])[2] or (A8.get(pid) or [None,''])[1] or '';opp=opp or sch.get(tm)
             o='' if not opp else (opp if tm in home else '@'+opp)
             return f"{pid}|{tm}|{pj}|{pp}|{o}"
         for m in mus(w):
-            if m['matchup_id'] is None:continue
             pp=m.get('players_points') or {};st=[(x or '0') for x in (m['starters'] or [])];st_r=[x for x in st if x!='0']
             if strict:assert abs(sum(pp.get(x,0) for x in st_r)-m['points'])<0.02,(w,m['roster_id'])
             elif abs(sum(pp.get(x,0) for x in st_r)-m['points'])>=0.02 and warn:
