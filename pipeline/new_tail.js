@@ -16,6 +16,7 @@ const tied=(v,i)=>V.filter(d=>Math.abs(d[i]-v)<1e-9).length>1;
 const SIM=typeof SO!=='undefined';
 // SIM-1b: a final season's facts in the sim's places (rebuild.py FINP from finals.py): {team:[place, round]}; none = plain removal
 const FIN=!SIM&&typeof FINP!=='undefined'?FINP:null,SEED=!SIM&&!FIN&&typeof SEEDP!=='undefined'?SEEDP:null,ordS=n=>n+(n%100>=10&&n%100<=20?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th')),PRK={Champion:4,'Runner-up':3,'Semi-final':2,'Wild card':1,Missed:0};
+const CPO=!!((FIN||SEED)&&H.slice(0,typeof PO!=='undefined'?PO:6).some(t=>((FIN||SEED)[t]||[])[1]==='Missed'));
 // the Playoffs column's "Missed" in the muted text colour (a final-season rule only, so current-season pages keep their CSS byte for byte)
 if(FIN){const st=document.createElement('style');st.textContent='.dtt td.dmi:not(#z){color:var(--text-dim)!important}';document.head.appendChild(st)}
 const tone=r=>r==1?'gold':r<=3?'g':r>=10?'b last':r>=8?'b':'';
@@ -210,14 +211,15 @@ function draw(med){
     const tri=p=>`<svg class="tri" viewBox="0 0 8 7" aria-hidden="true"><path d="${p}"/></svg>`;
     const mv=dl>0?`<span class="mv up">${tri('M4 0L8 7H0Z')}${dl}</span>`:dl<0?`<span class="mv dn">${tri('M0 0H8L4 7Z')}${-dl}</span>`:`<span class="mv eq">–</span>`;
     const r=WK[t].map(g=>g[2]>g[3]?'W':'L'),lastR=r[r.length-1];let n=0;for(let k=r.length-1;k>=0&&r[k]===lastR;k--)n++;
-    const tc=i<2?'tier-bye':i<6?'tier-po':'tier-out';
-    const th=i===0?['tier-bye']:i===2?['tier-po','bye','Bye line','Top 2 bye']:i===6?['tier-out','po','Playoff line','Top 6 in']:null;
+    const miss=CPO&&((FIN||SEED)[t]||[])[1]==='Missed';
+    const tc=CPO?(miss?'tier-out':'tier-po'):(i<2?'tier-bye':i<6?'tier-po':'tier-out');
+    const th=CPO?(i===0?['tier-po']:null):(i===0?['tier-bye']:i===2?['tier-po','bye','Bye line','Top 2 bye']:i===6?['tier-out','po','Playoff line','Top 6 in']:null);
     // a cutoff line (YILM-site style: label, rule, count) under the last seed of a tier; no tier banners
     const tierHtml=th?`${i?`</section><div class="pline pl-${th[1]}" role="separator" aria-label="${th[2]}: ${th[3]}"><b>${th[2]}</b><i></i><span>${th[3]}</span></div>`:''}<section class="tcard ${th[0]}">`:'';
     const op=OPEN.has(t);
     const strip=WK[t].map(g=>{const won=g[2]>g[3];return `<div class="gm"><div class="h"><span>Wk ${g[0]}</span><span class="res ${won?'w':'l'}"><span class="ct">${won?'W':'L'}</span></span></div><div class="sc">${g[2].toFixed(2)}${chip(g[4])}</div><div class="vs">vs ${esc(fn(g[1]))}</div><div class="os">${g[3].toFixed(2)}${chip(g[5])}</div></div>`}).join('')
       +FUT[t].map(g=>`<div class="gm fut"><div class="h"><span>Wk ${g[0]}</span></div><div class="up">Upcoming</div><div class="vs">vs ${esc(fn(g[1]))}</div></div>`).join('');
-    return tierHtml+`<div class="r ${tc}${i>=6?' out':''}${op?' open':''}" data-t="${esc(t)}" tabindex="0" role="button" aria-expanded="${op}">
+    return tierHtml+`<div class="r ${tc}${(CPO?miss:i>=6)?' out':''}${op?' open':''}" data-t="${esc(t)}" tabindex="0" role="button" aria-expanded="${op}">
       <div class="rk"><span class="rkn">${typeof RNI!=='undefined'&&RNI[i+1]?`<img class="rni ${i<2?'p':i<6?'g':'w'}" src="${RNI[i+1]}" alt="${i+1}" aria-label="Rank ${i+1}">`:i+1}</span>${typeof AVR!=='undefined'&&AVR[t]?`<i class="av rav av-${AVR[t]}" aria-hidden="true"></i>`:'<i class="rav nl"></i>'}</div>
       <div class="nm"><span class="tn">${esc(t)} ${mv}</span>${(()=>{const sg=sgTag(t),fb=typeof FAAB!=='undefined'&&FAAB[t]!=null?`<label for="tab-wr" class="fab" title="FAAB left: $${FAAB[t]} of $${FAABB} (opens The Wire)"><b>$${FAAB[t]}</b><small>FAAB</small></label>`:'';return fb&&sg?`<span class="fbl">${fb}${sg}</span>`:fb+sg})()}</div>
       <div class="sb s-pf"><div class="stx"><em class="lb">PF</em><span class="pf">${d[3].toFixed(2)}</span>${chip(d[4])} <i class="pw"><span class="pws">· </span><b class="pwv">${d[5].toFixed(2)}</b>/wk <b class="psd" title="Weekly spread: standard deviation of the team's weekly scores">±${SDV(t).toFixed(0)}</b></i></div>${seg(d[4])}</div>
@@ -243,7 +245,7 @@ function dtab(med){
   const pc=x=>x<=0?'0%':x>=100?'100%':x<1?'<1%':x>99?'>99%':Math.round(x)+'%';
   const so=t=>typeof SO!=='undefined'&&SO[t]?SO[t]:null;
   const av=t=>typeof AVR!=='undefined'&&AVR[t]?`<i class="av dav av-${AVR[t]}" aria-hidden="true"></i>`:'';
-  const tier=i=>i<BY?'bye':i<PN?'po':'out';
+  const tier=(i,t)=>CPO?(((FIN||SEED)[t]||[])[1]==='Missed'?'out':'po'):(i<BY?'bye':i<PN?'po':'out');
   const rows=o.map((t,i)=>{const d=T[t],[w,l]=wl(t),r=WK[t].map(g=>g[2]>g[3]?'W':'L'),lr=r[r.length-1];let n=0;for(let k=r.length-1;k>=0&&r[k]===lr;k--)n++;
     return {t,i,w,l,hw:d[0],hl:d[1],mw:d[2],pf:d[3],pfr:d[4],pw:d[5],sd:sd(t),pa:d[6],par:d[7],paw:d[8],apw:d[10],apl:d[11],apr:rankOf(d[10],10,false),xw:d[10]/Math.max(1,d[10]+d[11])*G,lk:d[12],ef:EF[t][0],st:lr+n,l5:WK[t].slice(-5).map(g=>g[2]>g[3]),s:so(t)}});
   const cols=[['seed','',r=>r.i],['team','Team',r=>r.t],['wl','W-L',r=>r.w-r.l/100],['st','Strk',null],['l5','Last 5',null],['pf','PF',r=>r.pf],['pw','Per wk ±',r=>r.pw],
@@ -254,9 +256,9 @@ function dtab(med){
   const tcls={bye:'Bye · seeds 1–'+BY,po:'Playoffs · seeds '+(BY+1)+'–'+PN,out:'Chasing · seeds '+(PN+1)+'–'+N};
   let h='<table class="dtt"><thead>'+(SIM?'<tr class="dtg">'+cols.slice(0,-4).map(()=>'<th></th>').join('')+'<th colspan="4" class="dsim"><span>20k simulations</span></th></tr>':'')+'<tr>'+cols.map(c=>`<th data-k="${c[0]}"${c[2]?' class="srt'+(c[0]===key?' on':'')+(c[0]==='seed'?' rst'+(key!=='seed'?' act':''):'')+'"':''}${c[0]==='seed'?' title="Reset to standings order"':''}>${c[0]==='seed'?'<svg class="rsi" viewBox="0 0 16 16" aria-label="Reset sort"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.6 1.9v3.4H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>':c[1]}</th>`).join('')+'</tr></thead><tbody>',lt='';
   for(const r of sorted){
-    if(key==='seed'&&tier(r.i)!==lt){const pv=lt;lt=tier(r.i);if(pv){const pl=pv==='bye'?['bye','Bye line','Top '+BY+' bye']:['po','Playoff line','Top '+PN+' in'];h+=`<tr class="dtl"><td colspan="${cols.length}"><div class="pline pl-${pl[0]}" role="separator"><b>${pl[1]}</b><i></i><span>${pl[2]}</span></div></td></tr>`}}
+    if(key==='seed'&&!CPO&&tier(r.i,r.t)!==lt){const pv=lt;lt=tier(r.i,r.t);if(pv){const pl=pv==='bye'?['bye','Bye line','Top '+BY+' bye']:['po','Playoff line','Top '+PN+' in'];h+=`<tr class="dtl"><td colspan="${cols.length}"><div class="pline pl-${pl[0]}" role="separator"><b>${pl[1]}</b><i></i><span>${pl[2]}</span></div></td></tr>`}}
     const k_=(h.match(/class="dtr /g)||[]).length;
-    h+=`<tr class="dtr ${tier(r.i)}${k_%2?'':' dra'}" data-t="${esc(r.t)}"><td class="dsd">${typeof RNI!=='undefined'&&RNI[r.i+1]?`<img class="rni dri" src="${RNI[r.i+1]}" alt="${r.i+1}" aria-label="Rank ${r.i+1}">`:r.i+1}</td><td class="dtm"><span>${av(r.t)}${(sg=>sg?`<span class="dtn">${esc(r.t)}${sg}</span>`:esc(r.t))(sgTag(r.t,1))}</span></td>`+
+    h+=`<tr class="dtr ${tier(r.i,r.t)}${k_%2?'':' dra'}" data-t="${esc(r.t)}"><td class="dsd">${typeof RNI!=='undefined'&&RNI[r.i+1]?`<img class="rni dri" src="${RNI[r.i+1]}" alt="${r.i+1}" aria-label="Rank ${r.i+1}">`:r.i+1}</td><td class="dtm"><span>${av(r.t)}${(sg=>sg?`<span class="dtn">${esc(r.t)}${sg}</span>`:esc(r.t))(sgTag(r.t,1))}</span></td>`+
        `<td class="dwl"><b>${r.w}-${r.l}</b>${med?`<small class="wlb" title="H2H ${r.hw}-${r.hl} · Top-${N/2} ${r.mw}-${G-r.mw}">${r.hw}-${r.hl} · ${r.mw}-${G-r.mw}</small>`:''}</td><td><i class="dsk ${r.st[0]==='W'?'w':'l'}">${r.st}</i></td><td><span class="dl5">${r.l5.map(x=>`<i class="${x?'w':'l'}"></i>`).join('')}</span></td>`+
        `<td>${r.pf.toFixed(2)}${chip(r.pfr)}</td><td><b>${r.pw.toFixed(2)}</b><small>±${r.sd.toFixed(0)}</small></td><td>${r.pa.toFixed(2)}${chip(r.par)}</td><td><b>${r.paw.toFixed(2)}</b></td>`+
        `<td>${r.apw}-${r.apl}${chip(r.apr)}</td><td><b>${r.xw.toFixed(2)}</b></td><td class="${r.lk>=0.05?'up':r.lk<=-0.05?'dn':''}">${(r.lk>=0?'+':'−')+Math.abs(r.lk).toFixed(2)}</td><td>${r.ef.toFixed(0)}%</td>`+
