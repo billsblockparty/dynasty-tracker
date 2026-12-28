@@ -841,9 +841,9 @@ html.retro .pane-sx .sxm .sxr>span.ewd:not(#_){background:var(--peri);opacity:1}
    five fills; best and worst carry a black 2px inner ring (Classic: gold / red 1.5px) */
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm:is(.r1,.r2):not(#_){background:var(--win)!important;color:var(--black)!important}
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm.r3:not(#_){background:var(--win-2)!important;color:var(--black)!important}
-html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm.r8:not(#_){background:var(--loss-2)!important;color:var(--black)!important}
-html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm:is(.r9,.r10):not(#_){background:var(--loss)!important;color:var(--black)!important}
-html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm:is(.r1,.r10):not(#_){box-shadow:inset 0 0 0 2px var(--black)}
+html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm.hm-b3:not(#_){background:var(--loss-2)!important;color:var(--black)!important}
+html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm:is(.hm-b2,.hm-last):not(#_){background:var(--loss)!important;color:var(--black)!important}
+html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm:is(.r1,.hm-last):not(#_){box-shadow:inset 0 0 0 2px var(--black)}
 /* bye exposure: 0 = the well, 1 = the well with a yellow ring and digit, 2 = solid yellow, 3 or more = solid orange (black ink) */
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.bx.b0:not(#_){color:var(--peri-lt)!important}
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.bx.b1:not(#_){background:var(--blue-3)!important;color:var(--yellow)!important;box-shadow:inset 0 0 0 1px var(--yellow)}
@@ -1041,10 +1041,11 @@ html.retro :is(.pane-sx,.thx2) :is(.bop em,.bnt em).gold:not(#_){background:var(
 @media(max-width:430px){html.retro .pane-sx .gml.gm2 .gmv{padding-left:5px;padding-right:5px}}
 /* matrix cells: the digit run centred by its glyph ink (the cell is a centring grid: a shrink-to-fit line moves by half its indent) */
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span:is(.mx,.hm,.bx){text-indent:calc(var(--ix,0em) - var(--is,0px) + var(--iw,0px));letter-spacing:0!important}
-html.retro :is(.pane-sx,.thx2) .sxm .sxr>span:is(.mx,.hm,.bx):not(.up,.dn,.dg,.r1,.r2,.r3,.r8,.r9,.r10,.b2,.b3){--is:1px}   /* light ink: + its 1px shadow */
+html.retro :is(.pane-sx,.thx2) .sxm .sxr>span:is(.mx,.hm,.bx):not(.up,.dn,.dg,.r1,.r2,.r3,.hm-b3,.hm-b2,.hm-last,.b2,.b3){--is:1px}   /* light ink: + its 1px shadow */
 /* dropped-points cards: whole-pixel columns, so the centred rank chip does not start on a fraction of a pixel (its digit and its
    tile were snapped apart by 1 device pixel in WebKit) */
 html.retro .thx2 .tqdp{grid-template-columns:repeat(6,round(down,calc((100% - 30px)/6),1px))}
+html.retro .thx2 .tqdp:not(:has(>div:nth-child(5))){grid-template-columns:repeat(4,round(down,calc((100% - 18px)/4),1px))}
 /* Trades, side headers at 480px and under: Classic ellipsises a name that does not fit (by design); Martian Mono also cut "Cheating
    is Trying" and "Bill's Block Party" on a 360P screen and "Reverse Apache Master" on a 402P screen, which Classic shows whole.
    Tracking -.09em there (the Drafts board's remedy): the names Classic shows whole are whole again */

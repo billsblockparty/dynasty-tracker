@@ -159,6 +159,7 @@ def trades():
         side={a:dict(pl=[],pk=[],faab=0),b:dict(pl=[],pk=[],faab=0)}
         for pid,to in (x['adds'] or {}).items():
             nm,pos,nfl=X['txp'][pid];wk=X['txw'][pid];pts=since(pid,x['ts'])
+            nfl='FA' if not nfl or nfl=='None' else nfl
             side[to]['pl'].append(dict(name=nm,pos=pos,nfl=nfl,pts=round(pts,2),pid=pid))
         for y,r,o,new,prev in x['picks']:
             side[new]['pk'].append(f'{y} {RD[r]} ({SHORT[RN[o]]})')

@@ -28,7 +28,7 @@ def main():
         for pid in (e['adds'] or {}):
             if pid in X['txp']:continue
             m=META.get(pid);a=A.get(pid)
-            X['txp'][pid]=[m[0] if m else (HM.get(pid,[None,pid])[1]),(m[1] if m else (a[0] if a else HM.get(pid,['?'])[0])),(m[2] if m else (a[1] if a else None))]
+            X['txp'][pid]=[m[0] if m else (HM.get(pid,[None,pid])[1]),(m[1] if m else (a[0] if a else HM.get(pid,['?'])[0])),((m[2] if m else (a[1] if a else None)) or 'FA')]
             X['txw'][pid]=[(v if v is not None else 0) for v in a[2][:G]] if a else [0]*G;np_+=1
     X['tx']=sorted(have.values(),key=lambda t:t['ts'])
     TP=json.load(open(P+'pull_m7.json',encoding='utf-8')).get('TP')

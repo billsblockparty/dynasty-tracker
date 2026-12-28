@@ -12,16 +12,17 @@ DONE=int(_r0.search(r'const G=(\d+);',open(P+'data_block.js',encoding='utf-8').r
 # Settled and final -> FINP (Finish / Playoffs); settled, not final, live page (Weeks 15-17) -> SEEDP (Seed / entry); past, not final -> bare.
 SIM_SETTLED=_dt_os.environ.get('DT_PAST')=='1' or DONE>=14 or _dt_os.environ.get('DT_SETTLED')=='1'  # DT_SETTLED=1: QA preview of the settled state (never set in CI)
 SEED_BYES=True  # seeded-state words (finals.seeds): True = Bye / Wild card / Missed (BBP), False = In / Missed (YILM); same value in th_build.py
-_GO="<b>Data</b>: the team's row from every league table: odds, "
-if SIM_SETTLED:  # Glossary, Team Hub: a settled season has no odds; its Data view leads with the final place and playoff round
+import sys as _sy0
+if P not in _sy0.path:_sy0.path.insert(0,P)
+import glossary as _glossary
+_PAST=_dt_os.environ.get('DT_PAST')=='1'
+_HAS_FINP=False
+if SIM_SETTLED:
     from finals import finals as _fin0  # SIM-2b: final -> place and round; seeded (regular season complete, live page) -> seed and entry
     _H0=json.loads(_r0.search(r'const H=(\[.*?\]);',open(P+'data_block.js',encoding='utf-8').read()).group(1))
-    _GW="final place and playoff round, " if _fin0(P,_H0) else "" if _dt_os.environ.get('DT_PAST')=='1' else ("final seed and playoff entry (bye, wild card or missed), " if SEED_BYES else "final seed and playoff entry (in or missed), ")
-    if h.count(_GO)==1:h=h.replace(_GO,"<b>Data</b>: the team's row from every league table: "+_GW)
-    else:print('WARNING glossary: Team Hub Data line not found, odds wording kept',file=__import__('sys').stderr)  # never fatal
-    _OK=_r0.search(r'\n *<div><b>Odds</b> each remaining game.*?</div>(?=\n)',h)  # SIM-2b: Stats glossary, the Odds section is not there
-    if _OK:h=h[:_OK.start()]+h[_OK.end():]
-    else:print('WARNING glossary: Stats Odds paragraph not found',file=__import__('sys').stderr)  # never fatal
+    _HAS_FINP=bool(_fin0(P,_H0))
+for _gk,_gv in _glossary.glossaries(P,sim_settled=SIM_SETTLED,seed_byes=SEED_BYES,finp=_HAS_FINP,past=_PAST,done=DONE).items():
+    h=h.replace(_gk,_gv,1)
 BYES={5,6,7,8,9,10,11,13,14}  # 2026 NFL weeks with teams on bye (NFL.com schedule release)
 import re as _re
 _WK=json.loads(_re.search(r'const WK=(\{.*?\});\n',open(P+'data_block.js',encoding='utf-8').read()).group(1))
@@ -106,11 +107,7 @@ _PL=_dt_os.path.exists(P+'pull_top.json')
 if _PL:
     sp0.run(['python3',P+'pl_build.py'],check=True,stdout=sp0.DEVNULL)
     _GL='<div class="glw"><span>Glossary</span><div class="pseg glc" role="group" aria-label="Glossary"><label for="gl-h">Hide</label><label for="gl-s">Show</label></div></div>'
-    _KEY=('<div class="key"><div><b>Players</b> every NFL player, rostered or not, ranked at his position by season points (half-PPR, league scoring) '
-          'or by points per game. Per game needs at least 3 games played. <b>Tile</b> = position rank for the chosen sort. '
-          '<b>GP</b> games played, (bye week), then the fantasy team that rosters him or Free agent.</div>'
-          '<div><b>Stat line</b> season totals. PA yards-TD-INT, RU carries-yards-TD, REC catches-yards-TD; K FG made/attempted, LNG longest FG, XP made/attempted; '
-          'DEF SK sacks, TO takeaways (interceptions + fumble recoveries), TD defensive and return touchdowns, PA points allowed per game.</div></div>')
+    _KEY=_glossary.players_key(P,past=_PAST)
     h=h.replace('<input type="radio" name="tab" id="tab-po" class="lr tabr">','<input type="radio" name="tab" id="tab-po" class="lr tabr"><input type="radio" name="tab" id="tab-pl" class="lr tabr">',1)
     h=h.replace('<label for="tab-po" class="tpo">Playoffs</label>','<label for="tab-po" class="tpo">Playoffs</label><label for="tab-pl" class="tpo">Players</label>',1)
     h=h.replace('  <div class="pane pane-po">','  <div class="pane pane-pl">\n  '+open(P+'pl_section.html',encoding='utf-8').read()+'\n  '+_GL+'\n  '+_KEY+'\n  </div>\n  <div class="pane pane-po">',1)
