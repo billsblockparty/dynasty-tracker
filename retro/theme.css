@@ -2330,3 +2330,26 @@ html.retro .tnav::after{content:"";position:absolute;inset:0;z-index:3;pointer-e
 html.retro .tnav nav.tabs label{background:var(--blue);border:1px solid var(--black);box-shadow:var(--sh-hard)}
 html.retro :is(.pane-po>.pox,.pane-bt>.btx,.pane-pl>.plx,.pane-wr>.wrx,.pane-df>.dfs,.pane-pt>.ptx,.pane-th>.thx2){margin-top:30px}
 html.retro .pane-ro>.rox:not(#_){margin-top:28px}
+
+/* WM-1: Matchups week selector (Option A) */
+html.retro .mux .posh .mlive{color:var(--peri-lt)}
+html.retro .mux .posh .mlive.on{color:var(--yellow)}
+html.retro .mux .posh .mlive.on::before{background:var(--yellow)}
+html.retro .mux .posh .wctl{--wstep-dis-bg:var(--blue-2);--wstep-dis-fg:color-mix(in srgb,var(--white) 45%,var(--blue-2))}
+html.retro .mux .posh .wctl .wstep{background:var(--blue-3);border:1px solid var(--black);border-radius:4px;box-shadow:var(--sh-hard);color:var(--yellow)}
+html.retro .mux .posh .wctl .wstep:disabled{pointer-events:none;background:var(--wstep-dis-bg);color:var(--wstep-dis-fg);box-shadow:none;cursor:default}
+html.retro .mux .posh .wctl .wdd summary{min-width:90px}
+html.retro .mux .posh .wctl .wdd summary .sv{letter-spacing:-.05em}
+html.retro .mux .posh .wctl .wdd .ddm{padding:6px;background:var(--blue-2) var(--gcg);border:2px solid var(--black)!important;box-shadow:inset 0 0 0 1px var(--peri),5px 5px 0 0 var(--black)!important}
+html.retro .mux .posh .wctl .wdd .ddm .wgrp{color:var(--yellow)}
+html.retro .mux .posh .wctl .wdd .ddm .wgrp::after{background:var(--peri)}
+html.retro .mux .posh .wctl .wdd .ddm .wgrp.wgrp-reg{border-top:2px solid var(--black)!important}
+html.retro .mux .posh .wctl .wdd .ddm label{border-radius:2px}
+html.retro .mux .posh .wctl .wdd .ddm label.wkn{background:var(--blue);color:var(--white);box-shadow:inset 0 0 0 1px var(--yellow)}
+html.retro .mux .posh .wctl .wdd .ddm label.wkn i{color:var(--yellow)!important}
+html.retro .mux .posh .wctl .wdd .ddm label.wkf{background:var(--blue-2);color:var(--white);box-shadow:inset 0 0 0 1px var(--blue)}
+html.retro .mux .posh .wctl .wdd .ddm label.wkf i{color:var(--peri-lt)}
+html.retro .mux .posh .wctl .wdd .ddm label.wkp{background:var(--blue-3);color:var(--peri-lt)}
+html.retro .mux .posh .wctl .wdd .ddm label.wkp i{color:var(--peri)}
+
+
