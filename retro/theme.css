@@ -2319,3 +2319,14 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
 @media(min-width:1320px){
   html.retro .pane-sx .lbc.sxnav:not(:has(>label:nth-child(16))){max-width:1320px}
 }
+
+/* NV-1: Retro sticky nav plate */
+html.retro .tnav{top:-1px;background-color:var(--blue-2);background-image:var(--grain);background-size:96px 96px;background-repeat:repeat;background-clip:padding-box;
+  border:2px solid var(--black)!important;border-radius:var(--r-panel);box-shadow:var(--sh-hard);
+  margin:6px 0 16px;padding:8px 10px}
+@media(min-width:1100px){html.retro .tnav{padding:10px 12px}}
+@media(max-width:380px){html.retro .tnav{padding:8px 6px}html.retro .tnav .tsub label{font-size:13.5px}}
+html.retro .tnav::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 8px 3px var(--glow)}
+html.retro .tnav nav.tabs label{background:var(--blue);border:1px solid var(--black);box-shadow:var(--sh-hard)}
+html.retro :is(.pane-po>.pox,.pane-bt>.btx,.pane-pl>.plx,.pane-wr>.wrx,.pane-df>.dfs,.pane-pt>.ptx,.pane-th>.thx2){margin-top:30px}
+html.retro .pane-ro>.rox:not(#_){margin-top:28px}
