@@ -73,7 +73,7 @@ if mode=='weekly':
     # PS-4d (2026-12-16): through the playoff weeks too (D0 = Sleeper's uncapped last complete week, at most 17: the player sheet's
     # game log); readers that cover the regular season only cap inside themselves (sx_data.tdrel, bets_build.metric)
     subprocess.run(['node',P+'pull.mjs','nfl',str(min(D0,17))],cwd=P)
-    sh('node',P+'pull.mjs','detail',f'1-{G()+1}')  # full stat lines for the Detailed view (all played weeks + current)
+    sh('node',P+'pull.mjs','detail',f'1-{max(G()+1,PW(G())[0],min(D0,17))}')  # full stat lines for the Detailed view (all played weeks + current playoff week, DX-1)
     # current NFL teams (trades/signings since the last completed-week pull) into the current week's files; never fatal
     if subprocess.run(['node',P+'pull.mjs','teams',str(G()+1),'full'],cwd=P).returncode==0:subprocess.run(['python3',P+'teams.py'],cwd=P)
     build()
@@ -87,10 +87,10 @@ elif mode=='live':
             if os.path.exists(P+f'wk{pw}.json'):W=pw
             else:print(f'WARNING run.py live: wk{pw}.json missing (no weekly run since Week {pw} began); live scores of week {W0} instead',file=sys.stderr)
     # NFL team changes since the last weekly run (players map read only when week W's projections differ); never fatal.
-    # Stays on week G+1 (teams.py applies only that week); the Detailed view too (PD-3: nothing in the bracket reads them)
+    # Stays on week G+1 (teams.py applies only that week); Detailed view tracks live week W (DX-1: Matchups playoff weeks 15-17)
     if subprocess.run(['node',P+'pull.mjs','teams',str(W0)],cwd=P).returncode==0:subprocess.run(['python3',P+'teams.py'],cwd=P)
     sh('node',P+'pull.mjs','live',str(W))
-    subprocess.run(['node',P+'pull.mjs','detail',str(W0)],cwd=P)  # Detailed view; never fatal
+    subprocess.run(['node',P+'pull.mjs','detail',str(W)],cwd=P)  # Detailed view (live week W, incl. playoffs); never fatal
     subprocess.run(['node',P+'pull.mjs','faab'],cwd=P)  # FAAB balances; never fatal
     # THE WIRE between weekly runs (waivers, injuries): re-pull when the last pull is over 2 hours old; never fatal
     import datetime as _dtw
