@@ -798,7 +798,7 @@ html.retro .pane-sx :is(.lbc,.odsw),html.retro .thx2 .tqwk{--chalk:var(--seg-on)
 html.retro .pane-sx .lbc label{background:var(--blue-3);color:var(--peri-lt);border-radius:4px}
 html.retro .pane-sx .odsw{background:var(--blue-3);border-radius:4px;box-shadow:none}
 html.retro .pane-sx .odsw label{border-radius:2px;color:var(--peri-lt)}
-html.retro .thx2 .tqsk{background:var(--blue-2)}
+html.retro .thx2 .tqsk{top:calc(var(--tnh,102.58px) - 1px);padding-top:1px;background:var(--blue-2)}
 html.retro .thx2 .tqwk{background:none}
 html.retro .thx2 .tqwk label{background:var(--blue-3);border-radius:4px;border-color:var(--black);color:var(--yellow)}   /* FR-4b: --blue-3 (the key recipe's fill; was --blue) */
 /* team picker: Rosters' recipe (pass 3). --blue cells on --blue-3 grid lines, selected = the badge with the white 2px inner ring,
@@ -917,7 +917,8 @@ html.retro .thx2 :is(.tline,.tdot):is(.p-qb,.p-rb,.p-wr,.p-te,.p-k,.p-def){strok
 html.retro .thx2 .tsel:not(.b1,.b2,.b3,.c1,.c2,.c3,.c5,.p-qb,.p-rb,.p-wr,.p-te,.p-k,.p-def){fill:var(--yellow)}
 html.retro .thx2 .tcur{stroke:var(--yellow)}
 html.retro .thx2 .tarea.pos{fill:var(--win);fill-opacity:.16} html.retro .thx2 .tarea.neg{fill:var(--loss);fill-opacity:.2}
-html.retro .thx2 .tqby{stroke:var(--peri)} html.retro .thx2 .tqbyt{fill:var(--peri-lt);opacity:1} html.retro .thx2 .tqpot{opacity:1}
+html.retro .thx2 .tqby{stroke:var(--yellow);opacity:.7} html.retro .thx2 .tqpo{stroke:var(--peri);opacity:.85}
+html.retro .thx2 .tlg3 .tlg-by i{background:repeating-linear-gradient(90deg,var(--yellow) 0 4px,transparent 4px 7px)!important} html.retro .thx2 .tlg3 .tlg-po i{background:repeating-linear-gradient(90deg,var(--peri) 0 4px,transparent 4px 7px)!important}
 html.retro .thx2 :is(.trm,.tro,.tlg3,.tchh) :is(b,span).b1{color:var(--peri-lt)} html.retro .thx2 :is(.tlg3,.tchh) .b1 i{background:var(--peri)}
 html.retro .thx2 :is(.trm,.tro,.tlg3,.tchh) :is(b,span).b2{color:var(--orange)} html.retro .thx2 :is(.tlg3,.tchh) .b2 i{background:var(--orange)}
 html.retro .thx2 :is(.trm,.tro,.tlg3,.tchh) :is(b,span).b3{color:var(--yellow)} html.retro .thx2 :is(.tlg3,.tchh) .b3 i{background:var(--yellow)}
@@ -2186,7 +2187,7 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
   html.retro .thx2 .tqsec-pf .sxt.tqcg+.sxt.tqcg,html.retro .thx2 .tqsec-pf .tqnone+.sxt.tqcg{margin-top:10px}
 
   /* --- Team Hub > Trends --- */
-  html.retro .thx2 .tqsk{display:grid;grid-template-columns:minmax(0,1fr) 436px;column-gap:16px;align-items:center;top:var(--tnh,102.58px);padding:10px 0 12px;margin-bottom:4px}
+  html.retro .thx2 .tqsk{display:grid;grid-template-columns:minmax(0,1fr) 436px;column-gap:16px;align-items:center;top:calc(var(--tnh,102.58px) - 1px);padding:11px 0 12px;margin-bottom:4px}
   html.retro .thx2 .tqwk{margin:0!important;--wkpt:0px;--wkpb:0px}
   html.retro .thx2 .trd{min-width:0;width:100%;box-sizing:border-box;background:none;border:0!important;padding:0;border-radius:0}
   html.retro .thx2 .trc{width:100%;box-sizing:border-box;margin:0}
