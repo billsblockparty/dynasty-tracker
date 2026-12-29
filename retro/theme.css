@@ -2353,4 +2353,18 @@ html.retro .mux .posh .wctl .wdd .ddm label.wkf i{color:var(--peri-lt)}
 html.retro .mux .posh .wctl .wdd .ddm label.wkp{background:var(--blue-3);color:var(--peri-lt)}
 html.retro .mux .posh .wctl .wdd .ddm label.wkp i{color:var(--peri)}
 
+/* NV-2: Level 3 Stats nav (< 1100px) */
+html.retro .pane-sx .sxpk{background:var(--blue-2) var(--gcg)}
+html.retro .pane-sx .sxpk::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 8px 3px var(--glow)}
+html.retro .pane-sx .sxpk-btn{background:var(--blue-3);border-radius:4px;color:var(--yellow)}
+html.retro .pane-sx .sxpk[open] .sxpk-btn{box-shadow:inset 0 0 0 1px var(--peri),var(--sh-hard)}
+html.retro .pane-sx .sxpk-n{color:var(--yellow)}
+html.retro .pane-sx .sxpk-t,html.retro .pane-sx .sxpk-cv{color:var(--peri-lt)}
+html.retro .pane-sx .sxpk-g{--chalk:var(--seg-on);--ink:var(--white);--sxg-on:var(--yellow);--sxg-on-line:var(--peri);background:var(--blue-2);border-radius:4px!important;box-shadow:inset 0 0 0 1px var(--peri),5px 5px 0 0 var(--black)!important}
+html.retro .pane-sx .sxg-h{color:var(--peri-lt)}
+html.retro .pane-sx .sxg-h::after{background:color-mix(in srgb,var(--peri) 45%,var(--blue-2))}
+html.retro .pane-sx .sxg-k{gap:9px}
+html.retro .pane-sx .sxg-k label{background:var(--blue-3);color:var(--peri-lt);border-radius:4px;height:36px;box-shadow:var(--sh-hard)!important;--it:-.05em;text-indent:calc(var(--ix,0em) + var(--it,-.05em) + var(--iw,0px))}
+
+
 
