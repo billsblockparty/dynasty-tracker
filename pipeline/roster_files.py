@@ -9,8 +9,29 @@ L=lambda f:json.load(open(P+f,encoding='utf-8'))
 INJ={'Questionable','Doubtful','Out','IR','PUP','Sus'}
 
 def rosters(RO,A,META,nm,pos,DONE,RID):
-    tot={p:round(sum(v for v in a[2][:DONE] if v is not None),2) for p,a in A.items()}
-    gp={p:a[3][:DONE].count('1') for p,a in A.items()};ap={p:a[0] for p,a in A.items()}
+    REG=14
+    _cur_s=_dt_os.environ.get('DT_SEASON')
+    if not _cur_s:
+        try:_cur_s=str((L('pull8a.json').get('state') or {}).get('league_season') or '2026')
+        except Exception:_cur_s='2026'
+    if P not in sys.path:sys.path.insert(0,P)
+    import nflx as _NX;_N=_NX.load(P+'nfl_wk.json.gz')
+    if DONE>=REG and _N['ok'] and _N['D']>DONE and (not _N.get('season') or str(_N['season'])==str(_cur_s)):
+        rk_d=min(_N['D'],17)
+        _root=P.split('/.season/')[0]+'/pipeline/' if '/.season/' in P else P
+        _SS=_NX.scoring(_root,_N.get('season'))
+        tot,gp,ap,ltm={},{},{},{}
+        for w in range(1,rk_d+1):
+            for q,l in _N['lines'].get(w,{}).items():
+                if not ((l.s.get('gp') or 0)>0):continue
+                tot[q]=round(tot.get(q,0.0)+_NX.fpts(l.s,_SS),2)
+                gp[q]=gp.get(q,0)+1
+                ap[q]=l.pos
+                if l.team:ltm[q]=l.team
+    else:
+        rk_d=DONE;ltm={}
+        tot={p:round(sum(v for v in a[2][:DONE] if v is not None),2) for p,a in A.items()}
+        gp={p:a[3][:DONE].count('1') for p,a in A.items()};ap={p:a[0] for p,a in A.items()}
     K={};PG={}
     pgv=lambda q:tot[q]/gp[q] if gp[q] else 0
     OLDR=L('rosters.json');keys={}
@@ -20,7 +41,8 @@ def rosters(RO,A,META,nm,pos,DONE,RID):
     for rid,r in RO.items():
         pl=[]
         for pid in r['pl']:
-            p_=pos(pid);pts=tot.get(pid,0.0);g=gp.get(pid,0)
+            p_=pos(pid);p_=p_ if p_ in ('QB','RB','WR','TE','K','DEF') else ap.get(pid,p_)
+            pts=tot.get(pid,0.0);g=gp.get(pid,0)
             same=[q for q in tot if ap[q]==p_]
             rk=1+sum(1 for q in same if tot[q]>pts+1e-9) if pid in tot else len(same)+1
             tie=int(sum(1 for q in same if abs(tot[q]-pts)<1e-9)>1) if pid in tot else 0
@@ -29,11 +51,11 @@ def rosters(RO,A,META,nm,pos,DONE,RID):
             if g:PG[pid]=[1+sum(1 for q in same if gp[q]>=3 and pgv(q)>pgv(pid)+1e-9) if g>=3 else None,g]  # per-game rank: 3+ games (pool and player alike), ties share; fewer = None (shown "–")
             else:PG[pid]=None
             tag='IR' if pid in (r['res'] or []) else 'TX' if pid in (r['taxi'] or []) else ''
-            tm=(META.get(pid) or [None,None,None])[2] or (A[pid][1] if pid in A else '')
+            tm=(META.get(pid) or [None,None,None])[2] or ltm.get(pid) or (A[pid][1] if pid in A else '')
             pl.append([pid,nm(pid),p_,tm,pts,ordn,g,tag])
         R[keys[rid]]=pl
     json.dump(R,open(P+'rosters.json','w'),ensure_ascii=False)
-    OK=L('ro_ranks.json');K['_bye']=OK['_bye']
+    OK=L('ro_ranks.json');K['_bye']=OK['_bye'];K['_wk']=rk_d
     json.dump(K,open(P+'ro_ranks.json','w'));json.dump(PG,open(P+'ro_pg.json','w'))
     return R
 

@@ -49,6 +49,12 @@ if mode=='weekly':
     # Bets tab (brief BT-1d, 2026-12-15): the players of bets.json's player-v-player bets in weeks 15 .. min(D0, the bets' last week)
     # -> bets_pts.json (committed by Save season data); only when bets.json exists; never fatal (one WARNING bets pull, file kept)
     if os.path.exists(P+'bets.json'):subprocess.run(['node',P+'bets_pull.mjs',str(D0)],cwd=P)
+    # new stats data (brief newstats-data 2026-11-17): NFL stat lines of completed weeks 1..D, schedule, matchup lists ->
+    # nfl_wk.json.gz (read by nflx.py; committed by Save season data). Weekly and midweek runs alike; never fatal.
+    # PS-4d (2026-12-16): through the playoff weeks too (D0 = Sleeper's uncapped last complete week, at most 17: the player sheet's
+    # game log); RK-1 (2026-12-29): refreshed before midweek.py so roster_files.rosters reads nfl_wk.json.gz for Weeks 1..min(D0, 17)
+    # once G == 14; readers that cover the regular season only cap inside themselves (sx_data.tdrel, bets_build.metric)
+    subprocess.run(['node',P+'pull.mjs','nfl',str(min(D0,17))],cwd=P)
     if D<=have and not force:  # mid-week rebuild (daily 8:30 AM ET run, a code push): keep the current week's live scores instead of resetting them
         # current rosters (adds, drops, trades, IR / taxi) into rosters.json and wk<G+1>.json, week G+1 projections (2026-11-12); never fatal
         # PD-3 (2026-12-04): in the playoffs (regular season complete) the current week is the bracket's PW (15 + the finished playoff
@@ -63,16 +69,11 @@ if mode=='weekly':
         if subprocess.run(['node',P+'pull.mjs','midweek',str(pw-1)],cwd=P).returncode==0:subprocess.run(['python3',P+'midweek.py',str(pw-1)],cwd=P)
         if subprocess.run(['node',P+'pull.mjs','live',str(pw)],cwd=P).returncode==0:subprocess.run(['python3',P+'score.py',P+'live.json','--no-build'],cwd=P)
     subprocess.run(['node',P+'pull.mjs','faab'],cwd=P)  # FAAB balances (never fatal)
-    subprocess.run(['node',P+'pull.mjs','wire',str(G())],cwd=P)  # THE WIRE (never fatal)
+    subprocess.run(['node',P+'pull.mjs','wire',str(max(G(),min(D0,17)))],cwd=P)  # THE WIRE (never fatal)
     # Paper Trail: Sleeper transactions, drafts and traded picks (MFL is frozen), then the normalised event list; never fatal
     if os.path.exists(P+'history/paper_pull.mjs') and subprocess.run(['node',P+'history/paper_pull.mjs'],cwd=P).returncode==0:subprocess.run(['python3',P+'history/paper_audit.py'],cwd=P,stdout=subprocess.DEVNULL)
     subprocess.run(['python3',P+'trades.py'],cwd=P)  # Compare / Stats > Trades: new league trades from the Paper Trail pull (never fatal)
-    subprocess.run(['node',P+'pull.mjs','top',str(G())],cwd=P)  # Players tab: top players by position (never fatal)
-    # new stats data (brief newstats-data 2026-11-17): NFL stat lines of completed weeks 1..D, schedule, matchup lists ->
-    # nfl_wk.json.gz (read by nflx.py; committed by Save season data). Weekly and midweek runs alike; never fatal.
-    # PS-4d (2026-12-16): through the playoff weeks too (D0 = Sleeper's uncapped last complete week, at most 17: the player sheet's
-    # game log); readers that cover the regular season only cap inside themselves (sx_data.tdrel, bets_build.metric)
-    subprocess.run(['node',P+'pull.mjs','nfl',str(min(D0,17))],cwd=P)
+    subprocess.run(['node',P+'pull.mjs','top',str(max(G(),min(D0,17)))],cwd=P)  # Players tab: top players by position (never fatal)
     sh('node',P+'pull.mjs','detail',f'1-{max(G()+1,PW(G())[0],min(D0,17))}')  # full stat lines for the Detailed view (all played weeks + current playoff week, DX-1)
     # current NFL teams (trades/signings since the last completed-week pull) into the current week's files; never fatal
     if subprocess.run(['node',P+'pull.mjs','teams',str(G()+1),'full'],cwd=P).returncode==0:subprocess.run(['python3',P+'teams.py'],cwd=P)
@@ -99,7 +100,7 @@ elif mode=='live':
         _old=not _pw or (_dtw.datetime.now(_dtw.timezone.utc)-_dtw.datetime.fromisoformat(_pw.replace('Z','+00:00'))).total_seconds()>7200
     except Exception:_old=True
     # live runs do not save data, so the committed pull stays old: limit re-pulls to the first 10 minutes of each hour
-    if _old and _dtw.datetime.now().minute<10:subprocess.run(['node',P+'pull.mjs','wire',str(G())],cwd=P)
+    if _old and _dtw.datetime.now().minute<10:subprocess.run(['node',P+'pull.mjs','wire',str(min(max(G(),W-1),17))],cwd=P)
     sh('python3',P+'score.py',P+'live.json')  # applies scores and runs rebuild/gen/build_static
     sh('python3',P+'build_site.py')
     subprocess.run(['python3',P+'history_pages.py'],cwd=P)  # MFL season archive pages; never fatal
