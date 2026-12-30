@@ -56,13 +56,13 @@
   "Sleeper 2026": {
    "waiver:complete": 113,
    "waiver:failed": 34,
-   "free_agent:complete": 410,
+   "free_agent:complete": 411,
    "trade:complete": 22,
    "commissioner:complete": 1,
    "draft:rookie": 40
   }
  },
- "events": 3220,
+ "events": 3221,
  "player_map": {
   "dynastyprocess": 460,
   "defense": 32
