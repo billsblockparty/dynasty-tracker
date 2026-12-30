@@ -817,11 +817,18 @@ html.retro .thx2 :is(#thx-0:checked~.tqpk label[for="thx-0"],#thx-1:checked~.tqp
 /* --- cards and wells. On a --blue-2 panel a raised card is --blue (Team Hub's hero, figure cards, chart cards; Stats' lineup-call
    cards), a well is --blue-3 (Classic: --ink as a fill, or a white film). Corners 4px (Classic 7 to 12px). --- */
 html.retro .thx2 :is(.tqhero,.tqk,.tqhr,.trc,.tqdp>div){background:var(--blue)}
-html.retro .thx2 :is(.tqhr,.tch,.trc,.tqdp>div),html.retro .pane-sx :is(.dcl2,.hx-card,.ewb){border-radius:4px!important}
+html.retro .thx2 :is(.tqhr,.tch,.trc,.tqdp>div),html.retro .pane-sx :is(.dcl2,.hx-card,.ewb,.ssb){border-radius:4px!important}
 html.retro .thx2 .tqdp>div{border-color:var(--black)}
-html.retro .thx2 .tqod>div,html.retro .pane-sx :is(.hx-card,.ewb){background:var(--blue-3);border-radius:4px}
-html.retro .pane-sx .ewb{box-shadow:inset 0 0 0 1px var(--peri)}
-html.retro .pane-sx .ewb.on{box-shadow:inset 0 0 0 1px var(--white)}
+html.retro .thx2 .tqod>div,html.retro .pane-sx :is(.hx-card,.ewb,.ssb){background:var(--blue-3);border-radius:4px}
+html.retro .pane-sx :is(.ewb,.ssb){box-shadow:inset 0 0 0 1px var(--peri)}
+html.retro .pane-sx :is(.ewb,.ssb).on{box-shadow:inset 0 0 0 1px var(--white)}
+html.retro .pane-sx .ssb .ssh,html.retro .pane-sx .ssb :is(.sso,.ss0,.ssr,.ssw small){color:var(--peri-lt)}
+html.retro .pane-sx .ssb :is(.ssa,.ss1){color:var(--white)}
+html.retro .pane-sx .ssb .ssd{text-shadow:none;letter-spacing:0!important;border-radius:2px;min-width:52px}
+html.retro .pane-sx .ssb.up .ssd{background:var(--win)!important;color:var(--black)!important}
+html.retro .pane-sx .ssb.dn .ssd{background:var(--loss)!important;color:var(--black)!important}
+html.retro .pane-sx .ssb.eq .ssd{background:var(--blue-2)!important;color:var(--white)!important;box-shadow:inset 0 0 0 1px var(--peri)}
+html.retro .pane-sx .ssb.own .ssd{background:var(--white)!important;color:var(--black)!important}
 html.retro .pane-sx .dcl2{background:var(--blue)}
 html.retro .pane-sx .dch2 :is(.dwk,.dsw){border-radius:2px}
 html.retro .pane-sx .txft{border-radius:4px}
@@ -837,6 +844,7 @@ html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.mx.dn:not(#_){background:var(--los
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.mx.dg:not(#_){background:var(--white)!important;color:var(--black)!important}
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.mx.on:not(#_){box-shadow:none;outline:2px solid var(--white);outline-offset:1px}
 html.retro .pane-sx .sxm .sxr>span.ewd:not(#_){background:var(--peri);opacity:1}
+html.retro .thx2 .tqsec-wk .sxr:last-child>span:last-child:empty{background:none!important;border:0!important;box-shadow:none!important}
 /* heat scale (Ranks, Team Hub weekly score rank): 1-2 --win, 3 --win-2, 4-7 the well, 8 --loss-2, 9-10 --loss; black ink on the
    five fills; best and worst carry a black 2px inner ring (Classic: gold / red 1.5px) */
 html.retro :is(.pane-sx,.thx2) .sxm .sxr>span.hm:is(.r1,.r2):not(#_){background:var(--win)!important;color:var(--black)!important}
@@ -2250,6 +2258,7 @@ html.retro .pane-po .psoptv .psot.psy :is(.inj,.pspos):not(#_){
   /* Per-subview grid placements */
   /* Schedules */
   html.retro .pane-sx .sxb-swp{grid-column:1 / -1;order:1}
+  html.retro .pane-sx .sxb-swp .ssb{max-width:560px;width:100%;margin-inline:auto;box-sizing:border-box}
   html.retro .pane-sx .sxb-swp .sxm{width:fit-content;max-width:100%;margin-inline:auto}
   html.retro .pane-sx .sxb-slk{order:2;align-self:start}
   html.retro .pane-sx .sxb-msp{order:3;align-self:start}
@@ -2366,5 +2375,81 @@ html.retro .pane-sx .sxg-h::after{background:color-mix(in srgb,var(--peri) 45%,v
 html.retro .pane-sx .sxg-k{gap:9px}
 html.retro .pane-sx .sxg-k label{background:var(--blue-3);color:var(--peri-lt);border-radius:4px;height:36px;box-shadow:var(--sh-hard)!important;--it:-.05em;text-indent:calc(var(--ix,0em) + var(--it,-.05em) + var(--iw,0px))}
 
+/* LP-1: Phone framing for Stats (.sxb) & Team Hub (.tqsec) (< 1100px, Retro) */
+@media(max-width:1099.98px){
+  /* Stats: strip outer .sxc panel & glow on multi-block sub-tabs, frame each .sxb / .trx / .sxb-rc */
+  html.retro .pane-sx :is(.sxp-sch,.sxp-ew,.sxp-lu,.sxp-prj,.sxp-mg,.sxp-pt,.sxp-st,.sxp-by,.sxp-hr,.sxp-rec,.sxp-trd)>.sxc{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;display:flex;flex-direction:column;gap:16px}
+  html.retro .pane-sx :is(.sxp-sch,.sxp-ew,.sxp-lu,.sxp-prj,.sxp-mg,.sxp-pt,.sxp-st,.sxp-by,.sxp-hr,.sxp-rec,.sxp-trd)>.sxc::after{display:none!important}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc){display:flex;flex-direction:column;min-width:0;background:var(--blue-2) var(--gcg);border:2px solid var(--black);border-radius:4px;box-shadow:var(--sh-hard);padding:0 12px 12px;overflow:clip;box-sizing:border-box}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc)>.sxh{margin:0 -12px 10px!important;padding:10px 12px;background:var(--blue-3) var(--gcg);border-bottom:2px solid var(--black);gap:3px}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc)>.sxh b{font-size:16px!important;letter-spacing:.05em;color:var(--white)}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc)>.sxh span{font-size:11.5px;color:var(--peri-lt)}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc) .sxt>.sxr{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc) :is(.sxr,.gml,.ppl,.stb,.dcl2,.bnl):last-child{border-bottom:0;margin-bottom:0}
+  html.retro .pane-sx .sxb .dcl2,html.retro .pane-sx .sxb .hx-card{border:1px solid var(--black)!important;box-shadow:none!important}
+  html.retro .pane-sx .sxb .wl,html.retro .pane-sx .trgrid .txr em,html.retro .pane-sx .trgrid .txf small,html.retro .pane-sx .sxb .sxv small,html.retro .pane-sx .sxb .hx-grp{font-size:11px!important}
 
+  /* Header-only banners (Home / Road, Trades, Records) */
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd){display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:var(--blue-3) var(--gcg);border:2px solid var(--black);border-radius:4px;box-shadow:var(--sh-hard);box-sizing:border-box}
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd)>.sxh{margin:0!important;padding:0;background:none;border:0;gap:3px}
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd)>.sxh b{font-size:18px!important;letter-spacing:.05em;color:var(--white)}
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd)>.sxh span{font-size:11.5px;color:var(--peri-lt)}
+  html.retro .pane-sx .sxb-hrhd .hx-lg{margin:0}
 
+  /* Trades & Records stacks + Prime time footnote */
+  html.retro .pane-sx .trgrid{display:flex;flex-direction:column;gap:14px}
+  html.retro .pane-sx .trgrid>.trx:not(#z){margin:0!important;background:var(--blue-2) var(--gcg)!important;border:2px solid var(--black)!important;border-radius:4px!important;box-shadow:var(--sh-hard)!important;overflow:clip;display:flex;flex-direction:column}
+  html.retro .pane-sx .trgrid>.trx .txh{background:var(--blue-3) var(--gcg);border-bottom:2px solid var(--black)}
+  html.retro .pane-sx .trgrid>.trx .txm>span{padding:0 .22em 0 0;margin:0 -.22em 0 0}
+  html.retro .pane-sx .trgrid>.trx .txx::after{width:1px;background:rgba(0,0,0,.55)}
+  html.retro .pane-sx .trgrid>.trx .txfo:not(#z){border-top-color:rgba(0,0,0,.55)!important}
+  html.retro .pane-sx .sxp-rec .rc2{display:flex;flex-direction:column;gap:16px}
+  html.retro .pane-sx .sxp-pt .odnote.nsn{margin:8px -12px 0;padding:10px 12px 0;border-top:0;box-shadow:inset 0 1px 0 var(--blue-3);color:var(--peri-lt);font-size:12px;line-height:1.4}
+
+  /* Team Hub > Data: frame each .tqsec section */
+  html.retro .thx2 .tqdv{display:flex;flex-direction:column;gap:14px}
+  html.retro .thx2 .tqhero,html.retro .thx2 .tqkg.tq-kpi{margin:0}
+  html.retro .thx2 .tqsec{display:flex;flex-direction:column;min-width:0;background:var(--blue-2) var(--gcg);border:2px solid var(--black);border-radius:4px;box-shadow:var(--sh-hard);padding:0 12px 12px;overflow:clip;box-sizing:border-box}
+  html.retro .thx2 .tqsec>.sxh.tqh{margin:0 -12px 10px;padding:10px 12px;background:var(--blue-3) var(--gcg);border-bottom:2px solid var(--black);gap:3px}
+  html.retro .thx2 .tqsec>.sxh.tqh b{font-size:16px;color:var(--white)}
+  html.retro .thx2 .tqsec>.sxh.tqh span{font-size:11.5px;color:var(--peri-lt)}
+  html.retro .thx2 .tqsec :is(.tqk,.tqhr,.tqdp>div){border-width:1px!important;box-shadow:none!important}
+  html.retro .thx2 .tqsec .sxt>.sxr{margin-inline:-12px;padding-inline:12px}
+  html.retro .thx2 .tqsec .tqpr:last-child,html.retro .thx2 .tqsec .sxt .sxr:last-child{border-bottom:0}
+  html.retro .thx2 .tqsec .tqkg:last-child{margin-bottom:0}
+  html.retro .thx2 .tqsec .tqnone{padding:6px 0 2px}
+  html.retro .thx2 .tqsec-pf .sxt.tqcg+.sxt.tqcg,html.retro .thx2 .tqsec-pf .tqnone+.sxt.tqcg{margin-top:10px}
+  html.retro .thx2 .tqew{column-gap:20px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)) center / 1px 100% no-repeat}
+  html.retro .thx2 .tqk .tqr+.tqkn{margin-left:5px}
+  html.retro .thx2 .tqcg .fma b{margin-right:4px}
+  html.retro .thx2 .tqstb .stt b{margin-right:4px}
+  html.retro .thx2 .tqstb .stt .tqr{margin-left:4px}
+  html.retro .thx2 .tqcg .wl,html.retro .thx2 .tqdp .ch.tqdr{font-size:11px!important}
+}
+@media(max-width:519.98px){
+  html.retro .pane-sx .trgrid>.trx .txg{padding:12px 12px 0}
+  html.retro .pane-sx .trgrid>.trx .txfo{margin:12px 12px 0}
+  html.retro .pane-sx .trgrid>.trx .txm{gap:6px}
+  html.retro .thx2 :is(.tqsec-wk,.tqsec-td) .tqgrid{margin-inline:-8px}
+  html.retro .thx2 :is(.tqsec-wk,.tqsec-td) .tqgrid .sxhd span{letter-spacing:-.08em!important}
+  html.retro .thx2 .tqsec-wk .tqgrid.sxm .sxr{grid-template-columns:38px repeat(var(--n),minmax(0,1fr)) 30px;column-gap:2px}
+  html.retro .thx2 .tqsec-td .tqgrid.bym .sxr{grid-template-columns:42px repeat(var(--n),minmax(0,1fr));column-gap:2px}
+}
+@media(max-width:430px){
+  html.retro .thx2 .tqew{column-gap:16px}
+}
+@media(min-width:760px) and (max-width:1099.98px){
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc){padding:0 16px 12px}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc)>.sxh{margin:0 -16px 10px!important;padding:10px 16px}
+  html.retro .pane-sx :is(.sxb:not(.sxb-hrhd,.sxb-trhd,.sxb-rhd),.rc2>.sxb-rc) .sxt>.sxr{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  html.retro .pane-sx :is(.sxb-hrhd,.sxb-trhd,.sxb-rhd){padding:10px 16px}
+  html.retro .pane-sx .sxb-hrhd{flex-direction:row;justify-content:space-between;align-items:center;gap:16px}
+  html.retro .pane-sx .sxb-hrhd>.sxh{flex:1;min-width:0}
+  html.retro .pane-sx .sxb-hrhd .hx-lg{flex:none}
+  html.retro .pane-sx .sxp-pt .odnote.nsn{margin:8px -16px 0;padding:10px 16px 0}
+  html.retro .thx2 .tqdv{gap:16px}
+  html.retro .thx2 .tqsec{padding:0 16px 14px}
+  html.retro .thx2 .tqsec>.sxh.tqh{margin:0 -16px 12px;padding:10px 16px}
+  html.retro .thx2 .tqsec .sxt>.sxr{margin-inline:-16px;padding-inline:16px}
+  html.retro .thx2 .tqew{column-gap:24px}
+}
