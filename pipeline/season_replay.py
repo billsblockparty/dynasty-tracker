@@ -120,13 +120,15 @@ for w in range(1,REG+1):
     node('live',w);py('score.py','live.json','--no-build')
     node('weekly',w);py('full_update.py',w)
     log('week',w,'ok')
-node('detail',f'1-{REG}');node('top',REG);node('playoffs');py('po_write.py')
+node('top',REG);node('playoffs');py('po_write.py')
 # ---------- playoff results (Weeks 15-17) in hist.json's week format: {week: {rid: [mid, pts, starters, bench], ...}}
 PO=J('pull_po.json');HM=J('hist.json')['m'];A8=J('pull_pts.json');M8=J('pull8.json')['META']
 # the one builder (po_results.py, brief PD-1 2026-12-04; run.py's weekly path uses it too); strict: the starter-sum check asserts
 sys.path.insert(0,WS);import po_results
 POA=po_results.build(C[f'{L}/winners_bracket'],C[f'{L}/losers_bracket'],lambda w:C[f'{L}/matchups/{w}'],(15,16,17),PO,HM,A8,M8,PL)
 W_('po_actual.json',POA)
+_det_end=max(REG,max((int(x) for x in (POA.get('w') or {})),default=0))
+node('detail',f'1-{_det_end}')
 log('replay done')
 # ---------- build the site (.season/<year>/site)
 if '--no-build' not in sys.argv:
