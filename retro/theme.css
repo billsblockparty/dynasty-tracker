@@ -2453,3 +2453,50 @@ html.retro .pane-sx .sxg-k label{background:var(--blue-3);color:var(--peri-lt);b
   html.retro .thx2 .tqsec .sxt>.sxr{margin-inline:-16px;padding-inline:16px}
   html.retro .thx2 .tqew{column-gap:24px}
 }
+
+/* ================= TG-1: Recessed Squared Slider Toggles — Retro Visual Overrides =================
+   Shared layout, equal-split grids, tight-width rules, and sliding-thumb mechanics live in
+   pipeline/readability.css + pipeline/new_tail.js. Strictly excludes .tnav .lbc.tsub and .psrz. */
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]),.tg,.msw){
+  background:color-mix(in srgb,var(--blue-3) 62%,var(--black))!important;
+  border:1px solid var(--black)!important;
+  border-radius:4px!important;
+  padding:3px!important;gap:2px!important;
+  box-shadow:inset 0 1px 0 0 rgba(0,0,0,.75),inset 1px 0 0 0 rgba(0,0,0,.45)!important;
+}
+/* Standings 2px-rim switches keep 4px rail padding for even breathing room all around */
+html.retro :is(.pane-st .tg,.pane-st .dens .pseg){padding:4px!important}
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]),.tg,.msw)>:is(label,button){border-radius:2px!important}
+html.retro .tg button{color:var(--peri-lt);text-shadow:1px 1px 0 var(--shk)}
+html.retro .msa:checked~.msw label[for$="a"],html.retro .msb:checked~.msw label[for$="b"]{color:var(--white)!important;text-shadow:1px 1px 0 var(--black)}
+/* Preserve Martian Mono optical centering (--ix) across .pseg, .msw, AND Standings .tg / .dens / .glc */
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]) label,.msw label,.tg button){
+  text-indent:calc(var(--ix,0em) - .05em - 1px + var(--iw,0px));
+}
+/* Sliding thumb (::before); symmetric 0 1px vertical shadow balances 1px top inset inside rail */
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]),.tg,.msw)::before{
+  background:var(--badge);
+  border-radius:2px;
+  box-shadow:inset 0 0 0 1.5px var(--white),0 1px 0 0 rgba(0,0,0,.65);
+}
+html.retro :is(.pane-st .tg,.pane-st .dens .pseg)::before{
+  box-shadow:inset 0 0 0 2px var(--white),0 1px 0 0 rgba(0,0,0,.65);
+}
+/* When JS thumb is ready, suppress per-label/button active background & box-shadow so only ::before paints the cap */
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]),.msw).tg-rdy{--chalk:transparent;--ink:var(--white)}
+html.retro .tg.tg-rdy button[aria-pressed="true"],
+html.retro .pane-st .tg.tg-rdy #bs[aria-pressed="true"],
+html.retro #dn-lean:checked~.dens .pseg.tg-rdy label[for="dn-lean"],
+html.retro #dn-full:checked~.dens .pseg.tg-rdy label[for="dn-full"]{
+  background:transparent!important;box-shadow:none!important;color:var(--white)!important;text-shadow:1px 1px 0 var(--black);
+}
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]),.msw).tg-rdy>:is(label,button){
+  background:transparent;box-shadow:none!important;
+}
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]),.msw) label{text-shadow:1px 1px 0 var(--shk)}
+html.retro .tg button[aria-pressed="true"]{text-shadow:1px 1px 0 var(--black)}
+/* Non-ready CSS fallback matches new 1.5px / 2px thumb rim */
+html.retro :is(.pseg:not(.psrz):not([aria-hidden="true"]),.msw):not(.tg-rdy):not(.pane-st *){
+  --seg-on:linear-gradient(to bottom,#4d5ff5,#2040fa) 1.5px 1.5px/calc(100% - 3px) calc(100% - 3px) no-repeat,var(--white);
+}
+
