@@ -65,7 +65,7 @@ html.retro:root{
   --chart-nfl-bye:var(--peri);
   --proj-fill:rgba(255,255,255,.06);
   --sched-cell:rgba(255,255,255,.06);
-  --opt-bg:#155161;--opt-bd:#72e6ec;
+  --opt-bg:#203585;--opt-bd:var(--peri-lt);
 }
 
 /* ================= PART 2: type ================= */
@@ -1757,8 +1757,8 @@ html.retro .thx2 .tqwk{--wkk:25px;--wkgx:8px;--wkh:32px;--wkpt:8px;--wkpr:0px;--
    Zero edits to .cr.lu:not(.psr) (Matchups / Playoffs lineups / Compare). */
 html.retro .pane-po .psk .dd-s summary .ddk:empty{display:none}
 html.retro .pane-po .psk .dd-s summary{padding-left:12px}
-/* Override Classic's .pskey,.psblk token scope so Retro uses Deep Broadcast Teal (#155161 / #72e6ec) */
-html.retro .pane-po :is(.pskey,.psblk){--opt-bg:#155161;--opt-bd:#72e6ec}
+/* Override Classic's .pskey,.psblk token scope so Retro uses Vibrant Broadcast Royal + Crisp 1px --peri-lt Rim (#203585 / var(--peri-lt)) */
+html.retro .pane-po :is(.pskey,.psblk){--opt-bg:#203585;--opt-bd:var(--peri-lt)}
 /* Unboxed legend bar on --blue .pox plate (all text pairs >= 4.80:1) */
 html.retro .pane-po .pskey{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;
   margin:8px 0 10px!important;padding:2px!important;background:none!important;border:0!important;
@@ -1771,9 +1771,9 @@ html.retro .pane-po .pskey .ch:not(#_){width:20px!important;min-width:0!importan
   font-size:11px!important;font-weight:700;background:rgba(0,0,0,.45)!important;box-shadow:none!important;border-radius:2px!important;text-shadow:none!important}
 html.retro .pane-po .pskey .ch.g:not(#_){color:var(--win)!important}
 html.retro .pane-po .pskey .ch.b:not(#_){color:var(--loss)!important}
-/* Miniature optimal-tile legend swatch (18x13px): Deep Broadcast Teal matching optimal tiles */
+/* Miniature optimal-tile legend swatch (18x13px): Vibrant Broadcast Royal gradient + 1px --peri-lt rim matching optimal tiles */
 html.retro .pane-po .pskey .pssw{display:inline-block;width:18px;height:13px;box-sizing:border-box;flex:none;
-  background:var(--opt-bg)!important;border:1px solid var(--black)!important;border-radius:2px;box-shadow:inset 0 0 0 1px var(--opt-bd),var(--sh-1)!important;margin:0 1px 1px 0}
+  background:linear-gradient(to bottom,#2943a3,#172766)!important;border:1px solid var(--black)!important;border-radius:2px;box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1)!important;margin:0 1px 1px 0}
 html.retro .pane-po .pskey .pskw{color:var(--peri-lt);white-space:nowrap}
 html.retro .pane-po .pskey .pskw b{color:var(--white);font-family:var(--display);font-weight:700;margin-right:4px}
 /* Framed Starters & Bench cards (.psblk) on dark --blue-3 recessed tray */
@@ -1834,8 +1834,8 @@ html.retro .pane-po .psblk>.cr.lu.psr>.psg.psg-bye{align-items:center!important}
 html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg:not(.psy){background:var(--blue-2) var(--gcg)!important;
   border:1px solid var(--black)!important;box-shadow:var(--sh-1)!important;padding:6px 6px!important}
 html.retro .pane-po .psblk>.cr.lu.psr:not(.psh):nth-child(odd)>.psg:not(.psy){background:var(--blue) var(--gcg)!important}
-/* Optimal Starter highlight: Deep Broadcast Teal (--opt-bg + grain) with 1px --opt-bd inner rim */
-html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psopt:not(.psy){background:var(--opt-bg) var(--gcg)!important;box-shadow:inset 0 0 0 1px var(--opt-bd),var(--sh-1)!important}
+/* Optimal Starter highlight: Vibrant Broadcast Royal gradient (#2943a3 -> #172766) + grain with 1px --peri-lt inner rim */
+html.retro .pane-po .psblk>.cr.lu.psr:not(.psh)>.psg.psopt:not(.psy){background:var(--gcg),linear-gradient(to bottom,#2943a3,#172766)!important;box-shadow:inset 0 0 0 1px var(--peri-lt),var(--sh-1)!important}
 /* Row 1: matchup (optically centered vs / at + wider opponent logo) */
 html.retro .pane-po .psg .psm{display:flex;align-items:center;justify-content:flex-start;gap:4px;width:100%;min-width:0}
 html.retro .pane-po .psg .psm>small{margin:0!important;padding:0!important;display:flex;align-items:center;line-height:1;font-size:12px!important}
@@ -1855,7 +1855,7 @@ html.retro .pane-po .psg .psv .psk2:not(#_){width:22px!important;min-width:0!imp
 html.retro .pane-po .psg .psv .psk2.g:not(#_){color:var(--win)!important}
 html.retro .pane-po .psg .psv .psk2.b:not(#_){color:var(--loss)!important}
 html.retro .pane-po .psg .psv .psk2:not(.g):not(.b):not(#_){color:var(--peri-lt)!important}
-html.retro .pane-po .psg.psopt:not(.psy) .psv .psk2:not(#_){background:var(--blue-3)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55)!important}
+html.retro .pane-po .psg.psopt:not(.psy) .psv .psk2:not(#_){background:var(--blue-3)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.65)!important}
 html.retro .pane-po .psg b.psa{font-family:var(--display);font-weight:700;font-size:12.5px!important;height:auto!important;line-height:1!important;
   font-variant-numeric:tabular-nums;white-space:nowrap}
 html.retro .pane-po .psg b.psa.pos{color:var(--win)}
@@ -2511,3 +2511,38 @@ html.retro .pane-lb .lbc label{height:33px;box-sizing:border-box}
 html.retro .pane-lb .lbc.lbc-p label:not(#_){padding-left:0!important;padding-right:0!important;text-indent:calc(var(--ix,0em) + var(--it,-.05em) + var(--iw,0px))}
 html.retro .pane-lb .lbc.lbc-t label:not(#_){--kp:8px}
 
+/* RC-1: Clickable Game Lineups — Game Box-Score Sheet (Retro) */
+html.retro .pane-sx .gml[data-gl]:hover,
+html.retro .thx2 .tqcg .sxr[data-gl]:hover{background-color:var(--blue);box-shadow:inset 3px 0 0 var(--yellow)}
+html.retro .thx2 .tqk[data-gl]:hover{background-color:var(--blue-3);box-shadow:inset 3px 0 0 var(--yellow)!important}
+html.retro .pane-sx .gml[data-gl]::after,
+html.retro .thx2 .tqcg .sxr[data-gl]::after,
+html.retro .thx2 .tqk[data-gl]::after{color:var(--peri-lt)}
+html.retro .pts.gls{background:var(--blue-2) var(--gcg)}
+html.retro .pts.gls .ptsh,html.retro .pts.gls .gl-swc{background:var(--blue-2) var(--gcg)}
+html.retro .pts.gls .ptsm{color:var(--peri-lt)}
+html.retro .pts.gls .gl-sw{background:color-mix(in srgb,var(--blue-3) 62%,var(--black));border:2px solid var(--black);border-radius:4px;padding:3px;gap:3px;box-shadow:inset 0 1px 0 0 rgba(0,0,0,.75),inset 1px 0 0 0 rgba(0,0,0,.45),var(--sh-hard)}
+html.retro .pts.gls .gl-tab:not(#_){background:transparent!important;border:0!important;border-radius:3px;color:var(--peri-lt)!important;box-shadow:none!important;text-shadow:1px 1px 0 var(--shk)}
+html.retro .pts.gls .gl-tab[aria-selected="true"]:not(#_){background:var(--seg-on)!important;border:0!important;border-radius:3px;box-shadow:none!important;color:var(--white)!important;text-shadow:1px 1px 0 var(--black)}
+html.retro .pts.gls .gl-tab:focus-visible{outline-color:var(--yellow)}
+html.retro .pts.gls .gl-th{background:var(--blue-3) var(--gcg);border-color:var(--black);border-radius:4px}
+html.retro .pts.gls .gl-thn{color:var(--white)}
+html.retro .pts.gls .gl-ths{color:var(--white)}
+html.retro .pts.gls .wl{border-radius:2px;text-shadow:none;letter-spacing:0!important;text-indent:calc(var(--ix,0em) + var(--iw,0px))}
+html.retro .pts.gls .wl.w{background:var(--win);color:var(--black)}
+html.retro .pts.gls .wl.l{background:var(--loss);color:var(--black)}
+html.retro .pts.gls .wl.t{background:var(--blue-3);color:var(--peri-lt);box-shadow:inset 0 0 0 1px var(--peri)}
+html.retro .pts.gls .gl-col>.plp.gl-p{background:var(--blue-2);border-radius:4px}
+html.retro .pts.gls .gl-p>.plh{background:var(--blue-3) var(--gcg)}
+html.retro .pts.gls .gl-p>.plh>b,html.retro .pts.gls .gl-p>.plh>.gl-tot{color:var(--white)}
+html.retro .pts.gls .gl-r{background:var(--blue-2) var(--gcg);box-shadow:inset 0 1px 0 var(--blue-3)}
+html.retro .pts.gls .gl-r:nth-child(odd){background-color:var(--blue)}
+html.retro .pts.gls .gl-r:first-child{box-shadow:none}
+html.retro .pts.gls .gl-r .pz{background:var(--pc,var(--peri-lt));text-shadow:none}
+html.retro .pts.gls .gl-ep{border-radius:2px;background:var(--blue-3);color:var(--peri-lt);text-shadow:none}
+html.retro .pts.gls .gl-pn{color:var(--white)}
+html.retro .pts.gls .gl-pn.emp{color:var(--peri-lt)}
+html.retro .pts.gls .gl-flx{color:var(--peri-lt)}
+html.retro .pts.gls .gl-pt{color:var(--white)}
+html.retro .pts.gls .gl-pt.z{color:var(--peri-lt)}
+html.retro .pts.gls .gl-pt.ng{color:var(--white)}
