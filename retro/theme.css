@@ -2546,3 +2546,75 @@ html.retro .pts.gls .gl-flx{color:var(--peri-lt)}
 html.retro .pts.gls .gl-pt{color:var(--white)}
 html.retro .pts.gls .gl-pt.z{color:var(--peri-lt)}
 html.retro .pts.gls .gl-pt.ng{color:var(--white)}
+
+/* FR-5: Compare .csr/.cpk2/.ctg, Leaderboards framing, Points band frame, Playoffs Colors (Retro) */
+html.retro{--gcrw:58px;--gcrk:104px;--gcrt:60px}
+/* Part A — Compare .csr / .cpk2 / .ctg single-row 36px strips + framed bodies */
+html.retro .cmx :is(.cs-sh,.cs-dy,.cs-tr) .msh:is(:has(+.mcmp>:is(.csr,.cpk2)),:has(+.mcmp.ctrs)){display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;box-sizing:border-box;margin:calc(16px + var(--gcsn,0px)) 0 0!important;padding:0 16px 2px!important;border:2px solid var(--black)!important;border-bottom:0!important;border-radius:4px 4px 0 0;background:var(--blue-3) var(--gcg);box-shadow:inset 0 -2px 0 0 var(--black),2px 2px 0 0 var(--black);font:700 16px/1 var(--display)!important;letter-spacing:-.05em;text-transform:uppercase;color:var(--white)!important;position:relative;z-index:0}
+html.retro .cmx :is(.cs-sh,.cs-dy,.cs-tr) .msh:is(:has(+.mcmp>:is(.csr,.cpk2)),:has(+.mcmp.ctrs))>small{font:600 11px/1 var(--display)!important;letter-spacing:-.05em!important;text-transform:uppercase;color:var(--peri-lt)!important;white-space:nowrap;margin:0!important;text-align:right}
+html.retro .cmx .msh+.mcmp:is(:has(>:is(.csr,.cpk2)),.ctrs){margin:0!important;border:2px solid var(--black);border-top:0;border-radius:0 0 4px 4px;overflow:clip;box-shadow:2px 2px 0 0 var(--black);position:relative;z-index:0}
+/* A1. Schedule › Week by week (.csr) */
+html.retro .cmx .mcmp>.mcr.csr{grid-template-columns:calc((100% - var(--gcrw) - 16px)/2 + var(--gcrs,0px)) minmax(0,var(--gcrw)) minmax(0,1fr);column-gap:8px;padding:0 16px;border-bottom:0!important;min-height:44px;height:auto;align-items:stretch;box-sizing:border-box;background:var(--blue-2) var(--gcg);box-shadow:inset 0 1px 0 0 var(--blue-3)}
+html.retro .cmx .mcmp>.mcr.csr:nth-child(odd){background-color:var(--blue)}
+html.retro .cmx .mcmp>.mcr.csr:first-child{box-shadow:none}
+html.retro .cmx .mcmp>.mcr.csr>span{padding:7px 0;align-items:center;min-width:0;gap:5px}
+html.retro .cmx .mcmp>.mcr.csr>span b{color:var(--white)}
+html.retro .cmx .mcmp>.mcr.csr>em:not(#_){align-self:stretch;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0 8px;padding-left:calc(8px + var(--eml,0px));white-space:nowrap;background:var(--blue-3) var(--gcg);color:var(--peri-lt);box-shadow:inset 2px 0 0 0 var(--black),inset -2px 0 0 0 var(--black)}
+html.retro .cmx .csr .mby{background:var(--blue-3);color:var(--peri-lt);box-shadow:inset 0 0 0 1px var(--peri);border-radius:2px;text-shadow:none;padding:4.65px 6px}
+/* A2. Dynasty › Rookie picks (.cpk2 + summary rows) */
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr{grid-template-columns:calc((100% - var(--gcrk) - 16px)/2 + var(--gcrs,0px)) minmax(0,var(--gcrk)) minmax(0,1fr);column-gap:8px;padding:0 16px;border-bottom:0!important;box-sizing:border-box;background:var(--blue-2) var(--gcg);box-shadow:inset 0 1px 0 0 var(--blue-3)}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr:nth-child(odd){background-color:var(--blue)}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr:first-child{box-shadow:none}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr.cpk2{min-height:40px;height:auto;align-items:stretch}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr.cpk2>span{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:4px 2px;padding:8px 0;min-width:0}
+html.retro .cmx .cpk2 .pk{margin:0!important;width:17px;height:17px;font-size:11px;line-height:1;border-radius:2px}
+html.retro .cmx .pk:not(.via):not(.faab){background:var(--blue-3);color:var(--white);box-shadow:inset 0 0 0 1px var(--black)}
+html.retro .cmx .pk.via{background:var(--peri);color:var(--black);box-shadow:inset 0 0 0 1px var(--black)}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr>em:not(#_){align-self:stretch;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0 10px;padding-left:calc(10px + var(--eml,0px));white-space:nowrap;background:var(--blue-3) var(--gcg);color:var(--peri-lt);box-shadow:inset 2px 0 0 0 var(--black),inset -2px 0 0 0 var(--black)}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr:not(.cpk2){height:var(--gcrh);align-items:center}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr.cpk2+.mcr:not(.cpk2){box-shadow:inset 0 2px 0 0 var(--black)}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr:not(.cpk2)>span{translate:var(--fx,0px) var(--gcfy)}
+html.retro .cmx .mcmp:has(>.cpk2)>.mcr:not(.cpk2)>em:not(#_){padding:var(--gclt) 10px var(--gclb);padding-left:calc(10px + var(--eml,0px))}
+/* A3. Trades › Trades with each other (.mcmp.ctrs) */
+html.retro .cmx .mcmp.ctrs{background:var(--blue-2) var(--gcg)}
+html.retro .cmx .mcmp.ctrs>.mprev{margin:0;padding:14px 16px;text-align:center;color:var(--peri-lt);font-size:13px}
+html.retro .cmx .mcmp.ctrs>.ctr{padding:0;border:0!important;background:var(--blue) var(--gcg)}
+html.retro .cmx .mcmp.ctrs>.ctr:nth-child(even){background-color:var(--blue-2)}
+html.retro .cmx .mcmp.ctrs>.ctr+.ctr{border-top:2px solid var(--black)!important}
+html.retro .cmx .mcmp.ctrs>.ctr>.mcr.ctg{grid-template-columns:calc((100% - var(--gcrt) - 16px)/2 + var(--gcrs,0px)) minmax(0,var(--gcrt)) minmax(0,1fr);column-gap:8px;padding:0 16px!important;border:0!important;align-items:stretch!important;background:none}
+html.retro .cmx .mcmp.ctrs>.ctr>.mcr.ctg>div{padding:10px 0;display:flex;flex-direction:column;gap:6px;min-width:0;justify-content:center}
+html.retro .cmx .mcmp.ctrs>.ctr>.mcr.ctg>em:not(#_){align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:8px 6px;padding-left:calc(6px + var(--eml,0px));line-height:1.25;text-align:center;white-space:nowrap;background:var(--blue-3) var(--gcg);color:var(--peri-lt);box-shadow:inset 2px 0 0 0 var(--black),inset -2px 0 0 0 var(--black)}
+html.retro .cmx .mcmp.ctrs>.ctr>.mcr.ctg>:first-child{--tfd:row;--ta:left}
+html.retro .cmx .mcmp.ctrs>.ctr>.mcr.ctg>:last-child{--tfd:row-reverse;--ta:right}
+html.retro .cmx .ctg .ti{display:flex;flex-direction:var(--tfd,row);align-items:center;gap:6px;width:100%;color:var(--white)}
+html.retro .cmx .ctg .ti>:is(.pp.sm,.pk){width:26px;min-width:26px;flex:none;box-sizing:border-box;justify-content:center;margin:0!important;border-radius:2px}
+html.retro .cmx .ctg .ti>span:not(.tin){flex:1 1 auto;min-width:0;text-align:var(--ta,left);text-wrap:pretty}
+html.retro .cmx .ctg .ti .tin{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:var(--ta,left)}
+html.retro .cmx .ctg .ti .tin>span{min-width:0;color:var(--white);text-wrap:pretty}
+html.retro .cmx .ctg .ti .tin>b{flex:none;font-size:11.5px;font-weight:700;color:var(--peri-lt);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:560px){
+  html.retro .cmx .ctg .ti .tin{flex-direction:var(--tfd,row);align-items:baseline;justify-content:space-between;gap:8px}
+  html.retro .cmx .ctg .ti .tin>b{font-size:12.5px;color:var(--white)}
+}
+html.retro .cmx .ctg .ti.none{justify-content:center;text-align:center;color:var(--peri-lt)}
+html.retro .cmx .pk.faab{background:var(--win);color:var(--black);box-shadow:none}
+/* Part B — Leaderboards .pane-lb .lbt framing (strictly scoped to .pane-lb; Playoffs .pfpp untouched) */
+html.retro .pane-lb .lbx{padding-bottom:12px}
+html.retro .pane-lb .lbt{border:2px solid var(--black);border-radius:4px;overflow:clip;box-shadow:var(--sh-hard);background:var(--blue-2) var(--gcg);margin-top:2px;position:relative;z-index:0}
+html.retro .pane-lb .lbt>.lbd{display:flex;flex-direction:column;gap:3px;margin:0;padding:10px 16px;background:var(--blue-3) var(--gcg);box-shadow:inset 0 -2px 0 0 var(--black)}
+html.retro .pane-lb .lbt>.lbd>b{font:700 16px/1.1 var(--display);letter-spacing:-.05em;text-transform:uppercase;color:var(--white)}
+html.retro .pane-lb .lbt>.lbd>span{font:500 12px/1.3 var(--body);color:var(--peri-lt);text-wrap:pretty}
+html.retro .pane-lb .lbt>.lbr{padding:9px 16px;border-top:0!important;background:var(--blue-2) var(--gcg);box-shadow:inset 0 1px 0 0 var(--blue-3)}
+html.retro .pane-lb .lbt>.lbd+.lbr{box-shadow:none}
+html.retro .pane-lb .lbt>.lbr:nth-child(odd of .lbr){background-color:var(--blue)}
+html.retro .pane-lb .lbt>.lbr :is(.lbn,.lbv){color:var(--white)}
+/* Part C — Points band .mcr.ltot own frame + pinned opaque top & side curtain */
+html.retro .mcr.ltot.lsb,html.retro .lus-o .mcr.ltot:not(.lsb){border:2px solid var(--black)!important;border-radius:var(--r-panel)!important;background:var(--blue-3) var(--gcg)!important;box-shadow:var(--sh-hard)!important;padding-top:10px;padding-bottom:10px;transition:none}
+html.retro .mcr.ltot.lsb.stk,html.retro .lus-o .mcr.ltot:not(.lsb).stk{border:2px solid var(--black)!important;padding-top:4px!important;padding-bottom:4px!important;box-shadow:inset 0 0 0 1px var(--peri),var(--sh-hard)!important}
+html.retro :is(.mcr.ltot.lsb.stk,.lus-o .mcr.ltot:not(.lsb).stk)::before{content:"";position:absolute;left:var(--ltml,-2px);right:var(--ltmr,-4px);bottom:calc(100% + 2px);height:18px;background:var(--blue) var(--gcg);pointer-events:none}
+@media (max-width:1099.98px){html.retro .pane-mu :is(.mcr.ltot.lsb.stk,.lus-o .mcr.ltot:not(.lsb).stk){--ltml:-10.5px;--ltmr:-10.5px;box-shadow:inset 0 0 0 1px var(--peri),var(--sh-hard),-10.5px -2px 0 0 var(--blue),10.5px -2px 0 0 var(--blue),-10.5px 0 0 0 var(--blue),10.5px 0 0 0 var(--blue)!important}}
+/* Part D — Playoffs controls Colors: Team darkened NFL tile fills */
+html.retro #bcl-t:checked~.bkx .pq[class*=" t-"],html.retro #pcl-t:checked~.ppx .pq[class*=" t-"],html.retro #pcl-t:checked~.ppn .pq[class*=" t-"]{background:color-mix(in srgb,var(--pc) 75%,#000)}
+html.retro #bcl-t:checked~.bkx .pq:is(.t-CIN,.t-DEN,.t-NO,.t-PIT),html.retro #pcl-t:checked~.ppx .pq:is(.t-CIN,.t-DEN,.t-NO,.t-PIT),html.retro #pcl-t:checked~.ppn .pq:is(.t-CIN,.t-DEN,.t-NO,.t-PIT){background:var(--pc)}
+
+

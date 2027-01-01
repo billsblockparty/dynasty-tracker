@@ -239,7 +239,7 @@
    row of one height draws the same number of device pixels. Runs on load, fonts ready, resize, change, panebuilt, after Classic's fitters (two frames). */
 (function(){
   var K=.875;
-  var SEL='.mcard .mus>:is(b,.mrec,.hsc),.mcard>.mch>span,.msch>.msh>span,.mcard>.mcmp>.mcr:not(.mss):not(.xgtm)>span,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg)))>.mcr>span';
+  var SEL='.mcard .mus>:is(b,.mrec,.hsc),.mcard>.mch>span,.msch>.msh>span,.mcard>.mcmp>.mcr:not(.mss):not(.xgtm)>span,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg)))>.mcr>span,.cmx .mcmp:has(>.cpk2)>.mcr:not(.cpk2)>span';
   function wt(cs){var w=+cs.fontWeight;return w>=650?700:w>=550?600:w>=450?500:400}
   function br(t,w,last){var B=window.__gcB,C=window.__gcC;if(!B||!C||!t)return 0;var i=C.indexOf(last?t.charAt(t.length-1):t.charAt(0)),g=B[w];return i<0||!g?0:g[2*i+(last?1:0)]*K/1000}
   function mk(){var m=document.createElement('i');m.style.cssText='display:inline-block;width:0;height:0;padding:0;margin:0;border:0;vertical-align:baseline';return m}
@@ -252,7 +252,7 @@
       W.push([e,right?(br(t,w,1)*fs+ls):-br(t,w,0)*fs])});
     W.forEach(function(x){x[0].style.setProperty('--fx',x[1].toFixed(3)+'px')});
     // (FR-2g) rail labels: --eml = right bearing of the last glyph + trailing tracking - left bearing of the first (the text box is centred, its ink is not)
-    var EM=[].filter.call(document.querySelectorAll('.mcard>.mcmp>.mcr>em,.cmx .mcmp>.mcr>em'),function(e){return e.offsetParent&&!e.querySelector('.hrt')}).map(function(e){
+    var EM=[].filter.call(document.querySelectorAll('.mcard>.mcmp>.mcr>em,.cmx .mcmp>.mcr>em,.cmx .mcmp .mcr.ctg>em'),function(e){return e.offsetParent&&!e.querySelector('.hrt,br')}).map(function(e){
       var cs=getComputedStyle(e),t=(e.textContent||'').replace(/\s+/g,' ').trim().toUpperCase(),fs=parseFloat(cs.fontSize)||0,ls=parseFloat(cs.letterSpacing)||0,w=wt(cs);
       return [e,t?(br(t,w,1)*fs+ls-br(t,w,0)*fs):0]});
     EM.forEach(function(x){x[0].style.setProperty('--eml',x[1].toFixed(3)+'px')});
@@ -268,9 +268,9 @@
        phase; in document order, one read and one write each (a caption row's padding moves everything under it) */
     A.forEach(function(a){var y=a[2].getBoundingClientRect().top+scrollY;a[0].style.setProperty(a[1],(Math.ceil(y-1e-3)-y).toFixed(4)+'px')});
     // the rail's 2px rules on whole device pixels: --gcrs shifts the first column so the rail's left edge lands on the grid (the rail width is a whole px)
-    var dp=window.devicePixelRatio||1,RL=[].filter.call(document.querySelectorAll('.mcard>.mcmp,.cmx .mcmp'),function(l){return l.offsetParent&&l.querySelector(':scope>.mcr>em')});
+    var dp=window.devicePixelRatio||1,RL=[].filter.call(document.querySelectorAll('.mcard>.mcmp,.cmx .mcmp'),function(l){return l.offsetParent&&l.querySelector(':scope>.mcr>em,:scope>.ctr>.mcr.ctg>em')});
     RL.forEach(function(l){l.style.setProperty('--gcrs','0px')});
-    var RS=RL.map(function(l){var x=l.querySelector(':scope>.mcr>em').getBoundingClientRect().left*dp;return (Math.round(x)-x)/dp});
+    var RS=RL.map(function(l){var x=l.querySelector(':scope>.mcr>em,:scope>.ctr>.mcr.ctg>em').getBoundingClientRect().left*dp;return (Math.round(x)-x)/dp});
     RL.forEach(function(l,i){l.style.setProperty('--gcrs',RS[i].toFixed(4)+'px')});
     var V=[].filter.call(document.querySelectorAll('.mcard .mvs>.mv2'),function(v){return v.offsetParent});
     V.forEach(function(v){v.style.removeProperty('--fvs')});
