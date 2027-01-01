@@ -1609,7 +1609,9 @@ html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr{gr
   box-sizing:border-box;background:var(--blue-2) var(--gcg);box-shadow:inset 0 1px 0 0 var(--blue-3)}
 html.retro .cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg)))>.mcr{grid-template-columns:calc((100% - var(--gcrp))/2 + var(--gcrs,0px)) minmax(0,var(--gcrp)) minmax(0,1fr)}
 html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr:not(.mss):not(.xgtm){height:var(--gcrh)}
-html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr.mss{height:calc(var(--gcrh) + 12px)}
+html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr.mss{height:auto;min-height:calc(var(--gcrh) + 12px)}
+html.retro .mcard>.mcmp>.mcr.mss>span{padding-top:8px;padding-bottom:8px}
+html.retro:not(#_) .mcard>.mcmp>.mcr.mss .msp+.msp{border-top:1px solid var(--blue-3)!important;padding-top:7px}
 html.retro :is(.mcard>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr.xgtm{height:72px}
 html.retro :is(.mcard:not(.mstd)>.mcmp,.cmx .mcmp:not(:has(>:is(.cpk2,.csr,.ctg))))>.mcr:nth-child(odd),html.retro .mcard.mstd>.mcmp>.mcr:nth-child(odd of :not(.msim)){background-color:var(--blue)}
 html.retro :is(.mcard:not(.mstd)>.mcmp,.cmx .mcmp)>.mcr:first-child,html.retro .mcard.mstd>.mcmp>.mcr:not(.msim):nth-child(1 of :not(.msim)){box-shadow:none;--gcfy:1px;--gclt:.667px;--gclb:0px;--gcty:.167px}
@@ -1643,6 +1645,8 @@ html.retro .mcard>.mft>.mprev+.mbys{margin:12px -16px 0;padding:12px 16px 0;bord
    tile 8px, last tile -> frame 12px at every name size the fitter picks */
 html.retro .mcard>.mft>.mbys .mbr>span:last-child{line-height:15px}
 html.retro .mcard>.mft>.mbys>.mbh{margin:0;font:600 11px/1 var(--display);letter-spacing:-.05em;text-transform:uppercase;color:var(--peri-lt);text-align:center;text-box:trim-both cap alphabetic}
+html.retro .mcard>.mft>.mbys .mbr:not(.none),html.retro .mcard>.mcmp>.mcr.mss .mbr{color:var(--white);font-variant-numeric:tabular-nums}
+html.retro .mcard>.mft>.mbys .mbr.none{line-height:15px}
 /* lineup controls: the Lineups head = the card strip (2px frame + 32px band + 2px rule); the switches on the Bets panel body (--blue-2 +
    grain) in one 2px black frame, flat (a block inside the Matchups / Playoffs panel), 12px / 16px padding, 8px between rows */
 html.retro .lus>.msh.lsh{height:36px;box-sizing:border-box;padding:0 16px 2px;align-items:center;border:2px solid var(--black)!important;border-bottom:0!important;
