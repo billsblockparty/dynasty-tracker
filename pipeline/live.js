@@ -1,9 +1,9 @@
 // In-page live scores for the Matchups tab (live site only; the download file has no script).
 // While the current week has games on, the page asks Sleeper directly (it allows any origin) and patches the
 // lineup rows in place: player points, final / live tile (pre-game projection small under the points), game status, stat line, each team's points total, its live
-// projection (the small figure under it) and the "Needs over proj" line, slate by slate (2026-11-13).
+// projection (the small figure under it), slate status (.slx, .slg .ss, .stc), slate and running totals (.slh, .slc, .slw) and the "Needs over proj" line, slate by slate (2026-11-13).
 // Polling: every 60 s while a game is in progress and the page is visible; every 10 min otherwise.
-// The site rebuild still recomputes everything else (slate status, slate and running totals, optimal lineups, odds).
+// The site rebuild still recomputes everything else (optimal lineups, odds).
 // On-demand tabs (2026-11-04): the current week's lineups are on the page only while Matchups is open on that week
 // (lazy.js builds it from its chunk and drops it after leaving). Polling runs while they are on the page; each time the
 // week is built again the last scores are put back at once, and a fresh poll follows if they are over 55 s old.
@@ -35,13 +35,28 @@
     var x=+el.dataset.x||0,pid=el.dataset.p,cn=el.previousElementSibling;
     while(cn&&!cn.classList.contains('cn'))cn=cn.previousElementSibling;
     var g=pid&&cn&&cn.querySelector('.gp[data-t]'),t=g?g.dataset.t:null,s=t&&st[t],j=+el.dataset.j;
-    if(!pid)return [x,false,false];                              // no game this week: never finished, nothing left to play
-    if(s==='post')return [pp[pid]||0,true,false];
-    if(s==='in')return [(pp[pid]||0)+j*(lf[t]!==undefined?lf[t]:0.5),false,true];
-    if(s==='pre')return [j,false,true];
-    var fs=el.querySelector('.fs'),f=!!fs&&(fs.classList.contains('up')||fs.classList.contains('dn'));return [x,f,!f];   // finished = the cell's class (LV-1: the word FINAL is gone)
+    if(!pid)return [x,false,false,false,0];                            // no game this week: never finished, nothing left to play
+    if(s==='post')return [pp[pid]||0,true,false,false,pp[pid]||0];
+    if(s==='in')return [(pp[pid]||0)+j*(lf[t]!==undefined?lf[t]:0.5),false,true,true,pp[pid]||0];
+    if(s==='pre')return [j,false,true,false,0];
+    var fs=el.querySelector('.fs'),f=!!fs&&(fs.classList.contains('up')||fs.classList.contains('dn')),lv=!!fs&&fs.classList.contains('lv'),fsv=el.querySelector('.fsv'),av=fsv?parseFloat(fsv.textContent)||0:0;
+    return [x,f,!f,lv,(f||lv)?av:0];   // finished = the cell's class (LV-1: the word FINAL is gone)
   }
   function r2(x){var v=Math.round(Math.abs(x)*1e5),q=Math.floor(v/1000),r=v-q*1000;if(r>500||(r===500&&q%2))q++;return (x<0?-q:q)/100}   // two decimals: noise removed, nearest, exact ties to even (mu_build _r2)
+  function nz(t){return t.replace(/\d/g,'0')}
+  function fmtD(v){return (v>=0.005?'+':v<=-0.005?'\u2212':'\u00b1')+Math.abs(v).toFixed(2)}
+  function clsD(v){return v>=0.005?'up':v<=-0.005?'dn':'ev'}
+  function uqSort(arr){var o=[];arr.forEach(function(s){if(o.indexOf(s)<0)o.push(s)});return o.sort().join('\n')}
+  function syncDlt(sp,side,wD,cls,txt,lCh,rCh){
+    var el=sp.querySelector(':scope>.dlt');
+    if(!wD){if(el)el.remove();return}
+    if(!el){el=document.createElement('i');if(side===0)sp.insertBefore(el,sp.firstChild);else sp.appendChild(el)}
+    if(el.className!==cls)el.className=cls;
+    if(el.textContent!==txt)el.textContent=txt;
+    if(el.dataset.w!==wD)el.dataset.w=wD;
+    if(lCh!==null){if(el.dataset.l!==lCh)el.dataset.l=lCh;if(el.dataset.r!==rCh)el.dataset.r=rCh}
+    else{delete el.dataset.l;delete el.dataset.r}
+  }
   function proj(st,pp,lf){
     document.querySelectorAll('.lus').forEach(function(lu){
       var band=lu.querySelector('.ltot.lsb');if(!band||band.querySelectorAll('[data-r]').length!==2)return;  // current week only
@@ -56,31 +71,79 @@
         // slate by slate (SO-2): entering-slate gap |G_A - G_B| (actuals in slates < k + pre-game projection data-j from k
         // onward) for k <= cur (or all non-Bye slates if cur === -1), plus net-over-projection pill for finished players in k
         // ('Proj need · net', or 'Net vs proj' alone when tied entering or trailing has no starters left); later & Bye hidden
-        var X=[];
+        var X=[],stcs=bk.querySelectorAll(':scope>.lsv>.stl>.stc'),isBye=!!bk.closest('.byem');
         bk.querySelectorAll(':scope>.lsv>.slx').forEach(function(sx){
-          var q={el:sx,bye:sx.classList.contains('sx-bye'),fin:true,n:0,act:[0,0],pj:[0,0],gm:[false,false],finAct:[0,0],finPj:[0,0],finAny:[false,false]};   // gm: a starter with a game in this slate
+          var q={el:sx,bye:sx.classList.contains('sx-bye'),fin:true,hasP:false,anyFin:false,anyLv:false,n:0,act:[0,0],liveAct:[0,0],pj:[0,0],gm:[false,false],finAct:[0,0],finPj:[0,0],finAny:[false,false]};   // gm: a starter with a game in this slate
           sx.querySelectorAll('.cv').forEach(function(el){if(el.dataset.x===undefined)return;q.n++;
-            var i=el.classList.contains('a')?0:1,r=lx(el,st,pp,lf);if(el.dataset.p)q.fin=q.fin&&r[1];if(r[1]||!el.dataset.p)q.act[i]+=r[0];   // a starter without a game line (no data-p) never holds a slate open
+            var i=el.classList.contains('a')?0:1,r=lx(el,st,pp,lf);if(el.dataset.p){q.hasP=true;q.fin=q.fin&&r[1];if(r[1])q.anyFin=true;if(r[3])q.anyLv=true}if(r[1]||!el.dataset.p)q.act[i]+=r[0];if(r[1]||r[3])q.liveAct[i]+=r[4];   // a starter without a game line (no data-p) never holds a slate open
             var pj=el.dataset.j!==undefined?+el.dataset.j:+el.dataset.x;q.pj[i]+=pj;if(el.dataset.p)q.gm[i]=true;
             if(r[1]&&el.dataset.p){q.finAct[i]+=r[0];q.finPj[i]+=pj;q.finAny[i]=true}});
           X.push(q)});
         var cur=-1;for(var k=0;k<X.length;k++)if(!X[k].bye&&!(X[k].n&&X[k].fin)){cur=k;break}
+        var ca=[0,0],rda=[0,0],hasRda=[false,false];
         X.forEach(function(q,k){
+          var sc=q.bye?'bye':(q.hasP&&q.fin)?'final':(q.anyFin||q.anyLv)?'live':'upcoming',sl=sc==='final'?'Final':sc==='live'?'Live':'Upcoming';
+          if(!q.bye){
+            if(!q.el.classList.contains('sx-'+sc)){q.el.classList.remove('sx-final','sx-live','sx-upcoming');q.el.classList.add('sx-'+sc)}
+            var ss=q.el.querySelector(':scope>.slg>.ss'),nc='ss '+sc;
+            if(ss&&(ss.className!==nc||ss.textContent!==sl)){var ns=document.createElement('i');ns.className=nc;ns.textContent=sl;ss.replaceWith(ns)}
+            var stc=stcs[k];
+            if(stc&&!stc.classList.contains('bye')&&!stc.classList.contains(sc)){stc.classList.remove('final','live','upcoming');stc.classList.add(sc)}
+          }
+          var started=(sc==='final'||sc==='live'),lt=(sc==='upcoming')||(q.bye&&cur>=0);
+          ca[0]+=q.liveAct[0];ca[1]+=q.liveAct[1];
+          for(var i=0;i<2;i++)if(q.finAny[i]){rda[i]+=(q.finAct[i]-q.finPj[i]);hasRda[i]=true}
+          var sVal=[started?f2(q.liveAct[0]):'\u2013',started?f2(q.liveAct[1]):'\u2013'];
+          var rVal=[lt?'\u2013':f2(ca[0]),lt?'\u2013':f2(ca[1])];
+          var rDlt=[(!lt&&hasRda[0])?r2(rda[0]):null,(!lt&&hasRda[1])?r2(rda[1]):null];
+          var wS=uqSort([nz(sVal[0]),nz(sVal[1])]),wR=uqSort([nz(rVal[0]),nz(rVal[1])]);
+          var ds=[];if(rDlt[0]!==null)ds.push(nz(fmtD(rDlt[0])));if(rDlt[1]!==null)ds.push(nz(fmtD(rDlt[1])));
+          var wD=ds.length?uqSort(ds):'';
+          var sw=Math.max(sVal[0].length,sVal[1].length,rVal[0].length,rVal[1].length)>=5&&Math.max(f2(q.pj[0]).length+2,f2(q.pj[1]).length+2)>=7&&!!wD&&ds.some(function(s){return s.length>=5});
+          if(sw)q.el.setAttribute('data-sw','');else q.el.removeAttribute('data-sw');
+          var slh=q.el.querySelector(':scope>.mcr.slh');
+          if(slh){var sps=slh.querySelectorAll(':scope>span');if(sps.length===2){
+            sps[0].classList.toggle('up',!isBye&&started&&q.liveAct[0]>q.liveAct[1]);
+            sps[1].classList.toggle('up',!isBye&&started&&q.liveAct[1]>q.liveAct[0]);
+            for(var i=0;i<2;i++){
+              var slv=sps[i].querySelector('.slv'),sqo=slv&&slv.parentElement;
+              if(slv){if(slv.textContent!==sVal[i])slv.textContent=sVal[i];slv.dataset.l=sVal[i][0];slv.dataset.r=sVal[i].slice(-1);if(slv.dataset.w!==wS)slv.dataset.w=wS}
+              if(sqo&&sqo.dataset.w!==wR)sqo.dataset.w=wR;
+              syncDlt(sps[i],i,wD,'dlt sq','',null,null);
+            }
+          }}
+          var slc=q.el.querySelector(':scope>.mcr.slc:not(.sltw)');
+          if(slc){var cps=slc.querySelectorAll(':scope>span');if(cps.length===2){
+            for(var i=0;i<2;i++){
+              var rlv=cps[i].querySelector('.slv'),rqo=rlv&&rlv.parentElement;
+              if(rlv){if(rlv.textContent!==rVal[i])rlv.textContent=rVal[i];rlv.dataset.l=rVal[i][0];rlv.dataset.r=rVal[i].slice(-1);if(rlv.dataset.w!==wR)rlv.dataset.w=wR}
+              if(rqo&&rqo.dataset.w!==wS)rqo.dataset.w=wS;
+              if(rDlt[i]!==null){var dt=fmtD(rDlt[i]);syncDlt(cps[i],i,wD,'dlt '+clsD(rDlt[i])+' sq',dt,dt[0],dt.slice(-1))}
+              else syncDlt(cps[i],i,wD,'dlt sq','',null,null);
+            }
+          }}
           var c=q.el.querySelector('.sltw');
-          if(c){var sp=c.querySelectorAll(':scope>span');if(sp.length===2){
-            var d=null,lt=[false,false],hid=q.bye||(cur>=0&&k>cur),hf=q.finAny[0]||q.finAny[1];
+          if(c){
+            c.querySelectorAll(':scope>b.slw').forEach(function(bw){
+              var bsv=bw.querySelector('.slv'),bqo=bsv&&bsv.parentElement;
+              if(bsv&&bsv.dataset.w!==wR)bsv.dataset.w=wR;
+              if(bqo&&bqo.dataset.w!==wS)bqo.dataset.w=wS;
+              syncDlt(bw,0,wD,'dlt sq','',null,null);
+            });
+            var sp=c.querySelectorAll(':scope>span');if(sp.length===2){
+            var d=null,ltf=[false,false],hid=q.bye||(cur>=0&&k>cur),hf=q.finAny[0]||q.finAny[1];
             c.hidden=hid;
             if(!hid){
               var g=[0,0];X.forEach(function(p,m){for(var i=0;i<2;i++){g[i]+=(!p.bye&&m<k)?p.act[i]:p.pj[i];
-                    if(!p.bye&&m>=k&&p.gm[i])lt[i]=true}});
+                    if(!p.bye&&m>=k&&p.gm[i])ltf[i]=true}});
               d=r2(r2(g[0])-r2(g[1]))}                                              // entering-slate gap for k<=cur (or all if cur===-1)
-            var tr=d===null?-1:d<=-0.005?0:d>=0.005?1:-1,noNeed=(tr===-1||!lt[tr]);
+            var tr=d===null?-1:d<=-0.005?0:d>=0.005?1:-1,noNeed=(tr===-1||!ltf[tr]);
             if(!hid){var em=c.querySelector('em');if(em)em.textContent=hf?(noNeed?'Net vs proj':'Proj need \u00b7 net'):'Needs over proj'}
             var na=r2((q.finAny[0]?q.finAct[0]-q.finPj[0]:0)-(q.finAny[1]?q.finAct[1]-q.finPj[1]:0)),nb=r2(-na);
             function pill(pv){var ac=pv>=0.005?'up':pv<=-0.005?'dn':'ev',ps=(pv>=0.005?'+':pv<=-0.005?'\u2212':'\u00b1')+Math.abs(pv).toFixed(2);return '<i class="slp '+ac+'">'+ps+'</i>'}
             for(var i=0;i<2;i++){var h='';
               if(!hid){
-                if(i===tr){var v=Math.abs(d).toFixed(2),tg=lt[i]?'<i class="dlt dn" data-l="'+v[0]+'" data-r="'+v.slice(-1)+'">'+v+'</i>':'\u2013';h=hf?(lt[i]?tg+pill(i===0?na:nb):pill(i===0?na:nb)):tg}
+                if(i===tr){var v=Math.abs(d).toFixed(2),tg=ltf[i]?'<i class="dlt dn" data-l="'+v[0]+'" data-r="'+v.slice(-1)+'">'+v+'</i>':'\u2013';h=hf?(ltf[i]?tg+pill(i===0?na:nb):pill(i===0?na:nb)):tg}
                 else if(tr===-1&&hf){if(i===0&&na>=0.005)h=pill(na);else if(i===1&&nb>=0.005)h=pill(nb);else if(i===0&&Math.abs(na)<0.005)h=pill(0)}
               }
               if(sp[i].innerHTML!==h)sp[i].innerHTML=h}
@@ -90,7 +153,7 @@
     });
   }
   // WP-3 (2026-12-11): once any starter of either team is in progress or finished, that game's pre-game sim figures (the card's
-  // Sim pts / Sim win or, in a playoff week, Best lineup / Win chance: every .msim) leave for the rest of the page load: class mstd
+  // Sim pts / Win chance or, in a playoff week, Best lineup / Win chance: every .msim) leave for the rest of the page load: class mstd
   // on the game's card and picker label (the build sets the same class when it already knows, mu_build _gst). SM-1: the picker tile
   // has no Sim chip; its bracket figure (.g4o) shows once the label has mstd.
   // Keys only ("week:game"), never element references; never throws

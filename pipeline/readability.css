@@ -1369,6 +1369,8 @@ html:root{--faab:#D9D0BC;--faab-ink:#101B1F}  /* FAAB tile (standings + Trades) 
 .cr.lu .cn.swp .cnm b::after{content:none!important}  /* BN is the third line of the position tile (.pbn), not on the name or game line */
 .cr.lu .pq .pqi>.pbn{display:block;font:700 11px/1 var(--display)!important;letter-spacing:.04em;text-box:trim-both cap alphabetic;color:inherit;opacity:1}
 .cr.lu .cnm small>.lmv{flex:none;align-self:center;margin:0!important;transform:none!important}  /* injury tag / team logo moved to the game line */
+.cr.lu .cnm small:has(>.lmv){gap:4px}
+.cr.lu .cnm small .gp.gpk .gha{margin-right:1.5px!important}.cr.lu .cnm small .gp.gpk .gsep{margin:0 1.5px!important}.cr.lu .cnm small .gp.gpk .nfl.opp{width:18px!important;height:16px!important}.cr.lu .cnm small .gp.gpk .gwhen{letter-spacing:-.02em}
 /* 2026-11-06: via bar (Drafts board banner, Paper Trail picks), same on both sites */
 :root{--via-bar:#e6cf96;--via-bar-line:rgba(140,104,40,.45);--via-bar-ink:#5c4515;--via-bar-strong:#3b2a08}
 
@@ -1767,11 +1769,16 @@ html:not(.retro) .msch>.msh+.mrow{box-shadow:var(--sh-hard)}
 html:not(.retro) .msch>.mrow:nth-child(odd of .mrow:not(.fut)),html:not(.retro) .msch>.mrow.fut:nth-child(odd of .mrow.fut){background-color:var(--row-lt)}
 html:not(.retro) .msch>.mrow:is(:last-child,:has(+.msh)){height:56px;border-bottom:2px solid var(--frame);border-radius:0 0 var(--r-panel) var(--r-panel)}
 html:not(.retro) .msch{container-type:inline-size}
-@container (max-width:299.98px){html:not(.retro) .msch>.mrow{grid-template-columns:34px minmax(0,1fr) auto!important;grid-template-rows:auto auto;row-gap:2px;align-content:center}
+@container (max-width:299.98px){html:not(.retro) .msch>.mrow{grid-template-columns:34px minmax(0,1fr) auto!important;grid-template-rows:auto auto;row-gap:2px;align-content:center;column-gap:6px;padding:0 10px}
   html:not(.retro) .msch>.mrow>.mmid{display:contents}
   html:not(.retro) .msch>.mrow>.mwk{grid-area:1/1}html:not(.retro) .msch>.mrow>.mres{grid-area:2/1;justify-self:start}
   html:not(.retro) .msch>.mrow>.mmid>.mop{grid-area:1/2/2/4}html:not(.retro) .msch>.mrow>.mmid>:is(.msc,.mor){grid-area:2/2}
-  html:not(.retro) .msch>.mrow>:is(.mrun,.mby){grid-area:2/3}}
+  html:not(.retro) .msch>.mrow>:is(.mrun,.mby){grid-area:2/3}
+  html:not(.retro) .msch>.mrow .msc{font-size:11px}
+  html:not(.retro) .msch>.mrow .msc b{font-size:12.5px}
+  html:not(.retro) .msch>.mrow .msc>span{margin:0 2px}
+  html:not(.retro) .msch>.mrow .msc .mdf{margin-left:4px}
+  html:not(.retro) .msch>.mrow .mrun{font-size:13px}}
 html:not(.retro) .cmx .msh+.cbpc{margin:0;padding:12px 16px 0;border:2px solid var(--frame);border-top:0;border-bottom:0;background:var(--row-divider);box-shadow:var(--sh-hard);position:relative;z-index:0}
 html:not(.retro) .cmx .cbpc>.cpg{margin:0}
 html:not(.retro) .cmx .cbpc+.cbpw{margin:0;padding:12px 16px;border:2px solid var(--frame);border-top:0;border-radius:0 0 var(--r-panel) var(--r-panel);background:var(--row-divider);box-shadow:var(--sh-hard);position:relative;z-index:0}
@@ -1891,7 +1898,7 @@ html:not(.retro) :is(.pane-mu,.pane-po) .fs6 .cr.lu:not(.psr) .cv{font-size:14px
   .mpk label.g4{padding-inline:8px;column-gap:4px}
   .g4 .sc{font-size:17px}
   .g4 .g4o{font-size:11px}
-  .g4 .g4t{column-gap:3px}
+  .g4 .g4t{column-gap:3px}.g4 .g4r{gap:3px}
 }
 
 /* 2026-12-22 SC-2 COMPARE PLAYERS 2-DEC SCORE COLUMNS */

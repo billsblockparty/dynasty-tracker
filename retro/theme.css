@@ -1235,6 +1235,7 @@ html.retro .cnm:not(.psg) .gp .gsep{margin:0 calc(5px - .175em) 0 calc(4px - .19
   html.retro .cr.lu .cnm:not(.psg) .gp .gha.ht:is(.h,.r)::after{position:absolute;left:0;bottom:4px;display:block;font-size:var(--gf);line-height:1;letter-spacing:0;white-space:nowrap;text-box:trim-end text alphabetic}
   html.retro .cr.lu .cnm:not(.psg) .gp .gha.ht.h::after{content:"vs";translate:0 -.465px}
   html.retro .cr.lu .cnm:not(.psg) .gp .gha.ht.r::after{translate:0 -.432px}}
+html.retro .cr.lu .cnm:not(.psg) .gp.gpk .gha.ht:is(.h,.r){--gf:12.5px;margin:0 2px 0 0!important}html.retro .cr.lu .cnm:not(.psg) .gp.gpk .gsep{margin:0 1px!important}
 /* 2026-11-18 COMPARE PLAYERS: LOGOS, IR / TAXI BANDS (retro). Compare player rows square in retro, as the Matchups lineup rows (.cr.lu:has(.sln) .cn>.pq, and
    Classic's .cr.lu radius 0): the position / rank tile is clipped by its row's 9px corners (readability.css .cr), so the row goes square
    (Players rows, IR / Taxi band rows, Positions › Best player rows); the tile itself is already radius 0 in retro (its own radius rule was dead, removed 2026-11-18) */
@@ -1692,11 +1693,16 @@ html.retro .msch>.mrow:is(:last-child,:has(+.msh)){height:56px;border-bottom:2px
    so nothing wraps: WK over the W / L tile in the first column, the opponent line across the rest of line 1, the score line and the
    running record (Remaining: the record line and the bye pill) on line 2; names fitted by the card-name rule (__fcfR) */
 html.retro .msch{container-type:inline-size}
-@container (max-width:299.98px){html.retro .msch>.mrow{grid-template-columns:38px minmax(0,1fr) auto!important;grid-template-rows:auto auto;row-gap:2px;align-content:center}
+@container (max-width:299.98px){html.retro .msch>.mrow{grid-template-columns:34px minmax(0,1fr) auto!important;grid-template-rows:auto auto;row-gap:2px;align-content:center;column-gap:6px;padding:0 10px}
   html.retro .msch>.mrow>.mmid{display:contents}
   html.retro .msch>.mrow>.mwk{grid-area:1/1}html.retro .msch>.mrow>.mres{grid-area:2/1;justify-self:start}
   html.retro .msch>.mrow>.mmid>.mop{grid-area:1/2/2/4}html.retro .msch>.mrow>.mmid>:is(.msc,.mor){grid-area:2/2}
-  html.retro .msch>.mrow>:is(.mrun,.mby){grid-area:2/3}}
+  html.retro .msch>.mrow>:is(.mrun,.mby){grid-area:2/3}
+  html.retro .msch>.mrow .msc{font-size:11px}
+  html.retro .msch>.mrow .msc b{font-size:11.5px}
+  html.retro .msch>.mrow .msc>span{margin:0 2px}
+  html.retro .msch>.mrow .msc .mdf{margin-left:4px}
+  html.retro .msch>.mrow .mrun{font-size:12.5px}}
 /* Compare › Positions, Best player (FR-2d C2): the strip (above), then one framed body: the Pts / Gm switch in a control row under the
    strip (it does not fit in the strip beside the note at 360P; one form at every width), then the player rows on the 16px inset (switch and rows), 12px apart */
 html.retro .cmx .msh+.cbpc{margin:0;padding:12px 16px 0;border:2px solid var(--black);border-top:0;border-bottom:0;background:var(--blue-2) var(--gcg);box-shadow:2px 2px 0 0 var(--black);position:relative;z-index:0}

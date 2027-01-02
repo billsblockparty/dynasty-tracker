@@ -145,7 +145,7 @@ def card(a,b,w=None,rn=None,bye=False):
     sa,ba=side(a,'msl',bla);sb,bb=side(b,'msr',blb)
     on=w is None and _gst(a,b)   # WP-3: the live week's game has started (_gst, live.js's rule)
     if rn is None and not on:ma,mb,pw=_pre(a,b) if w is None else _fsim(a,b,w);pa=round(pw*100);pb=100-pa
-    rows=(([] if on else [('Sim pts',f'{ma:.2f}',f'{mb:.2f}',ma,mb),('Sim win',f'{pa}%',f'{pb}%',pa,pb)]) if rn is None else
+    rows=(([] if on else [('Sim pts',f'{ma:.2f}',f'{mb:.2f}',ma,mb),('Win chance',f'{pa}%',f'{pb}%',pa,pb)]) if rn is None else
           [] if _gst(a,b) else [('Best lineup',f'{_bpt(a):.2f}',f'{_bpt(b):.2f}',_bpt(a),_bpt(b))]+([] if bye else [('Win chance',f'{_pwin(a,b)}%',f'{100-_pwin(a,b)}%',_pwin(a,b),100-_pwin(a,b))]))+[
           ('PF / wk',f'{T[a][5]:.2f}',f'{T[b][5]:.2f}',T[a][5],T[b][5]),
           ('PF rank',f'#{T[a][4]}',f'#{T[b][4]}',-T[a][4],-T[b][4]),
@@ -156,9 +156,9 @@ def card(a,b,w=None,rn=None,bye=False):
           (HRLAB,*[hrval(hr_count(X['st']),hr_count(optimal(_rpool(X)))) for X in (_lux(a,w),_lux(b,w))],None,None)]
     if bye:rows=[(l,x,y,None,None) for l,x,y,_,_ in rows]
     cmp=''.join(f'<div class="mcr{" msim" if w is None and l in _SIML else ""}"><span class="{"up" if va is not None and va>vb else ""}">{x}</span><em>{l}</em><span class="{"up" if va is not None and vb>va else ""}">{y}</span></div>' for l,x,y,va,vb in rows)
-    if w is None and rn is None and not on:   # WP-3b: the SIM SUB row under Sim win (a starter projected 0 that the sim filled)
+    if w is None and rn is None and not on:   # WP-3b: the SIM SUB row under Win chance (a starter projected 0 that the sim filled)
         sr=_ssub(a,b)
-        if sr:i=cmp.index('<em>Sim win</em>');j=cmp.index('</div>',i)+6;cmp=cmp[:j]+sr+cmp[j:]
+        if sr:i=cmp.index('<em>Win chance</em>');j=cmp.index('</div>',i)+6;cmp=cmp[:j]+sr+cmp[j:]
     hd=f'Week {wk}{" · "+rn if rn else ""}'
     lv=w is None   # WP-3c (Nicklaus 2026-12-11): "· Live" while started and not final (as the finished card's "· Final"); live.js keeps it
     prev=[] if bye else [x for x in WK[a] if FULL[x[1]]==b]
@@ -804,8 +804,8 @@ def prow_(fr,a,b,ra,rb,ta,tb,va,vb,final=False,ca='',cb='',pa=None,ja=None,jb=No
             g4w=f'<span class="g4w"><span class="g4p {cls}">{lab}</span><span class="g4b"><i class="{cls}" style="width:{wd}%"></i></span></span>'
         av=f'<i class="av g4a av-{_AVR[t]}" aria-hidden="true"></i>' if t in _AVR else ''
         return (f'<span class="gs {cl}">'
-                f'<span class="g4t">{av}<i class="gsd {tone(r) if not final or sdk else ""}" title="{"Week score rank" if final and not sdk else "Seed"}">{r}</i><span class="g4o" title="Pre-game projection">{"" if og is None else "(–)" if ns else f"({og:.2f})"}</span>'
-                f'<span class="sc{" hi" if hi else ""}" data-r="{RID[t]}">{"–" if v is None else f"{v:.2f}"}</span>'
+                f'<span class="g4t">{av}<i class="gsd {tone(r) if not final or sdk else ""}" title="{"Week score rank" if final and not sdk else "Seed"}">{r}</i><span class="g4r"><span class="g4o" title="Pre-game projection">{"" if og is None else "(–)" if ns else f"({og:.2f})"}</span>'
+                f'<span class="sc{" hi" if hi else ""}" data-r="{RID[t]}">{"–" if v is None else f"{v:.2f}"}</span></span>'
                 f'<span class="gpj{" fz" if low=="Final" else ""}" title="{"" if low=="Final" else "Live projection"}">{low}</span></span>'
                 f'{g4w}'
                 f'<b class="gn">{e(SHORT[t])}</b>'
@@ -993,7 +993,7 @@ def _rbar(a,b):
     return _lwin(a,b) if _gst(a,b) else round(_pre(a,b)[2]*100)
 # WP-3 / WP-3b: the pre-game sim's filled starters (psim.json fillpre: [week, team, starter id, fill id]) of this week's games that
 # have not started; the card's SIM SUB row says which bench player the sim counted for a starter projected 0
-_SIML={'Sim pts','Sim win','Best lineup','Win chance'}
+_SIML={'Sim pts','Best lineup','Win chance'}
 def _opp(t):return next((y if x==t else x for x,y in games if t in (x,y)),None)
 _FPF={};_FPT={}
 for _w,_t,_s,_f in _PSM.run().get('fillpre',[]):
@@ -1157,8 +1157,8 @@ def sgtile(i,A,B,fr=None,final=False):
             lab,cls=('Won','w') if won else ('Lost','l')
             ow=' · '.join(_OWNM.get(t,SHORT0.get(t,t)) for t in S['teams'])
             av=''.join(f'<i class="av av-{_AVR[t]}"></i>' for t in reversed(S['teams']) if t in _AVR)
-            return (f'<span class="gs {cl}"><span class="g4t"><span class="g4a xgav" aria-hidden="true">{av}</span><i class="gsd xgph" aria-hidden="true"></i><span class="g4o" title="Pre-game projection">({_r2(pre(S)):.2f})</span>'
-                    f'<span class="sc{" hi" if won else ""}">{v:.2f}</span>'
+            return (f'<span class="gs {cl}"><span class="g4t"><span class="g4a xgav" aria-hidden="true">{av}</span><i class="gsd xgph" aria-hidden="true"></i><span class="g4r"><span class="g4o" title="Pre-game projection">({_r2(pre(S)):.2f})</span>'
+                    f'<span class="sc{" hi" if won else ""}">{v:.2f}</span></span>'
                     f'<span class="gpj fz" title="">Final</span></span>'
                     f'<span class="g4w"><span class="g4p {cls}">{lab}</span><span class="g4b"><i class="{cls}" style="width:100%"></i></span></span>'
                     f'<b class="gn">{e(S["name"])}</b><span class="gb"><span class="xgow">{e(ow)}</span><i class="stk xgph" aria-hidden="true"></i></span></span>')
@@ -1170,8 +1170,8 @@ def sgtile(i,A,B,fr=None,final=False):
         low='Final' if all(lval(p)[1] for p in _sgst(S)) else f'{_r2(llv(S)):.2f}'   # the band's figures (_r2), so tile, band and card agree
         ow=' · '.join(_OWNM.get(t,SHORT0.get(t,t)) for t in S['teams'])
         av=''.join(f'<i class="av av-{_AVR[t]}"></i>' for t in reversed(S['teams']) if t in _AVR)   # SG-1b: the side's three pictures in the avatar slot (listed first = in front)
-        return (f'<span class="gs {cl}"><span class="g4t"><span class="g4a xgav" aria-hidden="true">{av}</span><i class="gsd xgph" aria-hidden="true"></i><span class="g4o" title="Pre-game projection">({_r2(pre(S)):.2f})</span>'
-                f'<span class="sc" data-r="{k}" data-xg="{",".join(p[0] for p in _sgst(S))}">{pts(S):.2f}</span>'
+        return (f'<span class="gs {cl}"><span class="g4t"><span class="g4a xgav" aria-hidden="true">{av}</span><i class="gsd xgph" aria-hidden="true"></i><span class="g4r"><span class="g4o" title="Pre-game projection">({_r2(pre(S)):.2f})</span>'
+                f'<span class="sc" data-r="{k}" data-xg="{",".join(p[0] for p in _sgst(S))}">{pts(S):.2f}</span></span>'
                 f'<span class="gpj{" fz" if low=="Final" else ""}" title="{"" if low=="Final" else "Live projection"}">{low}</span></span>'
                 f'<span class="g4w"><span class="g4p {cls}">{lab}</span><span class="g4b"><i class="{cls}" style="width:{wd}%"></i></span></span>'
                 f'<b class="gn">{e(S["name"])}</b><span class="gb"><span class="xgow">{e(ow)}</span><i class="stk xgph" aria-hidden="true"></i></span></span>')   # xgph: hidden seed / streak boxes, so the tile has the real tiles' rows
@@ -1455,9 +1455,9 @@ css+=_AVCSS+('.g4 .av{display:inline-block;border-radius:50%;background-color:va
       '.g4 .g4vs{margin:auto 0;position:relative;top:-.5px;width:28px!important;height:28px;box-sizing:border-box;font-style:normal;display:block;text-align:center;align-content:center;line-height:1;text-box:trim-both cap alphabetic;border-radius:7px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--line);'
       'font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--text-dim)}'
       '.g4 .gs{display:flex;flex-direction:column;min-width:0}'
-      '.g4 .g4t{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"av . o sc" "av sd sd pj";column-gap:4px;row-gap:2px;align-items:baseline;min-height:34px;line-height:1}'
-      '.g4 .gr .g4t{grid-template-areas:"sc o . av" "pj sd sd av";grid-template-columns:auto auto minmax(0,1fr) auto}'
-      '.g4 .g4a{grid-area:av;align-self:center}.g4 .g4t .gsd{grid-area:sd;justify-self:start;align-self:end}.g4 .gr .g4t .gsd{justify-self:end}.g4 .g4o{grid-area:o;justify-self:end}.g4 .gr .g4o{justify-self:start}.g4 .g4t .sc{grid-area:sc;justify-self:end}.g4 .gr .g4t .sc{justify-self:start}'
+      '.g4 .g4t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av r r" "av sd pj";column-gap:4px;row-gap:2px;align-items:baseline;min-height:34px;line-height:1}'
+      '.g4 .gr .g4t{grid-template-areas:"r r av" "pj sd av";grid-template-columns:auto minmax(0,1fr) auto}'
+      '.g4 .g4a{grid-area:av;align-self:center}.g4 .g4t .gsd{grid-area:sd;justify-self:start;align-self:end}.g4 .gr .g4t .gsd{justify-self:end}.g4 .g4r{grid-area:r;display:flex;align-items:baseline;justify-content:flex-end;gap:4px;min-width:0}.g4 .gr .g4r{flex-direction:row-reverse}'
       '.g4 .g4w{display:flex;align-items:center;gap:7px;margin:5px 0 6px}.g4 .gr .g4w{flex-direction:row-reverse}.g4 .g4w .g4b{flex:1;margin:0}.g4 .g4p{flex:none;line-height:1;padding:0}.g4 .g4t .gpj{grid-area:pj;justify-self:end}.g4 .gr .g4t .gpj{justify-self:start}'
       '.g4 .g4o{font-family:var(--body);font-weight:500;font-size:11.5px;color:var(--text-dim);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}'
       '.g4 .gpj.fz{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}'
@@ -1482,7 +1482,7 @@ css+=_AVCSS+('.g4 .av{display:inline-block;border-radius:50%;background-color:va
       'font-style:normal;font-family:var(--display);font-weight:600;font-size:11px;font-variant-numeric:tabular-nums;background:var(--line);color:var(--steel)}'
       '.g4 .gsd.gold{color:#e8c15a;background:rgba(232,193,90,.14)}.g4 .gsd.g{color:var(--win);background:rgba(63,214,155,.12)}.g4 .gsd.b{color:#ff8a9a;background:rgba(255,93,115,.12)}'
       '.g4 .g4vs.g4by{width:auto!important;padding:0 7px}html:not(.retro) .g4 .g4vs{text-indent:.06em}.mpk label.g4.byet{padding-top:12px;padding-bottom:11px}.g4.byet .gn{margin-top:12px}.g4.byet.fin .sc{color:var(--chalk)}.byem .ltot>span,.byem .ltot [data-r],.byem .ltot [data-r] .lt-v{color:var(--chalk)!important}.mcard.byec .mvs{column-gap:12px}'
-      '@media(max-width:384px){.mpk label.g4{padding:10px 8px 9px;column-gap:5px}.g4 .g4vs{width:26px}.g4 .gn{font-size:15px}.g4 .sc{font-size:17.5px}.g4 .g4a{width:26px;height:26px}.g4 .g4t{column-gap:3px}.g4 .g4o{font-size:10.5px}.g4 .g4p{font-size:11.5px}.g4 .gfm{display:none}}')
+      '@media(max-width:384px){.mpk label.g4{padding:10px 8px 9px;column-gap:5px}.g4 .g4vs{width:26px}.g4 .gn{font-size:15px}.g4 .g4m{width:auto}.g4 .sc{font-size:15px}.g4 .g4a{width:26px;height:26px}.g4 .g4t{column-gap:3px}.g4 .g4r{gap:2px}.g4 .g4o{font-size:11px}.g4 .g4p{font-size:11.5px}.g4 .gfm{display:none}}')
 if SGX or HAS_SG:   # SG-1 side game: lineup stays Actual (no Optimal), the tile's owners line (XG-1: no owner line in the rows)
     css+=('#lo-o:checked~.mwx .xgm .lus-a{display:block}'
           '.g4.xgt .xgow{min-width:0;white-space:nowrap}'
