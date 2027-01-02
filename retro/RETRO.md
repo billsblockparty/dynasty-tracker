@@ -1969,6 +1969,7 @@ Briefs MU-15 .. MU-15c (DESIGN.md §6 "Matchups in the playoff weeks"). Retro ru
     ink offsets; the slots' hidden copies restate `letter-spacing:-.05em` (a pseudo-element inherits the parent's px value).
   - Fallback (b) (word space between projection and change) is cancelled here: the widest figures fit at 360P with (a) alone (synthetic
     `199.9 (188.8) −88.8` both sides: 13.10px of ink to the label).
+- 2027-01-01 · SO-2 · Entering-slate targets & inline net-over-proj pills (Candidate D Pass 2 approved `"go recs"`; `retro/theme.css` block `"Slate figures (SO-1)"` / `"SO-2"`): `html.retro .slp` uses `border-radius: 2px` (matching Retro's crisp chip corners vs Classic `3px`), `padding-block: 2.35px 2.65px`, `min-width: 50px` (`44px` at `<= 410px`), and `color: var(--loss)` on `.slp.dn` (`.slp.up` `--win`, `.slp.ev` `--steel`; no new colour tokens). Measured on Retro grained `--blue-2` (PIL pixel sampling): `.slp.dn` `5.38:1` (med `5.79:1`), `.slp.up` `6.55:1` (med `6.96:1`), `.slp.ev` `5.51:1` (med `5.69:1`). WebKit `473@3×` vertical ink centering inside `.slp` `+0.319px` (Chromium `402P` `-0.496px`); `darkink.py` `0 FAIL` (`402P`, Matchups + Playoffs); `tools/tilechk.py` `0` violations across all 9 widths (`360P–1440`, Retro & Classic); `0` clips/wraps across `360P–1440` incl. Week 16 `hw16-3` triple-digit `360P` (`minEdge 17.22px` / `minGap 14.03px`) and synthetic `199.99 [−99.99]` (`minEdge 28.55px` `402P` / `17.22px` `360P`).
 
 ## Checks before shipping a change to the theme
 

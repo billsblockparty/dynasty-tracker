@@ -395,6 +395,7 @@ html.retro .pbm .pbd{background:var(--blue-3)}
 html.retro #bk-qf1:checked~.prd label[for="bk-qf1"] .pbd,html.retro #bk-qf2:checked~.prd label[for="bk-qf2"] .pbd,html.retro #bk-sf1:checked~.prd label[for="bk-sf1"] .pbd,html.retro #bk-sf2:checked~.prd label[for="bk-sf2"] .pbd,html.retro #bk-fin:checked~.prd label[for="bk-fin"] .pbd{background:linear-gradient(var(--blue-3),var(--blue-3)) 50% 0/calc(100% - 2px) 100% no-repeat}
 html.retro .cr.lu .cv.act .fs small{color:var(--white)}
 html.retro .dlt.up{color:var(--win)} html.retro .dlt.dn{color:var(--loss)}
+html.retro .slp{border-radius:2px;padding-block:2.35px 2.65px} html.retro .slp.dn{color:var(--loss)}
 html.retro .slx{--sc:var(--white)} html.retro .slx.sx-final{--sc:var(--win)} html.retro .slx.sx-live{--sc:var(--yellow)} html.retro .slx.sx-bye{--sc:var(--peri-lt)}
 html.retro .hrd{opacity:1!important}
 html.retro .pag.ay{color:var(--win)} html.retro .pag.ap{color:var(--yellow)} html.retro .pag.ao{color:var(--loss)}
